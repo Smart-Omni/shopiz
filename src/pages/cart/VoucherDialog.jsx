@@ -99,7 +99,7 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       }}
     >
       <header className={s.header}>
-        <h2 id="voucher-heading">Chọn mã giảm giá Shopiz</h2>
+        <h2 id="voucher-heading">Chọn mã giảm giá Shopee</h2>
         <Link to="/help">
           Trợ giúp
           <HelpCircle size={14} />
@@ -185,7 +185,7 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
                                 ? `${v.percent}% GIẢM`
                                 : money(v.amount) + " OFF"}
                           </strong>
-                          <small>SHOPIZ</small>
+                          <small>Shopee</small>
                         </span>
                         <span className={s.details}>
                           <strong>{v.title}</strong>

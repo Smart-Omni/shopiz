@@ -133,7 +133,7 @@ export default function ChatDialog({
             buyerUsername,
             senderType: "SELLER",
             message:
-              "Dạ chào bạn, Shopiz đã nhận được thông tin tư vấn của bạn! Nhân viên cửa hàng sẽ hỗ trợ phản hồi trong giây lát ạ.",
+              "Dạ chào bạn, Shopee đã nhận được thông tin tư vấn của bạn! Nhân viên cửa hàng sẽ hỗ trợ phản hồi trong giây lát ạ.",
           });
 
           if (autoReplyRes?.message_id) {

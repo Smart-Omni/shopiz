@@ -35,7 +35,7 @@ export default function Footer() {
           <div className={s.intro}>
             <Link to="/" className={s.logo}>
               <ShoppingBag size={27} strokeWidth={1.4} />
-              shopiz.
+              Shopee
             </Link>
             <p>
               Khám phá nhiều hơn.
@@ -95,13 +95,13 @@ export default function Footer() {
           </div>
         </div>
         <div className={s.bottom}>
-          <span>© {new Date().getFullYear()} Shopiz. Bảo lưu mọi quyền.</span>
+          <span>© {new Date().getFullYear()} Shopee Bảo lưu mọi quyền.</span>
           <span>
             Quốc gia & Khu vực: Việt Nam <i /> Tiếng Việt <i /> Đơn vị tiền tệ: VNĐ
           </span>
         </div>
         <p className={s.disclaimer}>
-          Shopiz là nền tảng mô phỏng thương mại điện tử độc lập. Sản phẩm, giá cả, thương hiệu, phương thức thanh toán và giao hàng chỉ phục vụ minh họa. Không xử lý giao dịch mua hàng hay thanh toán thực tế. Không liên kết với Shopee.
+          Đây là giao diện mô phỏng Shopee độc lập. Sản phẩm, giá cả, thương hiệu, phương thức thanh toán và giao hàng chỉ phục vụ minh họa. Không xử lý giao dịch mua hàng hay thanh toán thực tế. Không liên kết với Shopee
         </p>
       </div>
     </footer>

@@ -21,9 +21,9 @@ export default function AuthLayout() {
     <>
       <header className={s.header}>
         <div>
-          <Link className={s.logo} to="/" aria-label="Trang chủ Shopiz">
+          <Link className={s.logo} to="/" aria-label="Trang chủ Shopee">
             <ShoppingBag strokeWidth={1.5} />
-            <span>shopiz.</span>
+            <span>Shopee</span>
           </Link>
           <span className={s.pageTitle}>{title}</span>
           <Link className={s.help} to="/help">
@@ -33,11 +33,11 @@ export default function AuthLayout() {
       </header>
       <main className={s.main}>
         <div className={s.content}>
-          <section className={s.story} aria-label="Chào mừng đến với Shopiz">
+          <section className={s.story} aria-label="Chào mừng đến với Shopee">
             <span className={s.eyebrow}>THÊM NIỀM VUI MỖI NGÀY</span>
             <div className={s.brand}>
               <ShoppingBag strokeWidth={1} />
-              <span>shopiz.</span>
+              <span>Shopee</span>
             </div>
             <h2>
               Sản phẩm bạn yêu thích

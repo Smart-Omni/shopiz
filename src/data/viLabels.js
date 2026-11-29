@@ -33,7 +33,7 @@ export const viLabels = {
   "Payment & Shipping": "Thanh toán & Vận chuyển",
   "Returns & Refunds": "Trả hàng & Hoàn tiền",
   "Contact Us": "Liên hệ",
-  "About Shopiz": "Về Shopiz",
+  "About Shopiz": "Về Shopee",
   "Our Story": "Câu chuyện của chúng tôi",
   Careers: "Tuyển dụng",
   "Privacy Policy": "Chính sách bảo mật",
@@ -65,5 +65,6 @@ export const viLabels = {
   General: "Chung",
   "Official Store": "Cửa hàng chính hãng",
   "Official Flagship": "Gian hàng chính hãng",
+  "Shopiz Select": "Shopee Select",
   "Untitled Product": "Sản phẩm chưa có tên",
 };

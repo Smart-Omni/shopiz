@@ -42,7 +42,7 @@ import s from "./Discovery.module.css";
 const quickItems = [
   ["Ưu đãi chớp nhoáng", Zap, "/collection/flash-deals"],
   ["Miễn phí vận chuyển", Truck, "/collection/free-shipping"],
-  ["Shopiz Mall", ShoppingBag, "/collection/mall"],
+  ["Shopee Mall", ShoppingBag, "/collection/mall"],
   ["Mã giảm giá", Ticket, "/vouchers"],
   ["Sản phẩm bán chạy", TrendingUp, "/collection/top-products"],
   ["Hàng mới về", Sparkles, "/collection/new-arrivals"],
@@ -162,7 +162,7 @@ export function BannerCarousel({ headingLevel = "h1" }) {
         </Link>
         <Link className={s.mall} to="/collection/mall">
           <div>
-            <span className={s.eyebrow}>SHOPIZ MALL</span>
+            <span className={s.eyebrow}>Shopee MALL</span>
             <h2>
               Thương hiệu yêu thích.
               <br />

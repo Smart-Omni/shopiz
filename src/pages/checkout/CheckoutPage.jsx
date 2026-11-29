@@ -383,7 +383,7 @@ export default function CheckoutPage() {
           <span className={s.successIcon}>
             <CheckCircle2 size={44} strokeWidth={1.4} />
           </span>
-          <span className={s.eyebrow}>MÔ PHỎNG SHOPIZ</span>
+          <span className={s.eyebrow}>MÔ PHỎNG Shopee</span>
           <h2>Đặt hàng thành công</h2>
           <p role="status">
             Đơn hàng của bạn đã được khởi tạo thành công trên hệ thống mô phỏng.
@@ -645,7 +645,7 @@ export default function CheckoutPage() {
         <div>
           <h2>
             <Ticket size={17} />
-            Mã giảm giá Shopiz
+            Mã giảm giá Shopee
           </h2>
           <div className={s.voucherActions}>
             <button onClick={() => setVoucherOpen(true)}>
@@ -676,7 +676,7 @@ export default function CheckoutPage() {
           </span>
           <label>
             −{money(0)}
-            <input type="checkbox" disabled aria-label="Sử dụng xu Shopiz" />
+            <input type="checkbox" disabled aria-label="Sử dụng xu Shopee" />
           </label>
         </div>
       </section>
@@ -740,7 +740,7 @@ export default function CheckoutPage() {
           <div>
             <p>
               Nhấn &ldquo;Đặt Hàng&rdquo; đồng nghĩa với việc bạn đồng ý tuân theo{" "}
-              <Link to="/info/terms-of-service">Điều khoản Shopiz</Link>.
+              <Link to="/info/terms-of-service">Điều khoản Shopee</Link>.
             </p>
             <small>
               <ShieldCheck size={13} />

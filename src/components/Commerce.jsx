@@ -151,7 +151,7 @@ export function MallStrip() {
     <section className={s.mallSection} aria-labelledby="brands-heading">
       <div className={s.sectionHeader}>
         <h2 className={s.sectionHeading} id="brands-heading">
-          SHOPIZ MALL
+          Shopee MALL
         </h2>
         <Link className={s.seeAll} to="/collection/mall">
           Xem tất cả <ChevronRight size={13} />
@@ -161,7 +161,7 @@ export function MallStrip() {
         <div className={s.mallIntro}>
           <span>CHÍNH HÃNG, GIÁ TỐT.</span>
           <h2>
-            Shopiz Mall
+            Shopee Mall
             <span>
               Thương hiệu uy tín.
               <br />

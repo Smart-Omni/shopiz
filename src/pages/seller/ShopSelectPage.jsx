@@ -62,7 +62,7 @@ export default function ShopSelectPage() {
   });
 
   useEffect(() => {
-    document.title = "Chọn cửa hàng · Kênh người bán Shopiz";
+    document.title = "Chọn cửa hàng · Kênh người bán Shopee";
     sellerService
       .getShops()
       .then((serverShops) => {
@@ -98,14 +98,14 @@ export default function ShopSelectPage() {
           <Link to="/" className={s.logo}>
             <ShoppingBag size={26} strokeWidth={1.8} />
             <span>
-              shopiz<span>.</span>
+              Shopee
             </span>
           </Link>
           <span className={s.headerDivider} />
           <span className={s.headerTitle}>Kênh người bán</span>
         </div>
         <Link to="/" className={s.marketLink}>
-          Quay lại Shopiz <ExternalLink size={13} />
+          Quay lại Shopee <ExternalLink size={13} />
         </Link>
       </header>
 
@@ -183,7 +183,7 @@ export default function ShopSelectPage() {
       </main>
 
       <footer className={s.footer}>
-        <span>© 2026 Kênh người bán Shopiz · Bảng điều khiển quản lý nhiều cửa hàng</span>
+        <span>© 2026 Kênh người bán Shopee · Bảng điều khiển quản lý nhiều cửa hàng</span>
       </footer>
     </div>
   );

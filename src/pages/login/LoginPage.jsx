@@ -193,7 +193,7 @@ export default function LoginPage() {
       />
       <Terms />
       <p className={f.switch}>
-        Bạn mới biết đến Shopiz?<Link to="/register">Đăng ký</Link>
+        Bạn mới biết đến Shopee?<Link to="/register">Đăng ký</Link>
       </p>
     </>
   );

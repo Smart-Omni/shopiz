@@ -77,7 +77,7 @@ export default function AccountSidebar() {
         </Link>
         <Link to="/info/coins">
           <Coins size={17} />
-          Xu Shopiz
+          Xu Shopee
         </Link>
       </nav>
     </aside>

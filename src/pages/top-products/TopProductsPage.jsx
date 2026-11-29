@@ -69,7 +69,7 @@ export default function TopProductsPage() {
       </div>
       <div className={s.toolbar}>
         <span>
-          {topic ? topic.label : query || "Xu hướng trên Shopiz"} ·{" "}
+          {topic ? topic.label : query || "Xu hướng trên Shopee"} ·{" "}
           {ranked.length} sản phẩm
         </span>
         <label>

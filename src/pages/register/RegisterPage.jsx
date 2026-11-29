@@ -57,7 +57,7 @@ export default function RegisterPage() {
           Tiếp tục đăng nhập
         </Link>
         <p className={f.switch}>
-          <Link to="/">Khám phá Shopiz</Link>
+          <Link to="/">Khám phá Shopee</Link>
         </p>
       </>
     );
@@ -151,7 +151,7 @@ export default function RegisterPage() {
                 aria-invalid={Boolean(errors.agree)}
                 aria-describedby={errors.agree ? "agreement-error" : undefined}
               />
-              Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của Shopiz.
+              Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của Shopee
             </label>
             {errors.agree && (
               <p className={f.error} id="agreement-error">

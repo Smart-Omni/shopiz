@@ -160,7 +160,7 @@ function Storefront({ shop }) {
       <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/">Trang chủ</Link>
         <ChevronRight size={12} />
-        <Link to="/collection/mall">Shopiz Mall</Link>
+        <Link to="/collection/mall">Shopee Mall</Link>
         <ChevronRight size={12} />
         <span>{shop.brand}</span>
       </nav>
@@ -456,7 +456,7 @@ function Storefront({ shop }) {
               </li>
             </ul>
             <p>
-              Đây là cửa hàng mô phỏng độc lập trên Shopiz. Đơn hàng, thanh toán và nhắn tin với người bán chưa được kết nối.
+              Đây là cửa hàng mô phỏng độc lập trên Shopee Đơn hàng, thanh toán và nhắn tin với người bán chưa được kết nối.
             </p>
           </div>
           <Link to="/help">
@@ -675,7 +675,7 @@ export default function ShopPage() {
             "Hàng chính hãng, bảo hành chính thức và giao hàng nhanh.",
           story:
             detail?.story ||
-            `Chào mừng đến với ${shopName} trên Shopiz. Khám phá đồ dùng chất lượng, thiết bị điện tử uy tín và sản phẩm phong cách sống.`,
+            `Chào mừng đến với ${shopName} trên Shopee Khám phá đồ dùng chất lượng, thiết bị điện tử uy tín và sản phẩm phong cách sống.`,
         });
       })
       .catch((err) => {

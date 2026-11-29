@@ -288,7 +288,7 @@ export default function CartPage() {
               <div className={s.voucherRow}>
                 <span>
                   <Ticket size={18} />
-                  Mã giảm giá Shopiz
+                  Mã giảm giá Shopee
                 </span>
                 <div className={s.voucherSelection}>
                   <button

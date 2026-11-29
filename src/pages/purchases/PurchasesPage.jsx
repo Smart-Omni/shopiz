@@ -427,7 +427,7 @@ export default function PurchasesPage() {
                           ? "Đã hủy trong lịch sử mẫu"
                           : "Đã hủy bởi bạn"
                         : orderStatus(order) === "completed"
-                          ? "Cảm ơn bạn đã mua sắm tại Shopiz"
+                          ? "Cảm ơn bạn đã mua sắm tại Shopee"
                           : "Đang chờ người bán xác nhận hoặc chuẩn bị giao hàng"}
                     </span>
                     {order.isBackend && (order.status === "to-receive" || order.backendStatus === "SHIPPED") ? (

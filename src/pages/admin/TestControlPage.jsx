@@ -133,7 +133,7 @@ export default function TestControlPage() {
             </div>
             <div className={s.brandTitles}>
               <div className={s.brandTitleRow}>
-                <span className={s.brandName}>Bảng điều khiển nền tảng Shopiz</span>
+                <span className={s.brandName}>Bảng điều khiển nền tảng Shopee</span>
                 <span className={s.badgeAdmin}>Môi trường kiểm thử quản trị</span>
               </div>
               <span className={s.brandSubtitle}>
@@ -151,7 +151,7 @@ export default function TestControlPage() {
               <Store size={14} /> Kênh Người Bán
             </Link>
             <Link to="/" className={s.navLinkBtn}>
-              <ExternalLink size={14} /> Cửa hàng Shopiz
+              <ExternalLink size={14} /> Cửa hàng Shopee
             </Link>
           </div>
         </div>

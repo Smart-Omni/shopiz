@@ -460,7 +460,7 @@ function ProductDetail({ product: p }) {
           <div className={s.assurance}>
             <ShieldCheck size={21} />
             <span>
-              <strong>Shopiz Đảm Bảo</strong>
+              <strong>Shopee Đảm Bảo</strong>
               <small>Đảm bảo quyền lợi khách hàng trong mọi đơn hàng.</small>
             </span>
             <Link to="/help">
@@ -519,7 +519,7 @@ function ProductDetail({ product: p }) {
         <dl className={s.specs}>
           {[
             ["Danh Mục", catTitle],
-            ["Thương hiệu", p.brand || p.shopName || details.brand || "Shopiz Select"],
+            ["Thương hiệu", p.brand || p.shopName || details.brand || "Shopee Select"],
             ["Mã SKU", p.sku || details.sku || `SZ-${p.id}`],
             ["Tình trạng", p.condition || "Mới"],
             ["Kho hàng", `${currentStock} sản phẩm`],

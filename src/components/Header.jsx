@@ -216,10 +216,10 @@ export default function Header({ variant = "marketplace" }) {
       </div>
       <div className={s.container}>
         <div className={s.main}>
-          <Link className={s.logo} to="/" aria-label="Trang chủ Shopiz">
+          <Link className={s.logo} to="/" aria-label="Trang chủ Shopee">
             <ShoppingBag strokeWidth={1.5} />
             <span>
-              shopiz<span className={s.logoDot}>.</span>
+              Shopee
             </span>
           </Link>
           {isCompact && (

@@ -44,10 +44,10 @@ export default function MallPage() {
   };
   return (
     <div className={s.page}>
-      <Breadcrumb label="Shopiz Mall" />
+      <Breadcrumb label="Shopee Mall" />
       <div className={s.mallHeading}>
         <h1>
-          <ShoppingBag size={28} /> Shopiz Mall
+          <ShoppingBag size={28} /> Shopee Mall
         </h1>
         <span>Thương hiệu uy tín. An tâm mua sắm.</span>
       </div>
@@ -135,15 +135,15 @@ export default function MallPage() {
         />
       </section>
       <div className={s.mallAbout}>
-        <h2>SHOPIZ MALL — THÊM AN TÂM MUA SẮM</h2>
+        <h2>Shopee MALL — THÊM AN TÂM MUA SẮM</h2>
         <p>
-          Khám phá bộ sưu tập thương hiệu mô phỏng, tìm sản phẩm yêu thích và so sánh các ưu đãi mới nhất trên sàn Shopiz.
+          Khám phá bộ sưu tập thương hiệu mô phỏng, tìm sản phẩm yêu thích và so sánh các ưu đãi mới nhất trên sàn Shopee
         </p>
         <p>
           Cam kết chính hãng, vận chuyển và đổi trả minh họa trải nghiệm mua sắm. Sản phẩm và ưu đãi đều là dữ liệu mẫu; không xử lý đơn hàng hay thanh toán thực tế.
         </p>
         <Link to="/help">
-          Tìm hiểu thêm về mua sắm tại Shopiz <ArrowRight size={14} />
+          Tìm hiểu thêm về mua sắm tại Shopee <ArrowRight size={14} />
         </Link>
       </div>
     </div>

@@ -119,7 +119,7 @@ export default function SearchFilters({ params, update, clear, onClose }) {
               update({ mall: params.get("mall") === "1" ? "" : "1" })
             }
           />
-          Shopiz Mall
+          Shopee Mall
         </label>
       </fieldset>
       <fieldset>

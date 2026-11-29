@@ -60,7 +60,7 @@ export default function SearchResultsPage() {
       value,
       label:
         key === "mall"
-          ? "Shopiz Mall"
+          ? "Shopee Mall"
           : key === "shipping"
             ? "Miễn phí vận chuyển"
             : key === "rating"
