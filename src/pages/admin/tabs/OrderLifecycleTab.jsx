@@ -197,7 +197,7 @@ export default function OrderLifecycleTab({ showToast }) {
             value={selectedShopId}
             onChange={(e) => setSelectedShopId(e.target.value)}
           >
-            <option value="ALL">Tất cả Shop (Multi-Shop)</option>
+            <option value="ALL">Tất cả Cửa hàng (Multi-Cửa hàng)</option>
             <option value="727720655">727720655 - SmartOmni Official Flagship</option>
             <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
             <option value="910283751">910283751 - Saigon Modern Living</option>
@@ -258,7 +258,7 @@ export default function OrderLifecycleTab({ showToast }) {
             <div className={s.metaItem}>
               <span className={s.metaLabel}>Cửa hàng</span>
               <span className={s.metaValue}>
-                {selectedOrder.shop_name || `Shop #${selectedOrder.shop_id}`}
+                {selectedOrder.shop_name || `Cửa hàng #${selectedOrder.shop_id}`}
               </span>
             </div>
             <div className={s.metaItem}>
@@ -285,16 +285,18 @@ export default function OrderLifecycleTab({ showToast }) {
 
           {/* Stepper Pipeline */}
           <div className={s.stepper}>
-            <div className={s.stepperTrack} />
-            <div
-              className={s.stepperProgress}
-              style={{
-                width:
-                  currentStepIdx >= 0
-                    ? `${(currentStepIdx / (STEP_STAGES.length - 1)) * 100}%`
-                    : "0%",
-              }}
-            />
+            <div className={s.stepperRail} aria-hidden="true">
+              <div className={s.stepperTrack} />
+              <div
+                className={s.stepperProgress}
+                style={{
+                  width:
+                    currentStepIdx >= 0
+                      ? `${(currentStepIdx / (STEP_STAGES.length - 1)) * 100}%`
+                      : "0%",
+                }}
+              />
+            </div>
             {STEP_STAGES.map((step, idx) => {
               const isPast = currentStepIdx >= idx;
               const isCurrent = currentStepIdx === idx;
@@ -387,7 +389,7 @@ export default function OrderLifecycleTab({ showToast }) {
                       onClick={() => setSelectedOrder(order)}
                     >
                       <td>
-                        <strong style={{ color: "#7b2cbf" }}>{order.order_sn}</strong>
+                        <strong style={{ color: "var(--brand)" }}>{order.order_sn}</strong>
                       </td>
                       <td>
                         <div style={{ fontSize: "12px", fontWeight: "600" }}>

@@ -261,7 +261,7 @@ export default function CarrierSimulationTab({ showToast }) {
                   return (
                     <tr key={order.order_sn} className={s.tableRow}>
                       <td>
-                        <strong style={{ color: "#7b2cbf" }}>{order.order_sn}</strong>
+                        <strong style={{ color: "var(--brand)" }}>{order.order_sn}</strong>
                         <div style={{ fontSize: "11px", color: "#6b7280" }}>
                           {pkg?.package_number || `PKG-${order.order_sn}`}
                         </div>

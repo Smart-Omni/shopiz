@@ -16,7 +16,7 @@ export default function SellerHeader({
           type="button"
           className={s.mobileMenuBtn}
           onClick={onToggleMobileMenu}
-          aria-label="Open menu"
+          aria-label="Mở menu"
         >
           <Menu size={20} />
         </button>
@@ -33,7 +33,7 @@ export default function SellerHeader({
 
         <div className={s.divider} />
 
-        <nav className={s.breadcrumb} aria-label="Breadcrumb">
+        <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
           <Link to="/seller?tab=orders_all" className={s.crumbLink}>
             Trang chủ
           </Link>
@@ -47,21 +47,21 @@ export default function SellerHeader({
           to="/test-control"
           className={s.switchShopBtn}
           style={{ background: "#f3e8ff", color: "#7b2cbf", borderColor: "#d8b4fe" }}
-          title="Bảng điều khiển Admin & Test Simulator"
-          aria-label="Test Control"
+          title="Bảng điều khiển quản trị & Kiểm thử mô phỏng"
+          aria-label="Trung tâm kiểm thử"
         >
           <Sliders size={14} />
-          <span>Test Control</span>
+          <span>Trung tâm kiểm thử</span>
         </Link>
 
         <Link
           to="/seller/select-shop"
           className={s.switchShopBtn}
-          title="Chuyển đổi Shop đang quản lý"
-          aria-label="Switch Shop"
+          title="Chuyển đổi Cửa hàng đang quản lý"
+          aria-label="Đổi cửa hàng"
         >
           <ArrowLeftRight size={14} />
-          <span>Switch Shop</span>
+          <span>Đổi cửa hàng</span>
         </Link>
 
         <div className={s.divider} />
@@ -77,7 +77,7 @@ export default function SellerHeader({
           type="button"
           className={s.iconBtn}
           title="Thông báo"
-          aria-label="Notifications"
+          aria-label="Thông báo"
         >
           <Bell size={18} />
         </button>
@@ -86,7 +86,7 @@ export default function SellerHeader({
           type="button"
           className={s.iconBtn}
           title="Trợ giúp"
-          aria-label="Help"
+          aria-label="Trợ giúp"
         >
           <CircleHelp size={18} />
         </button>

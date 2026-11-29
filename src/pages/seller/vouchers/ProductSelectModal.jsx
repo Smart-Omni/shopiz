@@ -202,7 +202,7 @@ export default function ProductSelectModal({
               Tính năng đăng tải danh sách sản phẩm bằng file Excel hiện đang được hoàn thiện.
             </p>
             <p style={{ color: "#999", fontSize: "12px", marginTop: "8px" }}>
-              Vui lòng chuyển sang tab <strong>Chọn</strong> để chọn trực tiếp các sản phẩm trong kho của Shop.
+              Vui lòng chuyển sang tab <strong>Chọn</strong> để chọn trực tiếp các sản phẩm trong kho của Cửa hàng.
             </p>
           </div>
         ) : (
@@ -307,7 +307,7 @@ export default function ProductSelectModal({
                                 <img src={thumb} alt={p.item_name} className={styles.productThumb} />
                               ) : (
                                 <div className={styles.productThumb} style={{ display: "grid", placeItems: "center", color: "#aaa", fontSize: "10px" }}>
-                                  No Img
+                                  Không có ảnh
                                 </div>
                               )}
                               <div className={styles.productDetails}>

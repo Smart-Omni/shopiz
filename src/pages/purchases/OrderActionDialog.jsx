@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useRef, useState } from "react";
 import { Star, Upload, Image as ImageIcon } from "lucide-react";
 import CheckoutDialog from "../checkout/CheckoutDialog";
@@ -17,15 +18,15 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
   function submit(e) {
     e.preventDefault();
     if (type === "review" && !rating) {
-      setError("Choose a star rating before submitting your review.");
+      setError("Chọn số sao trước khi gửi đánh giá.");
       return;
     }
     if (type === "cancel" && !reason) {
-      setError("Select a cancellation reason.");
+      setError("Chọn lý do hủy đơn.");
       return;
     }
     if (type === "return" && !reason) {
-      setError("Please select a return reason.");
+      setError("Vui lòng chọn lý do trả hàng.");
       return;
     }
     if (type === "review") {
@@ -37,10 +38,10 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
     }
   }
   const titles = {
-    review: order.review ? "Edit Review" : "Review Order",
-    cancel: "Cancel Order",
-    cancellation: "Cancellation Details",
-    return: "Request Return / Refund",
+    review: order.review ? "Sửa đánh giá" : "Kiểm tra đơn hàng",
+    cancel: "Hủy đơn hàng",
+    cancellation: "Chi tiết hủy đơn",
+    return: "Yêu cầu trả hàng / hoàn tiền",
   };
   return (
     <CheckoutDialog title={titles[type]} onClose={onClose}>
@@ -50,16 +51,16 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
           {type === "review" ? (
             <>
               <p className={s.demoNote}>
-                How was your order? Your review is saved for this demo only.
+                Bạn thấy đơn hàng thế nào? Đánh giá chỉ được lưu trong bản mô phỏng này.
               </p>
               <fieldset className={s.reviewStars}>
-                <legend>Overall rating</legend>
+                <legend>Đánh giá tổng thể</legend>
                 {[1, 2, 3, 4, 5].map((value) => (
                   <label key={value}>
                     <input
                       type="radio"
                       name="order-rating"
-                      aria-label={`${value} ${value === 1 ? "star" : "stars"}`}
+                      aria-label={`${value} ${value === 1 ? "sao" : "sao"}`}
                       checked={rating === value}
                       onChange={() => {
                         setRating(value);
@@ -75,13 +76,13 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
                 ))}
               </fieldset>
               <label className={s.formLabel} htmlFor="review-comment">
-                Your review (optional)
+                Nhận xét của bạn (không bắt buộc)
               </label>
               <textarea
                 id="review-comment"
                 maxLength={1000}
                 rows={4}
-                placeholder="Tell us about your purchase"
+                placeholder="Chia sẻ trải nghiệm mua hàng"
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
               />
@@ -89,11 +90,10 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
           ) : type === "cancel" ? (
             <>
               <p className={s.demoNote}>
-                Cancel this demo order before it is completed. This does not
-                issue a real refund or contact a seller.
+                Hủy đơn hàng mô phỏng trước khi hoàn thành. Thao tác này không hoàn tiền thực tế hoặc liên hệ người bán.
               </p>
               <label className={s.formLabel} htmlFor="cancel-reason">
-                Reason for cancellation
+                Lý do hủy đơn
               </label>
               <select
                 id="cancel-reason"
@@ -103,7 +103,7 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
                   setError("");
                 }}
               >
-                <option value="">Select a reason</option>
+                <option value="">Chọn lý do</option>
                 {[
                   "Changed my mind",
                   "Ordered the wrong item",
@@ -111,14 +111,14 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
                   "Delivery is taking too long",
                   "Other",
                 ].map((value) => (
-                  <option key={value}>{value}</option>
+                  <option key={value} value={value}>{viLabels[value] || value}</option>
                 ))}
               </select>
             </>
           ) : type === "return" ? (
             <>
               <p className={s.demoNote}>
-                Submit a return & refund request to Shopee for review. Refund amount is automatically computed based on order total.
+                Gửi yêu cầu trả hàng và hoàn tiền để Shopee xem xét. Số tiền hoàn được tự động tính theo tổng tiền đơn hàng.
               </p>
               <label className={s.formLabel} htmlFor="return-solution">
                 Phương án hỗ trợ
@@ -129,7 +129,7 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
                 onChange={(e) => setSolution(e.target.value)}
                 style={{ marginBottom: "0.75rem" }}
               >
-                <option value="RETURN_REFUND">Trả hàng &amp; Hoàn tiền (Gửi lại hàng cho Shop)</option>
+                <option value="RETURN_REFUND">Trả hàng & Hoàn tiền (Gửi lại hàng cho Cửa hàng)</option>
                 <option value="REFUND">Chỉ hoàn tiền (Không cần trả hàng)</option>
               </select>
 
@@ -151,21 +151,21 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
               </select>
               {reason === "CHANGE_OF_MIND" && (
                 <p className={s.demoNote} style={{ marginTop: "0.5rem", color: "#b45309" }}>
-                  Lưu ý: Lý do Đổi ý yêu cầu sản phẩm còn nguyên tem/nhãn mác và không áp dụng cho một số danh mục hạn chế (điện tử, đồ lót, thực phẩm tươi sống, voucher...).
+                  Lưu ý: Lý do Đổi ý yêu cầu sản phẩm còn nguyên tem/nhãn mác và không áp dụng cho một số danh mục hạn chế (điện tử, đồ lót, thực phẩm tươi sống, mã giảm giá...).
                 </p>
               )}
               <label className={s.formLabel} htmlFor="return-description" style={{ marginTop: "1rem" }}>
-                Description (optional)
+                Mô tả (không bắt buộc)
               </label>
               <textarea
                 id="return-description"
                 rows={3}
-                placeholder="Explain the issue with the delivered package..."
+                placeholder="Mô tả vấn đề với kiện hàng đã nhận..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
               <div style={{ marginTop: "1rem" }}>
-                <label className={s.formLabel}>Upload Photo Evidence</label>
+                <label className={s.formLabel}>Tải ảnh bằng chứng lên</label>
                 <input
                   type="file"
                   multiple
@@ -192,42 +192,42 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
                   }}
                 >
                   <Upload size={16} />
-                  {proofFiles.length ? `${proofFiles.length} file(s) selected` : "Select photos from device"}
+                  {proofFiles.length ? `${proofFiles.length} tệp đã chọn` : "Chọn ảnh từ thiết bị"}
                 </button>
               </div>
             </>
           ) : (
             <>
-              <p className={s.cancellationBadge}>Cancelled</p>
+              <p className={s.cancellationBadge}>Đã hủy</p>
               <dl className={s.breakdown}>
                 <div>
-                  <dt>Cancelled by</dt>
-                  <dd>You</dd>
+                  <dt>Người hủy</dt>
+                  <dd>Bạn</dd>
                 </div>
                 <div>
-                  <dt>Reason</dt>
+                  <dt>Lý do</dt>
                   <dd>
                     {order.cancellationReason ||
-                      "Cancelled by the buyer in sample history."}
+                      "Đã được người mua hủy trong lịch sử mẫu."}
                   </dd>
                 </div>
                 {order.cancelledAt && (
                   <div>
-                    <dt>Cancelled on</dt>
+                    <dt>Thời điểm hủy</dt>
                     <dd>
-                      {new Date(order.cancelledAt).toLocaleString("en-GB")}
+                      {new Date(order.cancelledAt).toLocaleString("vi-VN")}
                     </dd>
                   </div>
                 )}
                 <div>
-                  <dt>Order Total</dt>
+                  <dt>Tổng tiền đơn hàng</dt>
                   <dd>
                     {money(order.total)}
                   </dd>
                 </div>
               </dl>
               <p className={s.demoNote}>
-                This is a demo order. No real payment was collected or refunded.
+                Đây là đơn hàng mô phỏng. Không có thanh toán hoặc hoàn tiền thực tế.
               </p>
             </>
           )}
@@ -239,15 +239,15 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
         </div>
         <footer className={d.dialogFooter}>
           <button type="button" className={d.secondary} onClick={onClose}>
-            {type === "cancel" ? "Keep Order" : "Close"}
+            {type === "cancel" ? "Giữ đơn hàng" : "Đóng"}
           </button>
           {type !== "cancellation" && (
             <button type="submit" className={d.primary}>
               {type === "review"
-                ? "Submit Review"
+                ? "Gửi đánh giá"
                 : type === "return"
-                  ? "Submit Return Request"
-                  : "Confirm Cancellation"}
+                  ? "Gửi yêu cầu trả hàng"
+                  : "Xác nhận hủy"}
             </button>
           )}
         </footer>

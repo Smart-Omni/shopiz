@@ -40,8 +40,8 @@
   justify-content: center;
   gap: 8px;
   padding: 12px 22px;
-  border: 1px solid #111;
-  background: #111;
+  border: 1px solid var(--brand);
+  background: var(--brand);
   color: #fff;
   font: inherit;
   font-size: 12px;
@@ -49,7 +49,7 @@
   min-height: 41px;
 }
 .primary:hover {
-  background: #333;
+  background: var(--hover);
 }
 .primary:disabled {
   opacity: 0.45;
@@ -143,7 +143,7 @@
 .radios input,
 .addressType input,
 .defaultCheck input {
-  accent-color: #111;
+  accent-color: var(--brand);
 }
 .birthday {
   display: flex;

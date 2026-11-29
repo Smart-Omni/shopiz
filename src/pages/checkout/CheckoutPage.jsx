@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -101,7 +102,7 @@ export default function CheckoutPage() {
           ? { id: line.product.shopId, name: line.product.shopName || `Shop ${line.product.shopId}` }
           : getProductDetails(line.product).seller);
       const shopId = line.product?.shopId || seller?.id || "shop-001";
-      const shopName = line.product?.shopName || seller?.name || "Official Store";
+      const shopName = line.product?.shopName || seller?.name || "Cửa hàng chính hãng";
       const shop = { id: shopId, name: shopName };
 
       const group = list.find((g) => String(g.shop.id) === String(shop.id));
@@ -298,12 +299,12 @@ export default function CheckoutPage() {
     const batchPayload = {
       buyer_user_id: getNumericBuyerId(user?.id || 1001),
       buyer_username: user?.username || user?.name || "demo",
-      recipient_name: address.name || "Demo Shopper",
+      recipient_name: address.name || "Khách hàng mô phỏng",
       recipient_phone: address.phone || "0901234567",
       recipient_address: address.street || "Sample Address",
-      recipient_district: address.district || "District 1",
+      recipient_district: address.district || "Quận 1",
       recipient_city: address.city || "Ho Chi Minh City",
-      payment_method: payment === "wallet" ? "ShopeePay" : "Cash on Delivery",
+      payment_method: payment === "wallet" ? "ShopeePay" : "Thanh toán khi nhận hàng",
       orders: groups.map((group) => {
         const rawId = group.shop.id;
         const parsed = Number(rawId);
@@ -382,7 +383,7 @@ export default function CheckoutPage() {
           <span className={s.successIcon}>
             <CheckCircle2 size={44} strokeWidth={1.4} />
           </span>
-          <span className={s.eyebrow}>SHOPIZ SIMULATOR</span>
+          <span className={s.eyebrow}>MÔ PHỎNG Shopee</span>
           <h2>Đặt hàng thành công</h2>
           <p role="status">
             Đơn hàng của bạn đã được khởi tạo thành công trên hệ thống mô phỏng.
@@ -518,7 +519,7 @@ export default function CheckoutPage() {
           <section
             className={s.shopBlock}
             key={group.shop.id}
-            aria-label={`${group.shop.name} checkout`}
+            aria-label={`${group.shop.name} thanh toán`}
           >
             <div className={s.shopHeading}>
               <Link to={`/shop/${group.shop.id}`}>{group.shop.name}</Link>
@@ -526,7 +527,7 @@ export default function CheckoutPage() {
                 onClick={() => setEditor({ type: "chat", shop: group.shop })}
               >
                 <MessageCircle size={13} />
-                Chat Ngay
+                Trò chuyện Ngay
               </button>
             </div>
             {group.lines.map((line) => (
@@ -546,7 +547,7 @@ export default function CheckoutPage() {
                     {line.product.title}
                   </Link>
                   <span>
-                    Phân loại: {line.variant}
+                    Phân loại: {viLabels[line.variant] || line.variant}
                     {line.size ? ` · ${line.size}` : ""}
                   </span>
                 </div>
@@ -561,10 +562,10 @@ export default function CheckoutPage() {
             <div className={s.shopVoucher}>
               <span>
                 <Ticket size={15} />
-                Voucher của Shop
+                Mã giảm giá của Cửa hàng
               </span>
               <button onClick={() => setVoucherOpen(true)}>
-                Chọn Voucher
+                Chọn Mã giảm giá
                 <ChevronRight size={12} />
               </button>
             </div>
@@ -572,7 +573,7 @@ export default function CheckoutPage() {
               <label className={s.sellerNote}>
                 Lời nhắn:
                 <input
-                  aria-label={`Message to ${group.shop.name}`}
+                  aria-label={`Tin nhắn gửi tới ${group.shop.name}`}
                   placeholder="Lưu ý cho người bán..."
                   maxLength={200}
                   value={notes[group.shop.id] || ""}
@@ -589,7 +590,7 @@ export default function CheckoutPage() {
                   </span>
                   <strong>{method.name}</strong>
                   <button
-                    aria-label={`Change shipping for ${group.shop.name}`}
+                    aria-label={`Đổi vận chuyển cho ${group.shop.name}`}
                     onClick={() => {
                       setDraftShipping(method.id);
                       setEditor({ type: "shipping", shop: group.shop });
@@ -644,7 +645,7 @@ export default function CheckoutPage() {
         <div>
           <h2>
             <Ticket size={17} />
-            Shopiz Voucher
+            Mã giảm giá Shopee
           </h2>
           <div className={s.voucherActions}>
             <button onClick={() => setVoucherOpen(true)}>
@@ -653,7 +654,7 @@ export default function CheckoutPage() {
             </button>
             {appliedVoucher && (
               <button
-                aria-label="Remove checkout voucher"
+                aria-label="Bỏ mã giảm giá thanh toán"
                 onClick={() => applyVoucher("")}
               >
                 <X size={14} />
@@ -675,7 +676,7 @@ export default function CheckoutPage() {
           </span>
           <label>
             −{money(0)}
-            <input type="checkbox" disabled aria-label="Use Shopiz Coins" />
+            <input type="checkbox" disabled aria-label="Sử dụng xu Shopee" />
           </label>
         </div>
       </section>
@@ -725,7 +726,7 @@ export default function CheckoutPage() {
             </dd>
           </div>
           <div>
-            <dt>Giảm giá từ Voucher</dt>
+            <dt>Giảm giá từ Mã giảm giá</dt>
             <dd data-testid="checkout-discount">−{money(discount)}</dd>
           </div>
           <div className={s.grandTotal}>
@@ -739,7 +740,7 @@ export default function CheckoutPage() {
           <div>
             <p>
               Nhấn &ldquo;Đặt Hàng&rdquo; đồng nghĩa với việc bạn đồng ý tuân theo{" "}
-              <Link to="/info/terms-of-service">Điều khoản Shopiz</Link>.
+              <Link to="/info/terms-of-service">Điều khoản Shopee</Link>.
             </p>
             <small>
               <ShieldCheck size={13} />
@@ -772,7 +773,7 @@ export default function CheckoutPage() {
       )}
       {editor?.type === "shipping" && (
         <CheckoutDialog
-          title="Shipping options"
+          title="Tùy chọn vận chuyển"
           onClose={() => setEditor(null)}
         >
           <div className={s.dialogBody}>
@@ -812,7 +813,7 @@ export default function CheckoutPage() {
           </div>
           <footer className={s.dialogFooter}>
             <button className={s.secondary} onClick={() => setEditor(null)}>
-              Cancel
+              Hủy
             </button>
             <button
               className={s.primary}
@@ -821,14 +822,14 @@ export default function CheckoutPage() {
                 setEditor(null);
               }}
             >
-              Confirm shipping
+              Xác nhận vận chuyển
             </button>
           </footer>
         </CheckoutDialog>
       )}
       {editor?.type === "payment" && (
         <CheckoutDialog
-          title="Select payment method"
+          title="Chọn phương thức thanh toán"
           onClose={() => setEditor(null)}
         >
           <div className={s.dialogBody}>
@@ -853,14 +854,14 @@ export default function CheckoutPage() {
             <label className={`${s.methodChoice} ${s.unavailable}`}>
               <input type="radio" disabled />
               <span>
-                <strong>Credit / Debit Card</strong>
-                <small>Not connected. Do not enter real card details.</small>
+                <strong>Thẻ tín dụng / Ghi nợ</strong>
+                <small>Chưa kết nối. Không nhập thông tin thẻ thật.</small>
               </span>
             </label>
           </div>
           <footer className={s.dialogFooter}>
             <button className={s.secondary} onClick={() => setEditor(null)}>
-              Cancel
+              Hủy
             </button>
             <button
               className={s.primary}
@@ -869,25 +870,24 @@ export default function CheckoutPage() {
                 setEditor(null);
               }}
             >
-              Confirm payment
+              Xác nhận thanh toán
             </button>
           </footer>
         </CheckoutDialog>
       )}
       {editor?.type === "chat" && (
         <CheckoutDialog
-          title={`Chat with ${editor.shop.name}`}
+          title={`Trò chuyện với ${editor.shop.name}`}
           onClose={() => setEditor(null)}
         >
           <div className={s.dialogBody}>
             <p className={s.muted}>
-              Seller messaging is not connected in this simulator. Your checkout
-              notes remain on this page for the demo.
+              Nhắn tin với người bán chưa được kết nối trong mô phỏng này. Ghi chú thanh toán chỉ được giữ trên trang để minh họa.
             </p>
           </div>
           <footer className={s.dialogFooter}>
             <button className={s.primary} onClick={() => setEditor(null)}>
-              Close
+              Đóng
             </button>
           </footer>
         </CheckoutDialog>

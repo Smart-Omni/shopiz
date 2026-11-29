@@ -2,21 +2,23 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  min-width: 0;
 }
 
 /* Header & Filters */
 .toolbar {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  padding: 16px 20px;
+  background: #fff;
+  border-radius: 0;
+  border: 1px solid var(--admin-border);
+  padding: 16px 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  gap: 14px;
+  box-shadow: none;
+  min-width: 0;
 }
 
 .filterGroup {
@@ -24,6 +26,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .searchBox {
@@ -41,39 +44,52 @@
 
 .searchInput {
   padding: 8px 12px 8px 34px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid #d1d5db;
-  font-size: 13px;
-  min-width: 200px;
+  font-size: 12px;
+  min-width: 0;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 38px;
+  border-color: #d8d8d8;
+  color: #444;
+  background: #fff;
+  max-width: 100%;
+  width: 260px;
 }
 
 .searchInput:focus {
-  border-color: #7b2cbf;
-  box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.12);
+  border-color: var(--brand);
+  box-shadow: none;
 }
 
 .select {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid #d1d5db;
-  font-size: 13px;
+  font-size: 12px;
   background-color: #fff;
-  color: #374151;
+  color: #444;
   outline: none;
   cursor: pointer;
   transition: border-color 0.15s ease;
+  min-height: 38px;
+  border-color: #d8d8d8;
+  background: #fff;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .select:focus {
-  border-color: #7b2cbf;
+  border-color: var(--brand);
 }
 
 .toolbarActions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .btnOverdue {
@@ -84,11 +100,14 @@
   background: #fff1f2;
   border: 1px solid #fecdd3;
   color: #e11d48;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
+  min-height: 36px;
+  justify-content: center;
+  line-height: 1.5;
 }
 
 .btnOverdue:hover:not(:disabled) {
@@ -101,27 +120,34 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  color: #4b5563;
-  border-radius: 8px;
-  font-size: 13px;
+  background: #fff;
+  border: 1px solid #d8d8d8;
+  color: #555;
+  border-radius: 0;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
+  min-height: 36px;
+  justify-content: center;
+  line-height: 1.5;
 }
 
 .btnRefresh:hover {
-  background: #e5e7eb;
+  background: #fafafa;
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 /* Fast-Forward Control Card */
 .controllerCard {
-  background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
-  border: 1px solid #e9d5ff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(123, 44, 191, 0.06);
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: none;
+  border-top: 3px solid var(--brand);
+  min-width: 0;
 }
 
 .controllerHeader {
@@ -129,12 +155,14 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .controllerTitle {
   font-size: 16px;
-  font-weight: 700;
-  color: #581c87;
+  font-weight: 600;
+  color: #333;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -142,12 +170,12 @@
 
 .orderMetaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
-  background: #ffffff;
-  padding: 14px 18px;
-  border-radius: 10px;
-  border: 1px solid #f3e8ff;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  background: #fafafa;
+  padding: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--admin-border);
   margin-bottom: 20px;
 }
 
@@ -158,58 +186,66 @@
 }
 
 .metaLabel {
-  font-size: 11px;
-  font-weight: 600;
-  color: #6b7280;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--admin-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .metaValue {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1f2937;
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
+  overflow-wrap: anywhere;
 }
 
 .metaValueMono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
-  font-weight: 700;
-  color: #7b2cbf;
+  font-weight: 500;
+  color: var(--brand);
+  overflow-wrap: anywhere;
 }
 
 /* Status Pipeline Stepper */
 .stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
   position: relative;
   margin: 24px 0;
-  padding: 0 20px;
+  padding: 0;
+}
+
+.stepperRail {
+  position: absolute;
+  top: 16px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
 }
 
 .stepperTrack {
   position: absolute;
-  top: 18px;
-  left: 40px;
-  right: 40px;
-  height: 4px;
-  background: #e5e7eb;
+  inset: 0;
+  background: var(--admin-border);
   z-index: 1;
 }
 
 .stepperProgress {
   position: absolute;
-  top: 18px;
-  left: 40px;
-  height: 4px;
-  background: #7b2cbf;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--brand);
   z-index: 2;
   transition: width 0.3s ease;
 }
 
 .stepNode {
   position: relative;
+  min-width: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -230,13 +266,14 @@
   font-size: 13px;
   font-weight: 700;
   transition: all 0.2s ease;
+  border-width: 2px;
 }
 
 .stepNode.active .stepCircle {
-  border-color: #7b2cbf;
-  background: #7b2cbf;
+  border-color: var(--brand);
+  background: var(--brand);
   color: #fff;
-  box-shadow: 0 0 0 4px rgba(123, 44, 191, 0.2);
+  box-shadow: none;
 }
 
 .stepNode.completed .stepCircle {
@@ -246,145 +283,170 @@
 }
 
 .stepLabel {
-  font-size: 12px;
-  font-weight: 600;
-  color: #4b5563;
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
   text-align: center;
 }
 
 .stepNode.active .stepLabel {
-  color: #7b2cbf;
+  color: var(--brand);
   font-weight: 700;
 }
 
 /* Action Buttons Container */
 .actionsRow {
-  display: flex;
+  display: grid;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #f3e8ff;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--admin-soft);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .btnActionPay {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  padding: 10px 14px;
+  background: var(--brand);
   color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
+  min-height: 40px;
+  line-height: 1.6;
+  justify-content: center;
+  border-color: var(--brand);
 }
 
 .btnActionPay:hover:not(:disabled) {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  opacity: 1;
+  transform: none;
+  background: var(--hover);
 }
 
 .btnActionPickup {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 10px 14px;
+  background: #fff5f1;
+  color: #d8431f;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
+  min-height: 40px;
+  line-height: 1.6;
+  justify-content: center;
+  border-color: #ffd8cc;
 }
 
 .btnActionPickup:hover:not(:disabled) {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  opacity: 1;
+  transform: none;
+  background: #ffe4db;
 }
 
 .btnActionDeliver {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 10px 14px;
+  background: #edf9f1;
+  color: #18794e;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
+  min-height: 40px;
+  line-height: 1.6;
+  justify-content: center;
+  border-color: #b7e4c7;
 }
 
 .btnActionDeliver:hover:not(:disabled) {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  opacity: 1;
+  transform: none;
+  background: #d6f0df;
 }
 
 /* Orders Table Card */
 .tableCard {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--admin-border);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
+  min-width: 0;
 }
 
 .tableHeaderBar {
-  padding: 16px 20px;
-  background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 20px 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--admin-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .tableTitle {
-  font-size: 15px;
-  font-weight: 700;
-  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.5;
 }
 
 .tableCount {
   font-size: 12px;
   font-weight: 600;
-  background: #f3f4f6;
-  color: #4b5563;
+  background: #f5f5f5;
+  color: #666;
   padding: 3px 8px;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 .tableWrapper {
   overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  overscroll-behavior-inline: contain;
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 12px;
   text-align: left;
+  min-width: 760px;
+  line-height: 1.6;
 }
 
 .table th {
   padding: 12px 16px;
-  background: #f9fafb;
-  color: #6b7280;
-  font-weight: 600;
-  font-size: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+  color: #737373;
+  font-weight: 500;
+  font-size: 11px;
+  border-bottom: 1px solid var(--admin-border);
   white-space: nowrap;
 }
 
 .table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #f3f4f6;
-  color: #1f2937;
+  border-bottom: 1px solid #eeeeee;
+  color: #444;
   vertical-align: middle;
 }
 
@@ -394,11 +456,11 @@
 }
 
 .tableRow:hover {
-  background-color: #faf5ff;
+  background-color: var(--admin-soft);
 }
 
 .tableRow.selected {
-  background-color: #f3e8ff;
+  background-color: var(--admin-soft);
 }
 
 /* Badges */
@@ -406,10 +468,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -462,23 +524,24 @@
 }
 
 .btnMini {
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 5px 9px;
+  border-radius: 0;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
   transition: all 0.15s ease;
+  min-height: 30px;
 }
 
 .btnMiniPay {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-color: #bfdbfe;
+  background: var(--admin-soft);
+  color: var(--brand);
+  border-color: var(--admin-soft-border);
 }
 
 .btnMiniPay:hover {
-  background: #dbeafe;
+  background: #ffe4db;
 }
 
 .btnMiniPickup {
@@ -502,12 +565,16 @@
 }
 
 .emptyState {
-  padding: 48px 20px;
+  padding: 56px 24px;
   text-align: center;
-  color: #6b7280;
+  color: var(--admin-muted);
+  line-height: 1.8;
 }
 
 .emptyIcon {
   margin: 0 auto 12px;
   color: #9ca3af;
 }
+
+
+@media (max-width: 900px) { .orderMetaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 4px; } .actionsRow { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .toolbar, .controllerCard, .tableHeaderBar { padding: 18px; } .filterGroup, .toolbarActions, .searchBox { width: 100%; } .searchInput { width: 100%; border-radius: 4px; } .filterGroup > select { width: 100%; } .toolbarActions > button { flex: 1; } .orderMetaGrid { grid-template-columns: minmax(0, 1fr); gap: 14px; border-radius: 4px; } .stepLabel { width: 100%; } .tableTitle { font-size: 14px; } }

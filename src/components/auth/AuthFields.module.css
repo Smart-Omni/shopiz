@@ -124,14 +124,14 @@
   width: 100%;
   min-height: 44px;
   border: 0;
-  border-radius: 2px;
-  background: #111;
+  border-radius: 0;
+  background: var(--brand);
   color: white;
   font-size: 12px;
   font-weight: 500;
 }
 .submit:hover {
-  background: #292929;
+  background: var(--hover);
 }
 .switch {
   text-align: center;
@@ -168,7 +168,7 @@
   margin: 15px 0;
 }
 .checkbox input {
-  accent-color: #111;
+  accent-color: var(--brand);
   margin: 2px 0;
   min-width: 14px;
   min-height: 14px;

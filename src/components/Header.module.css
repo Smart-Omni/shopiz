@@ -3,7 +3,7 @@
   color: #fff;
 }
 .utilityBar {
-  background: #111;
+  background: var(--brand);
   color: #fff;
 }
 .cartHeader {
@@ -64,7 +64,7 @@
   height: 40px;
 }
 .cartHeader .search button {
-  background: #111;
+  background: var(--brand);
   border-radius: 0;
   flex-basis: 64px;
   width: 64px;
@@ -250,7 +250,7 @@
   width: 60px;
   height: 100%;
   padding: 0;
-  background: #292929;
+  background: var(--hover);
   color: #fff;
   border: 0;
   border-radius: 2px;
@@ -258,7 +258,7 @@
   place-items: center;
 }
 .search button:hover {
-  background: #111;
+  background: var(--brand);
 }
 .suggestions {
   display: flex;

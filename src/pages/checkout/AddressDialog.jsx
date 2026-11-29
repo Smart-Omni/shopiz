@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useState } from "react";
 import { Plus, MapPin } from "lucide-react";
 import CheckoutDialog from "./CheckoutDialog";
@@ -32,23 +33,23 @@ export default function AddressDialog({
   }
   return (
     <CheckoutDialog
-      title={draft ? "Delivery address" : "Select delivery address"}
+      title={draft ? "Địa chỉ giao hàng" : "Chọn địa chỉ giao hàng"}
       onClose={onClose}
     >
       {draft ? (
         <form noValidate onSubmit={submit}>
           <div className={s.dialogBody}>
             <p className={s.muted}>
-              Address changes apply to this checkout visit only.
+              Thay đổi địa chỉ chỉ áp dụng cho lần thanh toán này.
             </p>
             <div className={s.addressFields}>
               {[
-                ["name", "Full name", "name"],
-                ["phone", "Phone number", "tel"],
-                ["city", "City", "address-level1"],
-                ["district", "District", "address-level2"],
-                ["ward", "Ward", "address-level3"],
-                ["street", "Street address", "street-address"],
+                ["name", "Họ và tên", "name"],
+                ["phone", "Số điện thoại", "tel"],
+                ["city", "Tỉnh/Thành phố", "address-level1"],
+                ["district", "Quận/Huyện", "address-level2"],
+                ["ward", "Phường/Xã", "address-level3"],
+                ["street", "Địa chỉ cụ thể", "street-address"],
               ].map(([key, label, autocomplete]) => (
                 <div key={key} className={key === "street" ? s.wideField : ""}>
                   <label htmlFor={`address-${key}`}>{label}</label>
@@ -81,10 +82,10 @@ export default function AddressDialog({
               className={s.secondary}
               onClick={() => setDraft(null)}
             >
-              Back
+              Quay lại
             </button>
             <button className={s.primary} type="submit">
-              Save address
+              Lưu địa chỉ
             </button>
           </footer>
         </form>
@@ -92,8 +93,7 @@ export default function AddressDialog({
         <>
           <div className={s.dialogBody}>
             <p className={s.muted}>
-              These are fictional sample addresses. You can edit one for the
-              demo.
+              Đây là địa chỉ mẫu. Bạn có thể chỉnh sửa để trải nghiệm mô phỏng.
             </p>
             {addresses.map((address) => (
               <div
@@ -113,10 +113,10 @@ export default function AddressDialog({
                       <small>{address.phone}</small>
                     </strong>
                     <span>{formatAddress(address)}</span>
-                    {address.isDefault && <em>Default</em>}
+                    {address.isDefault && <em>Mặc định</em>}
                   </span>
                 </label>
-                <button onClick={() => edit(address)}>Edit</button>
+                <button onClick={() => edit(address)}>Sửa</button>
               </div>
             ))}
             <button
@@ -137,12 +137,12 @@ export default function AddressDialog({
             >
               <Plus size={15} />
               <MapPin size={15} />
-              Add new address
+              Thêm địa chỉ mới
             </button>
           </div>
           <footer className={s.dialogFooter}>
             <button className={s.secondary} onClick={onClose}>
-              Cancel
+              Hủy
             </button>
             <button
               className={s.primary}
@@ -150,7 +150,7 @@ export default function AddressDialog({
                 onSave(addresses.find((address) => address.id === chosen))
               }
             >
-              Confirm
+              Xác nhận
             </button>
           </footer>
         </>

@@ -18,7 +18,7 @@
   padding: 24px;
 }
 .identity {
-  background: #292929;
+  background: var(--hover);
   color: #fff;
   padding: 22px;
   border-radius: 3px;
@@ -37,7 +37,7 @@
   border: 1px solid #aaa;
   border-radius: 50%;
   flex-shrink: 0;
-  background: #444;
+  background: var(--hover);
 }
 .avatar small {
   position: absolute;
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 6px;
   font-size: 9px;
-  color: #d4d4d4;
+  color: #fff;
   margin: 0 0 7px;
 }
 .brandRow p > span {
@@ -71,7 +71,7 @@
 }
 .brandRow > div > small {
   font-size: 9px;
-  color: #b9b9b9;
+  color: #fff;
 }
 .profileActions {
   display: flex;
@@ -276,7 +276,7 @@
   display: inline-flex;
   align-items: center;
   gap: 25px;
-  background: #111;
+  background: var(--brand);
   color: white;
   padding: 12px 20px;
   font-size: 11px;
@@ -327,7 +327,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  background: #1c1c1c;
+  background: var(--brand-deep);
   color: #fff;
   padding: 30px 35px;
   margin: 20px 0;
@@ -421,7 +421,7 @@
   place-items: center;
   align-self: stretch;
   flex: 0 0 100px;
-  background: #292929;
+  background: var(--hover);
   color: white;
   font-size: 20px;
   font-weight: 600;
@@ -488,7 +488,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #292929;
+  background: var(--hover);
   color: white;
   padding: 25px 35px;
   margin-top: 25px;
@@ -606,7 +606,7 @@
   white-space: nowrap;
 }
 .sortBar > .activeSort {
-  background: #111;
+  background: var(--brand);
   color: white;
 }
 .sortBar select {
@@ -636,7 +636,7 @@
   font-size: 12px;
 }
 .pagination button[aria-current="page"] {
-  background: #111;
+  background: var(--brand);
   color: white;
 }
 .pagination button:disabled {
@@ -702,7 +702,7 @@
   gap: 12px;
   font-size: 11px;
   padding: 12px 18px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   margin-top: 20px;
 }

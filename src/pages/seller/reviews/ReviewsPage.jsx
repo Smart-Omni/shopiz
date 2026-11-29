@@ -152,7 +152,7 @@ export default function ReviewsPage({ shopId }) {
     <div className={styles.topGrid}>
       <section className={styles.overview}>
         <div className={styles.overviewHeader}>
-          <h1>Đánh Giá Shop</h1>
+          <h1>Đánh Giá Cửa hàng</h1>
           <span className={styles.shopRating}><Star size={20} fill="currentColor" /> {summary?.rating == null ? "—" : Number(summary.rating).toFixed(2)}<small>/5</small></span>
           <span className={styles.period}>{formatPeriod(summary?.period)}</span>
         </div>
@@ -178,7 +178,7 @@ export default function ReviewsPage({ shopId }) {
     </div>
 
     <section className={styles.listCard}>
-      <h2>Danh sách đánh giá shop</h2>
+      <h2>Danh sách đánh giá cửa hàng</h2>
       <div className={styles.statusRow}>
         <strong>Trạng thái</strong>
         {STATUS_FILTERS.map(([value, label, countKey]) => <button key={value} type="button" className={status === value ? styles.statusActive : ""} onClick={() => selectStatus(value)}>{label} ({counts[countKey] ?? 0})</button>)}
@@ -202,8 +202,8 @@ export default function ReviewsPage({ shopId }) {
           <div className={styles.recordBody}>
             <div className={styles.productInfo}>{review.item_image ? <img src={review.item_image} alt="" /> : <div className={styles.noImage}>Ảnh sản phẩm</div>}<div><strong>{review.item_name}</strong>{review.model_name && <small>{review.model_name}</small>}</div></div>
             <div className={styles.reviewBody}><div className={styles.ratingLine}><StarRating value={review.rating_star} /><time>{formatDate(review.create_time)}</time></div><p>{review.comment || "Người mua chỉ gửi đánh giá sao."}</p>
-              {review.reply && <div className={styles.replySaved}><strong>Phản hồi của Shop</strong><p>{review.reply}</p><small>{formatDate(review.reply_time)}</small></div>}
-              {!review.reply && <div className={styles.replyComposer}><textarea aria-label={`Phản hồi đánh giá của ${review.buyer_username}`} value={replyDrafts[review.comment_id] || ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [review.comment_id]: event.target.value }))} placeholder="Nhập phản hồi của Shop…" rows={2} /><button type="button" disabled={replying === review.comment_id} onClick={() => submitReply(review)}>{replying === review.comment_id ? "Đang gửi…" : "Trả lời"}</button></div>}
+              {review.reply && <div className={styles.replySaved}><strong>Phản hồi của Cửa hàng</strong><p>{review.reply}</p><small>{formatDate(review.reply_time)}</small></div>}
+              {!review.reply && <div className={styles.replyComposer}><textarea aria-label={`Phản hồi đánh giá của ${review.buyer_username}`} value={replyDrafts[review.comment_id] || ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [review.comment_id]: event.target.value }))} placeholder="Nhập phản hồi của Cửa hàng…" rows={2} /><button type="button" disabled={replying === review.comment_id} onClick={() => submitReply(review)}>{replying === review.comment_id ? "Đang gửi…" : "Trả lời"}</button></div>}
             </div>
             <div className={styles.actionCell}>{review.reply ? <span className={styles.replied}><Check size={15} /> Đã trả lời</span> : <span>Cần phản hồi</span>}</div>
           </div>

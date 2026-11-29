@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useState } from "react";
 import {
   Star,
@@ -11,7 +12,7 @@ import s from "./ProductPage.module.css";
 export function Stars({ rating }) {
   const numRating = Number(rating) || 5;
   return (
-    <span className={s.stars} aria-label={`${numRating} out of 5 stars`}>
+    <span className={s.stars} aria-label={`${numRating} trên 5 sao`}>
       {Array.from({ length: 5 }, (_, i) => (
         <Star
           key={i}
@@ -45,20 +46,20 @@ export default function ProductReviews({ product, reviews }) {
   }
   return (
     <section className={s.section} id="product-reviews">
-      <h2 className={s.sectionTitle}>PRODUCT RATINGS</h2>
+      <h2 className={s.sectionTitle}>ĐÁNH GIÁ SẢN PHẨM</h2>
       <div className={s.reviewSummary}>
         <div>
           <strong>
             {prodRating}
-            <small> out of 5</small>
+            <small> trên 5</small>
           </strong>
           <Stars rating={Number(prodRating)} />
-          <span>{safeReviews.length} sample reviews</span>
+          <span>{safeReviews.length} đánh giá mẫu</span>
         </div>
         <div
           className={s.reviewFilters}
           role="group"
-          aria-label="Filter reviews"
+          aria-label="Lọc đánh giá"
         >
           {[
             "All",
@@ -75,7 +76,7 @@ export default function ProductReviews({ product, reviews }) {
               className={filter === value ? s.selectedOption : ""}
               onClick={() => select(value)}
             >
-              {value} (
+              {viLabels[value] || value} (
               {
                 safeReviews.filter(
                   (r) =>
@@ -101,9 +102,9 @@ export default function ProductReviews({ product, reviews }) {
                 <h3>{review.name}</h3>
                 <Stars rating={review.rating} />
                 <p className={s.reviewMeta}>
-                  {review.date} · {review.variant}{" "}
+                  {review.date} · {viLabels[review.variant] || review.variant}{" "}
                   <span>
-                    <Check size={11} /> Sample purchase
+                    <Check size={11} /> Đơn mua mẫu
                   </span>
                 </p>
                 <p>{review.text}</p>
@@ -111,13 +112,13 @@ export default function ProductReviews({ product, reviews }) {
                   <img
                     className={s.reviewPhoto}
                     src={prodImg}
-                    alt={`Sample product photo for ${review.variant}`}
+                    alt={`Ảnh sản phẩm mẫu cho ${viLabels[review.variant] || review.variant}`}
                     loading="lazy"
                   />
                 )}
                 {review.response && (
                   <div className={s.sellerResponse}>
-                    <strong>Seller’s response</strong>
+                    <strong>Phản hồi của người bán</strong>
                     <p>{review.response}</p>
                   </div>
                 )}
@@ -133,21 +134,21 @@ export default function ProductReviews({ product, reviews }) {
                   }
                 >
                   <ThumbsUp size={13} />
-                  Helpful{helpful.includes(review.id) ? " (1)" : ""}
+                  Hữu ích{helpful.includes(review.id) ? " (1)" : ""}
                 </button>
               </div>
             </article>
           ))
         ) : (
           <p className={s.emptyReviews}>
-            No sample reviews match this filter. Try another rating.
+            Không có đánh giá mẫu phù hợp. Hãy thử mức đánh giá khác.
           </p>
         )}
       </div>
       {pages > 1 && (
-        <nav className={s.pagination} aria-label="Review pages">
+        <nav className={s.pagination} aria-label="Các trang đánh giá">
           <button
-            aria-label="Previous review page"
+            aria-label="Trang đánh giá trước"
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           >
@@ -163,7 +164,7 @@ export default function ProductReviews({ product, reviews }) {
             </button>
           ))}
           <button
-            aria-label="Next review page"
+            aria-label="Trang đánh giá tiếp theo"
             disabled={page === pages}
             onClick={() => setPage(page + 1)}
           >

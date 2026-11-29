@@ -81,9 +81,9 @@
 .codeForm button {
   min-height: 40px;
   padding: 10px 18px;
-  background: #111;
+  background: var(--brand);
   color: white;
-  border: 1px solid #111;
+  border: 1px solid var(--brand);
   font-size: 11px;
   text-transform: uppercase;
 }
@@ -143,7 +143,7 @@
   flex-direction: column;
   gap: 8px;
   flex: 0 0 120px;
-  background: #292929;
+  background: var(--hover);
   color: white;
   padding: 15px 10px;
   text-align: center;
@@ -210,7 +210,7 @@
 .card > input {
   align-self: center;
   margin: 0 17px 0 0;
-  accent-color: #111;
+  accent-color: var(--brand);
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -278,8 +278,8 @@
   color: #bbb;
 }
 .footer .confirm {
-  background: #111;
-  border-color: #111;
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
 }
 .footer .confirm:disabled {

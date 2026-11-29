@@ -71,10 +71,10 @@ export default function OAuthTab({ showToast }) {
     try {
       await navigator.clipboard.writeText(authUrl);
       setCopied(true);
-      showToast?.("Đã sao chép link uỷ quyền OAuth 2.0 vào Clipboard!", "success");
+      showToast?.("Đã sao chép liên kết uỷ quyền OAuth 2.0 vào bộ nhớ tạm!", "success");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      showToast?.("Không thể sao chép tự động, vui lòng chọn và copy thủ công", "warning");
+      showToast?.("Không thể sao chép tự động, vui lòng chọn và sao chép thủ công", "warning");
     }
   };
 
@@ -129,7 +129,7 @@ export default function OAuthTab({ showToast }) {
           <div>
             <div className={s.cardTitle}>
               <KeyRound size={20} className={s.cardTitleIcon} />
-              Tạo Đường dẫn Uỷ quyền OAuth 2.0 (Shopee Partner Auth Link)
+              Tạo Đường dẫn Uỷ quyền OAuth 2.0 (Shopee Partner Auth liên kết)
             </div>
             <div className={s.cardSubtitle}>
               Sinh URL uỷ quyền tiêu chuẩn cho Người Bán liên kết gian hàng với Partner App
@@ -166,7 +166,7 @@ export default function OAuthTab({ showToast }) {
           <div className={s.urlActions}>
             <button className={s.btnCopy} onClick={handleCopyUrl}>
               <Copy size={14} />
-              {copied ? "Đã sao chép!" : "Sao chép Link"}
+              {copied ? "Đã sao chép!" : "Sao chép liên kết"}
             </button>
             <a
               href={authUrl}
@@ -186,7 +186,7 @@ export default function OAuthTab({ showToast }) {
             Quy trình Xác thực Shopee Open API v2 OAuth 2.0:
           </div>
           <div>
-            1. Người Bán truy cập liên kết trên, đăng nhập tài khoản Shop và nhấn chấp thuận cấp quyền
+            1. Người Bán truy cập liên kết trên, đăng nhập tài khoản Cửa hàng và nhấn chấp thuận cấp quyền
             cho Partner.
             <br />
             2. Shopee điều hướng trở lại <code>redirect</code> với tham số <code>code</code> (thời hạn
@@ -196,7 +196,7 @@ export default function OAuthTab({ showToast }) {
             quyền lấy <strong>access_token</strong> (thời hạn 4 tiếng) và{" "}
             <strong>refresh_token</strong> (thời hạn 30 ngày).
             <br />
-            4. Hệ thống hỗ trợ <em>Grace Period</em> 5 phút: token cũ vẫn hợp lệ trong vòng 5 phút sau
+            4. Hệ thống hỗ trợ <em>Thời gian gia hạn</em> 5 phút: token cũ vẫn hợp lệ trong vòng 5 phút sau
             khi refresh để đảm bảo không bị gián đoạn các luồng gọi API song song.
           </div>
         </div>
@@ -208,10 +208,10 @@ export default function OAuthTab({ showToast }) {
           <div>
             <div className={s.cardTitle}>
               <Store size={20} className={s.cardTitleIcon} />
-              Quản lý Gian hàng & Token Giám sát (Multi-Shop Inspector)
+              Quản lý Gian hàng & Token Giám sát (Multi-Cửa hàng Inspector)
             </div>
             <div className={s.cardSubtitle}>
-              Trực quan hóa trạng thái kết nối, chế độ tạm nghỉ và vòng đời access_token của từng shop
+              Trực quan hóa trạng thái kết nối, chế độ tạm nghỉ và vòng đời access_token của từng cửa hàng
             </div>
           </div>
 
@@ -253,7 +253,7 @@ export default function OAuthTab({ showToast }) {
                     <td>
                       <div className={s.shopInfo}>
                         <span className={s.shopName}>{shop.shop_name}</span>
-                        <span className={s.shopId}>Shop ID: {shop.shop_id}</span>
+                        <span className={s.shopId}>Cửa hàng ID: {shop.shop_id}</span>
                       </div>
                     </td>
                     <td>
@@ -288,7 +288,7 @@ export default function OAuthTab({ showToast }) {
                         </span>
                       ) : tokenStatus === "GRACE_PERIOD" ? (
                         <span className={`${s.badge} ${s.badgeGrace}`}>
-                          <Clock size={12} /> Grace Period
+                          <Clock size={12} /> Thời gian gia hạn
                         </span>
                       ) : (
                         <span className={`${s.badge} ${s.badgeExpired}`}>
