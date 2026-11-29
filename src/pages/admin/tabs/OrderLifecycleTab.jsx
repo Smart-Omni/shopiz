@@ -387,7 +387,7 @@ export default function OrderLifecycleTab({ showToast }) {
                       onClick={() => setSelectedOrder(order)}
                     >
                       <td>
-                        <strong style={{ color: "#7b2cbf" }}>{order.order_sn}</strong>
+                        <strong style={{ color: "var(--brand)" }}>{order.order_sn}</strong>
                       </td>
                       <td>
                         <div style={{ fontSize: "12px", fontWeight: "600" }}>

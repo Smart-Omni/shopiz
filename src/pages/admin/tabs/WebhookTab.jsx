@@ -203,7 +203,7 @@ export default function WebhookTab({ showToast }) {
           <div className={s.cardHead}>
             <div>
               <h3 className={s.cardTitle}>
-                <Radio size={16} color="#7b2cbf" />
+                <Radio size={16} color="var(--brand)" />
                 Cấu Hình Địa Chỉ Nhận Webhook
               </h3>
               <p className={s.cardDesc}>
@@ -251,7 +251,7 @@ export default function WebhookTab({ showToast }) {
           <div className={s.cardHead}>
             <div>
               <h3 className={s.cardTitle}>
-                <Play size={16} color="#7b2cbf" />
+                <Play size={16} color="var(--brand)" />
                 Phát Webhook Sự Kiện Thủ Công
               </h3>
               <p className={s.cardDesc}>
@@ -329,7 +329,7 @@ export default function WebhookTab({ showToast }) {
         <div className={s.cardHead}>
           <div>
             <h3 className={s.cardTitle}>
-              <Clock size={16} color="#7b2cbf" />
+              <Clock size={16} color="var(--brand)" />
               Nhật Ký Phát Webhook (Delivery Audit Stream)
               <span style={{ fontSize: 11, fontWeight: 700, background: "#f3f4f6", padding: "2px 8px", borderRadius: 10, color: "#6b7280" }}>
                 {totalLogs} lượt ghi
@@ -433,7 +433,7 @@ export default function WebhookTab({ showToast }) {
                       {formatTimestamp(log.created_at)}
                     </td>
                     <td>
-                      <span style={{ fontWeight: 700, color: "#7b2cbf" }}>
+                      <span style={{ fontWeight: 700, color: "var(--brand)" }}>
                         Mã {log.push_code}
                       </span>
                     </td>

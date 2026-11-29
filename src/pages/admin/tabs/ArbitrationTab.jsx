@@ -166,7 +166,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
       <div className={s.cardHead}>
         <div>
           <h2 className={s.cardTitle}>
-            <Gavel size={18} color="#7b2cbf" />
+            <Gavel size={18} color="var(--brand)" />
             Cổng Trọng Tài & Nghiệm Thu Kho Shopee Nền tảng
           </h2>
           <p className={s.cardDesc}>
@@ -421,11 +421,11 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
 
               {/* Platform Ruling if any */}
               {activeModal.item.ruling_notes && (
-                <div className={s.detailSection} style={{ background: "#faf5ff", borderColor: "#e9d5ff" }}>
-                  <div className={s.sectionHeader} style={{ color: "#6b21a8" }}>
+                <div className={s.detailSection} style={{ background: "var(--admin-soft)", borderColor: "var(--admin-soft-border)" }}>
+                  <div className={s.sectionHeader} style={{ color: "var(--brand)" }}>
                     <Gavel size={14} /> Phán Quyết Trọng Tài Shopee Nền tảng
                   </div>
-                  <div style={{ color: "#4c1d95", fontWeight: 600 }}>{activeModal.item.ruling_notes}</div>
+                  <div style={{ color: "var(--brand)", fontWeight: 600 }}>{activeModal.item.ruling_notes}</div>
                 </div>
               )}
             </div>
@@ -536,7 +536,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
           <div className={modalS.modalBox}>
             <div className={modalS.modalHeader}>
               <h3 className={modalS.modalTitle}>
-                <Gavel size={18} color="#7b2cbf" style={{ display: "inline", marginRight: 6 }} />
+                <Gavel size={18} color="var(--brand)" style={{ display: "inline", marginRight: 6 }} />
                 Phán Quyết Trọng Tài Shopee: {activeModal.item.return_sn}
               </h3>
               <button type="button" className={modalS.modalCloseBtn} onClick={() => setActiveModal(null)}>
@@ -576,12 +576,12 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               {verdict === "SELLER_WIN" && (
                 <div
                   style={{
-                    background: "#f5f3ff",
-                    border: "1px solid #ddd6fe",
+                    background: "var(--admin-soft)",
+                    border: "1px solid var(--admin-soft-border)",
                     borderRadius: 6,
                     padding: "10px 12px",
                     fontSize: 12,
-                    color: "#5b21b6",
+                    color: "var(--brand)",
                   }}
                 >
                   <strong>Giải ngân cho Cửa hàng:</strong> Bác bỏ yêu cầu hoàn tiền của Người mua; Cửa hàng nhận đủ doanh thu đơn hàng ban đầu (0 ₫ bồi thường thêm).
