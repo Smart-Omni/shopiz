@@ -324,7 +324,7 @@
   color: #fff;
   border: none;
   padding: 8px 18px;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;

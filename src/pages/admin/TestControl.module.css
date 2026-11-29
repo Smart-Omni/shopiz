@@ -26,16 +26,16 @@
 .header { background: var(--brand); color: #fff; border-bottom: 1px solid #ffffff30; }
 .headerInner { max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brandGroup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brandIcon { width: 36px; height: 36px; background: #ffffff18; border: 1px solid #ffffff70; display: grid; place-items: center; flex-shrink: 0; }
+.brandIcon { width: 36px; height: 36px; background: #ffffff18; border: 1px solid #ffffff70; display: grid; place-items: center; flex-shrink: 0; border-radius: 6px; }
 .brandTitles { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .brandTitleRow { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .brandName { font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -.8px; }
 .workspaceName { font-size: 15px; font-weight: 500; border-left: 1px solid #ffffff70; padding-left: 12px; }
-.badgeAdmin { font-size: 9px; letter-spacing: .4px; padding: 2px 6px; background: #ffffff18; border: 1px solid #ffffff45; }
+.badgeAdmin { font-size: 9px; letter-spacing: .4px; padding: 2px 6px; background: #ffffff18; border: 1px solid #ffffff45; border-radius: 4px; }
 .brandSubtitle { font-size: 10px; opacity: .9; }
 .headerActions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 .onlineBadge { flex-basis: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 10px; margin-bottom: 2px; }
-.pulseDot { width: 6px; height: 6px; background: #fff; }
+.pulseDot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
 .navLinkBtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 10px; font-size: 11px; border: 1px solid #ffffff80; background: transparent; color: #fff; transition: background .15s; }
 .navLinkBtn:hover { background: #ffffff20; }
 .sellerBtn { background: #fff; color: var(--brand); border-color: #fff; }
@@ -47,11 +47,11 @@
 .bannerContent p { font-size: 12px; color: var(--admin-muted); margin: 0; line-height: 1.8; max-width: 740px; }
 .shopSelectorWrap { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .shopSelectorLabel { font-size: 12px; font-weight: 500; }
-.shopSelect { width: 100%; min-width: 0; min-height: 40px; padding: 10px 32px 10px 12px; border: 1px solid var(--admin-border); background: #fff; color: #444; font-size: 12px !important; cursor: pointer; }
+.shopSelect { width: 100%; min-width: 0; min-height: 40px; padding: 10px 32px 10px 12px; border: 1px solid var(--admin-border); background: #fff; color: #444; font-size: 12px !important; cursor: pointer; border-radius: 4px; }
 .shopSelect:focus { border-color: var(--brand); }
 .mainContent { max-width: 1280px; width: 100%; min-width: 0; margin: 0 auto; padding: 24px; flex: 1; }
 .kpiGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-.kpiCard { position: relative; min-width: 0; padding: 18px 20px; border: 1px solid var(--admin-border); background: #fff; display: flex; flex-direction: column; }
+.kpiCard { position: relative; min-width: 0; padding: 18px 20px; border: 1px solid var(--admin-border); background: #fff; display: flex; flex-direction: column; border-radius: 8px; }
 .kpiIcon { position: absolute; top: 18px; right: 16px; box-sizing: content-box; padding: 8px; color: var(--brand); background: var(--admin-soft); }
 .kpiTitle { padding-right: 36px; min-height: 32px; font-size: 10px; line-height: 1.6; font-weight: 600; color: #666; letter-spacing: .25px; text-transform: uppercase; }
 .kpiValue { margin: 7px 0 5px; font-size: 30px; line-height: 1.2; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
@@ -62,10 +62,10 @@
 .tabBtn > svg { flex-shrink: 0; color: var(--brand); }
 .tabBtn:hover { background: #fafafa; color: var(--brand); }
 .tabBtn.activeTab { background: var(--admin-soft); color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
-.tabBadge { position: absolute; top: 12px; right: 10px; padding: 1px 5px; background: #f5f5f5; color: #666; font-size: 9px; line-height: 1.5; }
+.tabBadge { position: absolute; top: 12px; right: 10px; padding: 1px 5px; background: #f5f5f5; color: #666; font-size: 9px; line-height: 1.5; border-radius: 999px; }
 .activeTab .tabBadge { background: #ffe4db; color: var(--brand); }
 .toastWrap { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px); }
-.toast { pointer-events: auto; background: #fff; color: #444; padding: 13px 18px; border: 1px solid var(--admin-border); border-left: 3px solid var(--brand); font-size: 12px; box-shadow: 0 4px 20px #00000014; display: flex; align-items: center; gap: 10px; animation: slideUp .2s ease-out; }
+.toast { pointer-events: auto; background: #fff; color: #444; padding: 13px 18px; border: 1px solid var(--admin-border); border-left: 3px solid var(--brand); font-size: 12px; box-shadow: 0 4px 20px #00000014; display: flex; align-items: center; gap: 10px; animation: slideUp .2s ease-out; border-radius: 8px; }
 .toast > svg { flex-shrink: 0; color: var(--brand); }
 .toastSuccess { border-left-color: #059669; }
 .toastSuccess > svg { color: #059669; }
@@ -73,7 +73,7 @@
 .toastError > svg { color: #dc2626; }
 @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .modalBackdrop { position: fixed; inset: 0; z-index: 100; background: #0007; display: flex; align-items: center; justify-content: center; padding: 20px; }
-.modalBox { background: #fff; width: 100%; max-width: 700px; max-height: calc(100dvh - 40px); min-width: 0; overflow: hidden; border: 1px solid var(--admin-border); box-shadow: 0 12px 50px #0002; display: flex; flex-direction: column; }
+.modalBox { background: #fff; width: 100%; max-width: 700px; max-height: calc(100dvh - 40px); min-width: 0; overflow: hidden; border: 1px solid var(--admin-border); box-shadow: 0 12px 50px #0002; display: flex; flex-direction: column; border-radius: 8px; }
 .modalHeader { padding: 20px 24px; border-bottom: 1px solid var(--admin-border); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-shrink: 0; }
 .modalTitle { font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0; color: #333; overflow-wrap: anywhere; }
 .modalCloseBtn { display: grid; place-items: center; flex-shrink: 0; background: #fff; border: 1px solid var(--admin-border); color: #737373; padding: 5px; cursor: pointer; }
@@ -98,7 +98,7 @@
   .bannerContent h1 { font-size: 22px; }
   .mainContent { padding: 16px; }
   .kpiGrid { gap: 10px; margin-bottom: 16px; }
-  .kpiCard { padding: 14px; }
+  .kpiCard { padding: 14px; border-radius: 8px; }
   .kpiIcon { display: none; }
   .kpiTitle { padding: 0; min-height: 32px; font-size: 9px; }
   .kpiValue { font-size: 26px; }
@@ -109,8 +109,8 @@
   .tabBtn.activeTab { border-bottom-color: var(--brand); }
   .toastWrap { bottom: 16px; right: 16px; }
   .modalBackdrop { padding: 12px; }
-  .modalBox { max-height: calc(100dvh - 24px); }
+  .modalBox { max-height: calc(100dvh - 24px); border-radius: 8px; }
   .modalHeader, .modalBody { padding: 18px; }
-  .modalFooter { padding: 14px 18px; }.brandGroup { align-items: flex-start; } .brandIcon { margin-top: 2px; }
+  .modalFooter { padding: 14px 18px; }.brandGroup { align-items: flex-start; } .brandIcon { margin-top: 2px; border-radius: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; border-radius: 8px; } }

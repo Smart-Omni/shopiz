@@ -22,14 +22,12 @@
 * {
   box-sizing: border-box;
 }
-/* Keep every surface square, including CSS Modules and inline component styles. */
-*,
-*::before,
-*::after {
-  border-radius: 0 !important;
-}
-::-webkit-scrollbar-thumb,
-::-webkit-scrollbar-track {
+/* Action buttons stay square; badges, switches and other surfaces keep their own radius. */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
   border-radius: 0 !important;
 }
 body {
