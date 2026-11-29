@@ -124,7 +124,7 @@ export default function TestControlPage() {
 
   return (
     <div className={s.container}>
-      {/* 1. Admin Top Utility Header */}
+      {/* Workspace header */}
       <header className={s.header}>
         <div className={s.headerInner}>
           <div className={s.brandGroup}>
@@ -133,7 +133,8 @@ export default function TestControlPage() {
             </div>
             <div className={s.brandTitles}>
               <div className={s.brandTitleRow}>
-                <span className={s.brandName}>Bảng điều khiển nền tảng Shopee</span>
+                <span className={s.brandName}>Shopee</span>
+                <span className={s.workspaceName}>Trung tâm kiểm thử</span>
                 <span className={s.badgeAdmin}>Môi trường kiểm thử quản trị</span>
               </div>
               <span className={s.brandSubtitle}>
@@ -157,10 +158,11 @@ export default function TestControlPage() {
         </div>
       </header>
 
-      {/* 2. Admin Hero Purple Banner */}
+      {/* Workspace overview */}
       <div className={s.banner}>
         <div className={s.bannerInner}>
           <div className={s.bannerContent}>
+            <div className={s.breadcrumb}>Shopee / Quản trị nền tảng</div>
             <h1>Trung tâm Kiểm thử & Điều khiển Nền tảng</h1>
             <p>
               Bảng điều khiển quản trị toàn diện: Thẩm định khiếu nại Trả hàng/Hoàn tiền,
@@ -170,8 +172,9 @@ export default function TestControlPage() {
           </div>
 
           <div className={s.shopSelectorWrap}>
-            <span style={{ color: "#e9d5ff", fontWeight: 600 }}>Cửa hàng mục tiêu:</span>
+            <label className={s.shopSelectorLabel} htmlFor="test-control-shop">Cửa hàng mục tiêu</label>
             <select
+              id="test-control-shop"
               className={s.shopSelect}
               value={selectedShop}
               onChange={(e) => setSelectedShop(e.target.value)}
@@ -188,8 +191,9 @@ export default function TestControlPage() {
       {/* 3. Main Body */}
       <main className={s.mainContent}>
         {/* KPI Summary Cards */}
-        <div className={s.kpiGrid}>
+        <div className={s.kpiGrid} aria-label="Tổng quan nền tảng">
           <div className={s.kpiCard}>
+            <Gavel className={s.kpiIcon} size={18} aria-hidden="true" />
             <span className={s.kpiTitle}>Khiếu nại Chờ Shopee Phán quyết</span>
             <span className={s.kpiValue} style={{ color: "#dc2626" }}>
               {kpiStats.disputes}
@@ -200,14 +204,16 @@ export default function TestControlPage() {
           </div>
 
           <div className={s.kpiCard}>
+            <Radio className={s.kpiIcon} size={18} aria-hidden="true" />
             <span className={s.kpiTitle}>Lịch sử Webhook Outbound</span>
-            <span className={s.kpiValue} style={{ color: "#2563eb" }}>
+            <span className={s.kpiValue}>
               {kpiStats.webhookLogs}
             </span>
             <span className={s.kpiSubtitle}>Bản tin push events đã phát</span>
           </div>
 
           <div className={s.kpiCard}>
+            <ZapOff className={s.kpiIcon} size={18} aria-hidden="true" />
             <span className={s.kpiTitle}>Mô phỏng Lỗi Đang Kích hoạt</span>
             <span
               className={s.kpiValue}
@@ -221,8 +227,9 @@ export default function TestControlPage() {
           </div>
 
           <div className={s.kpiCard}>
+            <Store className={s.kpiIcon} size={18} aria-hidden="true" />
             <span className={s.kpiTitle}>Gian hàng Đã Liên kết</span>
-            <span className={s.kpiValue} style={{ color: "#7b2cbf" }}>
+            <span className={s.kpiValue}>
               {kpiStats.activeShops}
             </span>
             <span className={s.kpiSubtitle}>Đã kết nối nhiều cửa hàng qua OAuth 2.0</span>
@@ -230,9 +237,10 @@ export default function TestControlPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <nav className={s.tabsNav}>
+        <nav className={s.tabsNav} aria-label="Các chức năng kiểm thử">
           <button
             className={`${s.tabBtn} ${activeTab === "disputes" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "disputes"}
             onClick={() => handleTabChange("disputes")}
           >
             <Gavel size={16} />
@@ -244,6 +252,7 @@ export default function TestControlPage() {
 
           <button
             className={`${s.tabBtn} ${activeTab === "webhooks" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "webhooks"}
             onClick={() => handleTabChange("webhooks")}
           >
             <Radio size={16} />
@@ -255,6 +264,7 @@ export default function TestControlPage() {
 
           <button
             className={`${s.tabBtn} ${activeTab === "faults" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "faults"}
             onClick={() => handleTabChange("faults")}
           >
             <ZapOff size={16} />
@@ -268,6 +278,7 @@ export default function TestControlPage() {
 
           <button
             className={`${s.tabBtn} ${activeTab === "orders" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "orders"}
             onClick={() => handleTabChange("orders")}
           >
             <Layers size={16} />
@@ -276,6 +287,7 @@ export default function TestControlPage() {
 
           <button
             className={`${s.tabBtn} ${activeTab === "logistics" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "logistics"}
             onClick={() => handleTabChange("logistics")}
           >
             <Truck size={16} />
@@ -284,6 +296,7 @@ export default function TestControlPage() {
 
           <button
             className={`${s.tabBtn} ${activeTab === "oauth" ? s.activeTab : ""}`}
+            aria-pressed={activeTab === "oauth"}
             onClick={() => handleTabChange("oauth")}
           >
             <KeyRound size={16} />
