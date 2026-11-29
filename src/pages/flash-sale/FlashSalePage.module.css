@@ -29,7 +29,7 @@
 .flashHero {
   display: flex;
   justify-content: space-between;
-  background: #1c1c1c;
+  background: var(--brand-deep);
   color: #fff;
   min-height: 235px;
   padding: 30px 55px;
@@ -42,7 +42,7 @@
   margin: 14px 0;
 }
 .flashHero p {
-  color: #d4d4d4;
+  color: #fff;
   font-size: 12px;
 }
 .flashHero a {
@@ -61,7 +61,7 @@
 }
 .flashArtwork > svg {
   transform: rotate(10deg);
-  color: #aaa;
+  color: #fff;
 }
 .flashArtwork > span {
   font-size: 11px;
@@ -78,11 +78,11 @@
 .sessionTabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: #333;
+  background: var(--hover);
 }
 .sessionTabs button {
   background: transparent;
-  color: #ccc;
+  color: #fff;
   border: 0;
   padding: 17px 10px;
   display: flex;
@@ -98,7 +98,7 @@
   font-size: 11px;
 }
 .sessionTabs .liveSession {
-  background: #111;
+  background: var(--brand);
   color: #fff;
   box-shadow: inset 0 -3px white;
 }
@@ -124,7 +124,7 @@
 .dealAction > a,
 .dealAction > button {
   padding: 9px 10px;
-  background: #111;
+  background: var(--brand);
   color: white;
   border: 0;
   display: flex;

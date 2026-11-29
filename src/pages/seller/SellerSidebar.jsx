@@ -27,17 +27,17 @@ export const SIDEBAR_GROUPS = [
   },
   {
     id: "marketing",
-    title: "Kênh Marketing",
+    title: "Kênh tiếp thị",
     items: [
-      { id: "marketing", label: "Kênh Marketing" },
+      { id: "marketing", label: "Kênh tiếp thị" },
       { id: "marketing_auction", label: "Đấu Giá Rẻ Vô Địch" },
       { id: "marketing_ads", label: "Dịch Vụ Hiển Thị Shopee" },
       { id: "marketing_external_ads", label: "Quảng cáo Ngoại sàn" },
       { id: "marketing_kol", label: "Tăng Đơn Cùng KOL" },
       { id: "marketing_live", label: "Live & Video" },
-      { id: "marketing_discounts", label: "Khuyến Mãi của Shop" },
-      { id: "marketing_flash_sale", label: "Flash Sale Của Shop" },
-      { id: "marketing_vouchers", label: "Mã Giảm Giá Của Shop", aliases: ["vouchers", "shop_vouchers"] },
+      { id: "marketing_discounts", label: "Khuyến Mãi của Cửa hàng" },
+      { id: "marketing_flash_sale", label: "Ưu đãi chớp nhoáng Của Cửa hàng" },
+      { id: "marketing_vouchers", label: "Mã Giảm Giá Của Cửa hàng", aliases: ["vouchers", "shop_vouchers"] },
       { id: "marketing_campaigns", label: "Chương Trình Shopee" },
       { id: "marketing_global", label: "Bán Hàng Toàn Cầu" },
     ],
@@ -48,7 +48,7 @@ export const SIDEBAR_GROUPS = [
     items: [
       {
         id: "chat",
-        label: "Quản lý Chat",
+        label: "Quản lý Trò chuyện",
         aliases: ["chat_management", "chat_auto_reply", "chat_quick_reply"],
       },
       { id: "reviews", label: "Quản lý Đánh Giá" },
@@ -73,11 +73,11 @@ export const SIDEBAR_GROUPS = [
   },
   {
     id: "shop_management",
-    title: "Quản Lý Shop",
+    title: "Quản Lý Cửa hàng",
     items: [
-      { id: "shop_profile", label: "Hồ Sơ Shop", aliases: ["shop"] },
-      { id: "shop_decoration", label: "Trang Trí Shop" },
-      { id: "shop_settings", label: "Thiết Lập Shop", aliases: ["settings"] },
+      { id: "shop_profile", label: "Hồ Sơ Cửa hàng", aliases: ["shop"] },
+      { id: "shop_decoration", label: "Trang Trí Cửa hàng" },
+      { id: "shop_settings", label: "Thiết Lập Cửa hàng", aliases: ["settings"] },
       { id: "shop_disputes", label: "Quản lý các khiếu nại" },
       { id: "seller_missions", label: "Nhiệm Vụ Người Bán" },
     ],

@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useState } from "react";
 import CheckoutDialog from "../checkout/CheckoutDialog";
 import { validateAddress } from "../../data/addresses";
@@ -34,19 +35,19 @@ export default function AddressEditor({ address, onSave, onClose }) {
   }
   return (
     <CheckoutDialog
-      title={address ? "Edit Address" : "New Address"}
+      title={address ? "Sửa địa chỉ" : "Địa chỉ mới"}
       onClose={onClose}
     >
       <form noValidate onSubmit={save}>
         <div className={d.dialogBody}>
           <div className={d.addressFields}>
             {[
-              ["name", "Full name", "name"],
-              ["phone", "Phone number", "tel"],
-              ["city", "City", "address-level1"],
-              ["district", "District", "address-level2"],
-              ["ward", "Ward", "address-level3"],
-              ["street", "Street address", "street-address"],
+              ["name", "Họ và tên", "name"],
+              ["phone", "Số điện thoại", "tel"],
+              ["city", "Tỉnh/Thành phố", "address-level1"],
+              ["district", "Quận/Huyện", "address-level2"],
+              ["ward", "Phường/Xã", "address-level3"],
+              ["street", "Địa chỉ cụ thể", "street-address"],
             ].map(([key, label, autocomplete]) => (
               <div key={key} className={key === "street" ? d.wideField : ""}>
                 <label htmlFor={`book-${key}`}>{label}</label>
@@ -73,7 +74,7 @@ export default function AddressEditor({ address, onSave, onClose }) {
             ))}
           </div>
           <fieldset className={s.addressType}>
-            <legend>Address Type</legend>
+            <legend>Loại địa chỉ</legend>
             {["Home", "Office", "Other"].map((label) => (
               <label key={label}>
                 <input
@@ -82,7 +83,7 @@ export default function AddressEditor({ address, onSave, onClose }) {
                   checked={draft.label === label}
                   onChange={() => setDraft({ ...draft, label })}
                 />
-                {label}
+                {viLabels[label] || label}
               </label>
             ))}
           </fieldset>
@@ -94,15 +95,15 @@ export default function AddressEditor({ address, onSave, onClose }) {
                 setDraft({ ...draft, isDefault: e.target.checked })
               }
             />
-            Set as default address
+            Đặt làm địa chỉ mặc định
           </label>
         </div>
         <footer className={d.dialogFooter}>
           <button className={d.secondary} type="button" onClick={onClose}>
-            Cancel
+            Hủy
           </button>
           <button className={d.primary} type="submit">
-            Save Address
+            Lưu địa chỉ
           </button>
         </footer>
       </form>

@@ -40,14 +40,14 @@ import { banners, image } from "../data/catalog";
 import { useCatalog } from "./catalog/CatalogProvider";
 import s from "./Discovery.module.css";
 const quickItems = [
-  ["Flash Deals", Zap, "/collection/flash-deals"],
-  ["Free Shipping", Truck, "/collection/free-shipping"],
-  ["Shopiz Mall", ShoppingBag, "/collection/mall"],
-  ["Vouchers", Ticket, "/vouchers"],
-  ["Top Products", TrendingUp, "/collection/top-products"],
-  ["New Arrivals", Sparkles, "/collection/new-arrivals"],
-  ["Daily Deals", CalendarDays, "/collection/daily-deals"],
-  ["Categories", Grid2X2, "/#categories"],
+  ["Ưu đãi chớp nhoáng", Zap, "/collection/flash-deals"],
+  ["Miễn phí vận chuyển", Truck, "/collection/free-shipping"],
+  ["Shopee Mall", ShoppingBag, "/collection/mall"],
+  ["Mã giảm giá", Ticket, "/vouchers"],
+  ["Sản phẩm bán chạy", TrendingUp, "/collection/top-products"],
+  ["Hàng mới về", Sparkles, "/collection/new-arrivals"],
+  ["Ưu đãi mỗi ngày", CalendarDays, "/collection/daily-deals"],
+  ["Danh mục", Grid2X2, "/#categories"],
 ];
 const icons = [
   Shirt,
@@ -87,7 +87,7 @@ export function BannerCarousel({ headingLevel = "h1" }) {
       <div
         className={s.hero}
         aria-roledescription="carousel"
-        aria-label="Featured promotions"
+        aria-label="Ưu đãi nổi bật"
       >
         <div className={s.heroCopy}>
           <span className={s.eyebrow}>{banner.eyebrow}</span>
@@ -103,13 +103,13 @@ export function BannerCarousel({ headingLevel = "h1" }) {
           <img
             key={banner.photo}
             src={image(banner.photo, 700)}
-            alt="Featured everyday essentials"
+            alt="Sản phẩm thiết yếu nổi bật"
           />
           <span className={s.dealTag}>{banner.tag}</span>
         </div>
         <button
           className={`${s.arrow} ${s.prev}`}
-          aria-label="Previous promotion"
+          aria-label="Ưu đãi trước"
           onClick={() =>
             setActive((active + banners.length - 1) % banners.length)
           }
@@ -118,7 +118,7 @@ export function BannerCarousel({ headingLevel = "h1" }) {
         </button>
         <button
           className={`${s.arrow} ${s.next}`}
-          aria-label="Next promotion"
+          aria-label="Ưu đãi tiếp theo"
           onClick={() => setActive((active + 1) % banners.length)}
         >
           <ChevronRight size={18} />
@@ -127,7 +127,7 @@ export function BannerCarousel({ headingLevel = "h1" }) {
           {banners.map((b, i) => (
             <button
               key={b.title}
-              aria-label={`Show promotion ${i + 1}`}
+              aria-label={`Hiển thị ưu đãi ${i + 1}`}
               aria-pressed={i === active}
               className={i === active ? s.activeDot : ""}
               onClick={() => setActive(i)}
@@ -141,35 +141,35 @@ export function BannerCarousel({ headingLevel = "h1" }) {
       <div className={s.sideBanners}>
         <Link to="/collection/free-shipping" className={s.shipping}>
           <div>
-            <span className={s.eyebrow}>A LITTLE EXTRA, ON US</span>
+            <span className={s.eyebrow}>THÊM ƯU ĐÃI DÀNH CHO BẠN</span>
             <h2>
-              Great finds.
+              Sản phẩm hấp dẫn.
               <br />
-              Free delivery.
+              Giao hàng miễn phí.
             </h2>
             <span className={s.smallCta}>
-              Claim your vouchers <ArrowRight size={13} />
+              Nhận mã giảm giá <ArrowRight size={13} />
             </span>
           </div>
           <div className={s.truckArt}>
             <Truck size={73} strokeWidth={1} />
             <span>
-              FREE
+              MIỄN PHÍ
               <br />
-              SHIPPING
+              VẬN CHUYỂN
             </span>
           </div>
         </Link>
         <Link className={s.mall} to="/collection/mall">
           <div>
-            <span className={s.eyebrow}>SHOPIZ MALL</span>
+            <span className={s.eyebrow}>Shopee MALL</span>
             <h2>
-              Brands you love.
+              Thương hiệu yêu thích.
               <br />
-              Prices you’ll love more.
+              Giá còn hấp dẫn hơn.
             </h2>
             <span className={s.smallCta}>
-              Shop authentic <ArrowRight size={13} />
+              Mua hàng chính hãng <ArrowRight size={13} />
             </span>
           </div>
           <ShoppingBag size={76} strokeWidth={1} />
@@ -180,7 +180,7 @@ export function BannerCarousel({ headingLevel = "h1" }) {
 }
 export function QuickAccess() {
   return (
-    <nav aria-label="Shopping shortcuts" className={s.quick}>
+    <nav aria-label="Lối tắt mua sắm" className={s.quick}>
       {quickItems.map(([label, Icon, to]) =>
         to.startsWith("/#") ? (
           <a key={label} href={to}>

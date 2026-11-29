@@ -14,11 +14,11 @@ import shared from "../../components/collection/Collection.module.css";
 import page from "./FlashSalePage.module.css";
 const s = { ...shared, ...page };
 const sessions = [
-  { time: "Now", label: "Live deals" },
-  { time: "12:00", label: "Coming up" },
-  { time: "15:00", label: "Coming up" },
-  { time: "18:00", label: "Coming up" },
-  { time: "21:00", label: "Tonight’s picks" },
+  { time: "Hiện tại", label: "Ưu đãi đang diễn ra" },
+  { time: "12:00", label: "Sắp diễn ra" },
+  { time: "15:00", label: "Sắp diễn ra" },
+  { time: "18:00", label: "Sắp diễn ra" },
+  { time: "21:00", label: "Tuyển chọn tối nay" },
 ];
 export default function FlashSalePage() {
   const { products: allProducts } = useCatalog();
@@ -38,46 +38,46 @@ export default function FlashSalePage() {
     );
   return (
     <div className={s.page}>
-      <Breadcrumb label="Flash Sale" />
+      <Breadcrumb label="Ưu đãi chớp nhoáng" />
       <div className={s.flashHeading}>
         <h1>
-          <Zap fill="currentColor" /> FLASH SALE
+          <Zap fill="currentColor" /> ƯU ĐÃI CHỚP NHOÁNG
         </h1>
         <div>
           <span>
             {upcoming
-              ? `Next session at ${sessions[session].time}`
-              : "These deals won’t wait"}
+              ? `Khung giờ tiếp theo lúc ${sessions[session].time}`
+              : "Nhanh tay nhận ưu đãi"}
           </span>
           {!upcoming && <Countdown />}
         </div>
       </div>
       <section className={s.flashHero}>
         <div>
-          <span className={s.eyebrow}>BIG FINDS. SMALL PRICES.</span>
+          <span className={s.eyebrow}>SẢN PHẨM TỐT. GIÁ HẤP DẪN.</span>
           <h2>
-            Good timing.
+            Đúng thời điểm.
             <br />
-            Even better deals.
+            Ưu đãi càng hấp dẫn.
           </h2>
-          <p>Everyday favorites at prices worth catching.</p>
+          <p>Sản phẩm yêu thích mỗi ngày với giá đáng săn.</p>
           <a href="#sale-products">
-            Explore the deals <ArrowRight size={15} />
+            Khám phá ưu đãi <ArrowRight size={15} />
           </a>
         </div>
         <div className={s.flashArtwork}>
           <Zap size={130} strokeWidth={1} />
           <span>
-            UP TO
+            GIẢM ĐẾN
             <strong>{Math.max(...products.map((p) => p.discount))}%</strong>OFF
-            SELECTED FINDS
+            SẢN PHẨM CHỌN LỌC
           </span>
         </div>
       </section>
       <div
         className={s.sessionTabs}
         role="group"
-        aria-label="Flash sale sessions"
+        aria-label="Các khung giờ ưu đãi"
       >
         {sessions.map((item, index) => (
           <button
@@ -94,21 +94,20 @@ export default function FlashSalePage() {
       <CategoryTabs selected={category} onSelect={setCategory} />
       <div className={s.toolbar} id="sale-products">
         <span>
-          {items.length} deals ·{" "}
-          {upcoming ? `Preview for ${sessions[session].time}` : "Live now"}
+          {items.length} ưu đãi ·{" "}
+          {upcoming ? `Xem trước lúc ${sessions[session].time}` : "Đang diễn ra"}
         </span>
         <label>
-          Sort by{" "}
+          Sắp xếp theo{" "}
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="discount">Biggest discount</option>
-            <option value="price">Price: low to high</option>
+            <option value="discount">Giảm giá nhiều nhất</option>
+            <option value="price">Giá: Thấp đến cao</option>
           </select>
         </label>
       </div>
       {upcoming && (
         <p className={s.sessionNotice}>
-          Preview an upcoming simulator session. Reminders are saved for this
-          visit only; no notifications are sent.
+          Xem trước khung giờ mô phỏng sắp tới. Lời nhắc chỉ được lưu trong phiên này; không gửi thông báo.
         </p>
       )}
       {items.length ? (
@@ -120,7 +119,7 @@ export default function FlashSalePage() {
                 <div className={s.stock}>
                   <span style={{ width: `${p.progress}%` }} />
                   <small>
-                    {upcoming ? "COMING SOON" : `${p.progress}% SOLD`}
+                    {upcoming ? "SẮP DIỄN RA" : `${p.progress}% ĐÃ BÁN`}
                   </small>
                 </div>
                 {upcoming ? (
@@ -134,12 +133,12 @@ export default function FlashSalePage() {
                       <Bell size={13} />
                     )}{" "}
                     {reminders.includes(`${session}-${p.id}`)
-                      ? "Saved"
-                      : "Remind me"}
+                      ? "Đã lưu"
+                      : "Nhắc tôi"}
                   </button>
                 ) : (
                   <Link to={`/product/${p.id}`}>
-                    Shop now <ChevronRight size={12} />
+                    Mua ngay <ChevronRight size={12} />
                   </Link>
                 )}
               </div>

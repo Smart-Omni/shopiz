@@ -1,3 +1,4 @@
+import { viLabels } from "../data/viLabels";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -34,44 +35,44 @@ export default function Footer() {
           <div className={s.intro}>
             <Link to="/" className={s.logo}>
               <ShoppingBag size={27} strokeWidth={1.4} />
-              shopiz.
+              Shopee
             </Link>
             <p>
-              A little more discovery.
-              <br />A little more everyday.
+              Khám phá nhiều hơn.
+              <br />Thêm niềm vui mỗi ngày.
             </p>
             <span>
-              An independent marketplace simulator
+              Nền tảng mô phỏng mua sắm độc lập
               <br />
-              developed for SmartOmni.
+              được phát triển cho SmartOmni.
             </span>
           </div>
           {groups.map((group) => (
             <div className={s.group} key={group[0]}>
-              <h3>{group[0]}</h3>
+              <h3>{viLabels[group[0]] || group[0]}</h3>
               {group.slice(1).map((label) => (
                 <Link
-                  key={label}
+                  key={viLabels[label] || label}
                   to={
                     label === "Seller Center"
                       ? "/seller"
                       : `/info/${label.toLowerCase().replaceAll(" ", "-")}`
                   }
                 >
-                  {label}
+                  {viLabels[label] || label}
                 </Link>
               ))}
             </div>
           ))}
           <div className={s.group}>
-            <h3>Payment Methods</h3>
+            <h3>Phương thức thanh toán</h3>
             <div className={s.payments}>
               <span>VISA</span>
               <span>Mastercard</span>
               <span>PayPal</span>
               <span>Apple Pay</span>
             </div>
-            <h3 className={s.shippingTitle}>Shipping Partners</h3>
+            <h3 className={s.shippingTitle}>Đối tác vận chuyển</h3>
             <div className={s.partners}>
               <span>DHL</span>
               <span>FedEx</span>
@@ -79,7 +80,7 @@ export default function Footer() {
             </div>
           </div>
           <div className={s.group}>
-            <h3>Follow Us</h3>
+            <h3>Theo dõi chúng tôi</h3>
             {[
               [Instagram, "Instagram"],
               [Facebook, "Facebook"],
@@ -94,15 +95,13 @@ export default function Footer() {
           </div>
         </div>
         <div className={s.bottom}>
-          <span>© {new Date().getFullYear()} Shopiz. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Shopee Bảo lưu mọi quyền.</span>
           <span>
             Quốc gia & Khu vực: Việt Nam <i /> Tiếng Việt <i /> Đơn vị tiền tệ: VNĐ
           </span>
         </div>
         <p className={s.disclaimer}>
-          Shopiz is an independent e-commerce simulator. All products, prices,
-          brands, payment and delivery options shown are for demonstration only.
-          No purchases or payments are processed. Not affiliated with Shopee.
+          Đây là giao diện mô phỏng Shopee độc lập. Sản phẩm, giá cả, thương hiệu, phương thức thanh toán và giao hàng chỉ phục vụ minh họa. Không xử lý giao dịch mua hàng hay thanh toán thực tế. Không liên kết với Shopee
         </p>
       </div>
     </footer>

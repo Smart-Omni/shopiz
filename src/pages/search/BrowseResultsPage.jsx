@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React from "react";
 import {
   Link,
@@ -19,7 +20,7 @@ export default function BrowseResultsPage() {
   const query = params.get("q") || "";
   const collection = pathname.startsWith("/collection/");
   let items = allProducts;
-  let title = name || `Search results for “${query}”`;
+  let title = name || `Kết quả tìm kiếm cho “${query}”`;
   if (pathname.startsWith("/category/")) {
     const norm = (s) => (s || "").toLowerCase().replace(/['’]/g, "").trim();
     const targetNorm = norm(name);
@@ -50,20 +51,20 @@ export default function BrowseResultsPage() {
     if (params.get("max"))
       items = items.filter((p) => p.price <= Number(params.get("max")));
     if (params.get("max"))
-      title = `Finds under ${money(Number(params.get("max")))}`;
+      title = `Sản phẩm dưới ${money(Number(params.get("max")))}`;
   }
   return (
     <div className={s.routePage}>
       <Link className={s.back} to="/">
-        <ArrowLeft size={14} /> Back to shopping
+        <ArrowLeft size={14} /> Quay lại mua sắm
       </Link>
-      <h1>{title}</h1>
-      <p className={s.muted}>{items.length} curated finds for your everyday.</p>
+      <h1>{viLabels[title] || title}</h1>
+      <p className={s.muted}>{items.length} sản phẩm chọn lọc cho cuộc sống mỗi ngày.</p>
       <ProductGrid
         key={pathname + params.toString()}
         items={items}
-        title="EXPLORE THE FINDS"
-        subtitle="Selected for you"
+        title="KHÁM PHÁ SẢN PHẨM"
+        subtitle="Được chọn dành cho bạn"
         loadMore={false}
       />
       <TrustBar />

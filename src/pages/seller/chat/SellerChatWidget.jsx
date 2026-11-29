@@ -157,22 +157,22 @@ export default function SellerChatWidget({ shopId = 727720655, shopName = "Smart
           type="button"
           className={s.floatingTrigger}
           onClick={() => setIsOpen(true)}
-          aria-label="Mở cửa sổ Chat Người Bán"
+          aria-label="Mở cửa sổ Trò chuyện Người Bán"
         >
           <MessageCircle size={20} />
-          <span>Chat</span>
+          <span>Trò chuyện</span>
           {totalUnread > 0 && <span className={s.badge}>{totalUnread}</span>}
         </button>
       )}
 
       {/* 2. Floating Chat Window */}
       {isOpen && (
-        <div className={s.chatWindow} role="region" aria-label="Shopee Chat Kênh Người Bán">
+        <div className={s.chatWindow} role="region" aria-label="Shopee Trò chuyện Kênh Người Bán">
           {/* Header */}
           <div className={s.windowHeader}>
             <div className={s.headerLeft}>
               <MessageCircle size={18} />
-              <h3 className={s.windowTitle}>Shopee Chat</h3>
+              <h3 className={s.windowTitle}>Trò chuyện Shopee</h3>
               <span className={s.shopTag}>{shopName}</span>
             </div>
             <div className={s.headerRight}>
@@ -181,7 +181,7 @@ export default function SellerChatWidget({ shopId = 727720655, shopName = "Smart
                 className={s.headerIconBtn}
                 onClick={() => setIsOpen(false)}
                 title="Thu nhỏ"
-                aria-label="Thu nhỏ cửa sổ Chat"
+                aria-label="Thu nhỏ cửa sổ Trò chuyện"
               >
                 <Minimize2 size={16} />
               </button>
@@ -190,7 +190,7 @@ export default function SellerChatWidget({ shopId = 727720655, shopName = "Smart
                 className={s.headerIconBtn}
                 onClick={() => setIsOpen(false)}
                 title="Đóng"
-                aria-label="Đóng cửa sổ Chat"
+                aria-label="Đóng cửa sổ Trò chuyện"
               >
                 <X size={18} />
               </button>

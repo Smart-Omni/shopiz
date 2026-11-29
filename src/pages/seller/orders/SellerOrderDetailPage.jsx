@@ -64,7 +64,7 @@ const SELLER_CANCEL_REASONS = [
   {
     id: "CUSTOMER_REQUEST",
     label: "Theo yêu cầu của Người mua",
-    desc: "Người mua nhắn tin qua chat yêu cầu shop hủy đơn giúp (vẫn tính vào tỷ lệ hủy đơn của Shop).",
+    desc: "Người mua nhắn tin qua trò chuyện yêu cầu cửa hàng hủy đơn giúp (vẫn tính vào tỷ lệ hủy đơn của Cửa hàng).",
   },
 ];
 
@@ -353,7 +353,7 @@ export default function SellerOrderDetailPage({ shopId, orderSn, onBack }) {
                 { key: "Order Placed", label: "Đặt hàng thành công", icon: Clock, state: "done" },
                 { key: "Payment Confirmed", label: "Đã thanh toán", icon: CreditCard, state: "done" },
                 {
-                  key: "Cancellation Requested",
+                  key: "Đã yêu cầu hủy",
                   label: "Đang yêu cầu hủy",
                   icon: AlertCircle,
                   state: "warning",
@@ -377,7 +377,7 @@ export default function SellerOrderDetailPage({ shopId, orderSn, onBack }) {
                   ? [
                       ...baseSteps,
                       {
-                        key: "Return / Refund",
+                        key: "Trả hàng / Hoàn tiền",
                         label: "Trả hàng / Hoàn tiền",
                         icon: RotateCcw,
                         state: "warning",
@@ -594,7 +594,7 @@ export default function SellerOrderDetailPage({ shopId, orderSn, onBack }) {
 
           {sellerVoucher > 0 && (
             <div className={s.summaryRow}>
-              <span>Voucher giảm giá từ Người bán</span>
+              <span>Mã giảm giá giảm giá từ Người bán</span>
               <span className={s.discountVal}>−{money(sellerVoucher)}</span>
             </div>
           )}
@@ -622,7 +622,7 @@ export default function SellerOrderDetailPage({ shopId, orderSn, onBack }) {
           <div className={s.bottomCancelHint}>
             <AlertCircle size={15} color="#fa8c16" />
             <span>
-              Chỉ có thể tự hủy đơn khi chưa bàn giao cho ĐVVC. Đơn hủy chủ động từ Shop sẽ tính vào Tỷ lệ đơn hàng không thành công (NFR).
+              Chỉ có thể tự hủy đơn khi chưa bàn giao cho ĐVVC. Đơn hủy chủ động từ Cửa hàng sẽ tính vào Tỷ lệ đơn hàng không thành công (NFR).
             </span>
           </div>
           <button

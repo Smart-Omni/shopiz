@@ -119,7 +119,7 @@ export default function FaultInjectionTab({ showToast }) {
       {activeCount > 0 && (
         <div style={{ background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, padding: "10px 16px", display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#991b1b", fontWeight: 600 }}>
           <AlertTriangle size={16} />
-          <span>Cảnh báo: Đang kích hoạt {activeCount} giả lập lỗi hệ thống. Một số API có thể phản hồi lỗi theo kịch bản test!</span>
+          <span>Cảnh báo: Đang kích hoạt {activeCount} giả lập lỗi hệ thống. Một số API có thể phản hồi lỗi theo kịch bản kiểm thử!</span>
         </div>
       )}
 
@@ -154,7 +154,7 @@ export default function FaultInjectionTab({ showToast }) {
             </label>
           </div>
           <div className={s.cardBottom}>
-            <span>Ngưỡng giới hạn request/phút:</span>
+            <span>Ngưỡng giới hạn yêu cầu/phút:</span>
             <input
               type="number"
               className={s.numInput}
@@ -180,7 +180,7 @@ export default function FaultInjectionTab({ showToast }) {
               <div>
                 <h3 className={s.cardTitle}>Giả lập Access Token Hết Hạn</h3>
                 <p className={s.cardDesc}>
-                  Cưỡng chế server từ chối Access Token và phản hồi mã lỗi `error_auth: Invalid access_token.` để test luồng tự động Refresh Token.
+                  Cưỡng chế server từ chối Access Token và phản hồi mã lỗi `error_auth: Invalid access_token.` để kiểm thử luồng tự động Refresh Token.
                 </p>
               </div>
             </div>
@@ -214,7 +214,7 @@ export default function FaultInjectionTab({ showToast }) {
               <div>
                 <h3 className={s.cardTitle}>Giả lập Chữ Ký HMAC Sai (Wrong Sign)</h3>
                 <p className={s.cardDesc}>
-                  Cưỡng chế backend bác bỏ chữ ký số HMAC-SHA256 hợp lệ và phản hồi `error_sign: Wrong sign.` để test cơ chế phát hiện giả mạo.
+                  Cưỡng chế backend bác bỏ chữ ký số HMAC-SHA256 hợp lệ và phản hồi `error_sign: Wrong sign.` để kiểm thử cơ chế phát hiện giả mạo.
                 </p>
               </div>
             </div>
@@ -248,7 +248,7 @@ export default function FaultInjectionTab({ showToast }) {
               <div>
                 <h3 className={s.cardTitle}>Kiểm Soát Độ Lệch Thời Gian (Timestamp Drift)</h3>
                 <p className={s.cardDesc}>
-                  Bắt buộc timestamp gửi lên phải nằm trong khoảng sai số cho phép 5 phút (300 giây) theo đúng chuẩn bảo mật Shopee Open Platform.
+                  Bắt buộc timestamp gửi lên phải nằm trong khoảng sai số cho phép 5 phút (300 giây) theo đúng chuẩn bảo mật Shopee Open Nền tảng.
                 </p>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function FaultInjectionTab({ showToast }) {
                 <ZapOff size={18} />
               </div>
               <div>
-                <h3 className={s.cardTitle}>Độ Trễ Mạng Giả Lập (Artificial Network Latency)</h3>
+                <h3 className={s.cardTitle}>Độ Trễ Mạng Giả Lập (Artificial Network Độ trễ)</h3>
                 <p className={s.cardDesc}>
                   Tạo độ trễ nhân tạo trước khi server gửi gói tin phản hồi để mô phỏng đường truyền mạng chậm, tải cao, hoặc kiểm tra skeleton/spinner loader trên UI client.
                 </p>

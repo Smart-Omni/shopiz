@@ -49,7 +49,7 @@
   font-size: 17px;
 }
 .podium {
-  background: #111;
+  background: var(--brand);
   color: #fff;
 }
 .rankedCard > a > div > span:first-of-type {
