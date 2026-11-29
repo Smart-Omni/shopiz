@@ -7,17 +7,62 @@ import { money } from "../../data/catalog";
 import { useCart } from "../../components/cart/CartProvider";
 import s from "./VoucherDialog.module.css";
 
+function toLiveVoucher(res) {
+  const isPercent = Number(res.reward_type) === 2 && Number(res.percentage) > 0;
+  const endDate = res.end_time
+    ? new Date(Number(res.end_time) * 1000).toISOString().slice(0, 10)
+    : "2026-12-31";
+  return {
+    code: res.voucher_code,
+    title: res.voucher_name || `Voucher ${res.voucher_code}`,
+    description: res.shop_name ? `Shop voucher · ${res.shop_name}` : "Shopee voucher",
+    type: isPercent ? "percent" : "fixed",
+    percent: isPercent ? Number(res.percentage) : 0,
+    amount: isPercent ? 0 : Number(res.discount_amount || 0),
+    minimum: Number(res.min_basket_price || 0),
+    maxDiscount:
+      res.max_price !== null && res.max_price !== undefined && Number(res.max_price) > 0
+        ? Number(res.max_price)
+        : undefined,
+    expiresAt: endDate,
+    shopId: res.shop_id ? Number(res.shop_id) : undefined,
+    shopName: res.shop_name || "",
+    live: true,
+  };
+}
+
 export default function VoucherDialog({ onClose, shippingFee = 0 }) {
-  const { subtotal, selectedCount, appliedVoucher, applyVoucher } = useCart();
+  const { selected, subtotal, selectedCount, appliedVoucher, applyVoucher } =
+    useCart();
   const dialog = useRef(null);
   const input = useRef(null);
   const [code, setCode] = useState("");
   const [draft, setDraft] = useState(appliedVoucher?.code || "");
+  const [liveDraft, setLiveDraft] = useState(
+    appliedVoucher?.live ? appliedVoucher : null,
+  );
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const shopSubtotals = (selected || []).reduce((acc, line) => {
+    const rawId = Number(line.product?.shopId || line.product?.seller?.id);
+    if (!Number.isNaN(rawId) && rawId > 0) {
+      acc[rawId] =
+        (acc[rawId] || 0) +
+        Math.round(Number(line.product?.price) || 0) * line.quantity;
+    }
+    return acc;
+  }, {});
+  const draftVoucher =
+    findVoucher(draft) ||
+    (liveDraft && draft && liveDraft.code.toUpperCase() === draft.toUpperCase()
+      ? liveDraft
+      : null);
+  const draftSubtotal = draftVoucher?.shopId
+    ? shopSubtotals[draftVoucher.shopId] || 0
+    : subtotal;
   const status = draft
-    ? voucherStatus(findVoucher(draft), {
-        subtotal,
+    ? voucherStatus(draftVoucher, {
+        subtotal: draftSubtotal,
         selectedCount,
         shippingFee,
       })
@@ -58,19 +103,39 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       return;
     }
 
-    try {
-      const res = await checkoutService.validateVoucher({
-        voucherCode: cleanCode,
-        shopId: 727720655,
-        basketAmount: subtotal >= 1000 ? subtotal : subtotal * 25000,
-      });
-      if (res?.valid) {
-        setDraft(cleanCode);
-        setError("");
-        setMessage(`${cleanCode} validated successfully by Shopee!`);
-        return;
+    const candidateShops = Object.entries(shopSubtotals);
+    const probes = candidateShops.length
+      ? candidateShops.map(([sid, amount]) => ({ shopId: Number(sid), basketAmount: amount }))
+      : [{ shopId: undefined, basketAmount: subtotal }];
+
+    let lastError = "";
+    for (const probe of probes) {
+      try {
+        const res = await checkoutService.validateVoucher({
+          voucherCode: cleanCode,
+          shopId: probe.shopId,
+          basketAmount: probe.basketAmount,
+        });
+        if (res?.valid) {
+          const live = toLiveVoucher(res);
+          setLiveDraft(live);
+          setDraft(live.code);
+          setError("");
+          const offText =
+            live.type === "percent"
+              ? `${live.percent}% OFF${live.maxDiscount ? ` (up to ${money(live.maxDiscount)})` : ""}`
+              : `${money(live.amount)} OFF`;
+          setMessage(
+            `${live.code} (${offText}) validated! Click Confirm to apply it.`,
+          );
+          return;
+        }
+      } catch (err) {
+        if (err?.message && !lastError) {
+          lastError = err.message;
+        }
       }
-    } catch {}
+    }
 
     const check = voucherStatus(null, {
       subtotal,
@@ -78,10 +143,10 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       shippingFee,
     });
     setMessage("");
-    setError(check.reason);
+    setError(lastError || check.reason);
   }
   function confirm() {
-    const result = applyVoucher(draft, { shippingFee });
+    const result = applyVoucher(draft, { shippingFee, live: liveDraft });
     if (result.success) close();
     else setError(result.error);
   }
