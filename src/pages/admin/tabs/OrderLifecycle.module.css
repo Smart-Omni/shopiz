@@ -210,29 +210,34 @@
 
 /* Status Pipeline Stepper */
 .stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
   position: relative;
   margin: 24px 0;
-  padding: 0 20px;
+  padding: 0;
+}
+
+.stepperRail {
+  position: absolute;
+  top: 16px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
 }
 
 .stepperTrack {
   position: absolute;
-  top: 18px;
-  left: 40px;
-  right: 40px;
-  height: 4px;
+  inset: 0;
   background: var(--admin-border);
   z-index: 1;
 }
 
 .stepperProgress {
   position: absolute;
-  top: 18px;
-  left: 40px;
-  height: 4px;
+  top: 0;
+  left: 0;
+  height: 100%;
   background: var(--brand);
   z-index: 2;
   transition: width 0.3s ease;
@@ -240,6 +245,7 @@
 
 .stepNode {
   position: relative;
+  min-width: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -571,4 +577,4 @@
 }
 
 
-@media (max-width: 900px) { .orderMetaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 4px; } .actionsRow { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .toolbar, .controllerCard, .tableHeaderBar { padding: 18px; } .filterGroup, .toolbarActions, .searchBox { width: 100%; } .searchInput { width: 100%; border-radius: 4px; } .filterGroup > select { width: 100%; } .toolbarActions > button { flex: 1; } .orderMetaGrid { grid-template-columns: minmax(0, 1fr); gap: 14px; border-radius: 4px; } .stepper { padding: 0; gap: 10px; overflow-x: auto; } .stepNode { min-width: 70px; flex: 1; } .stepperTrack, .stepperProgress { left: 18px; } .stepperTrack { right: 18px; } .stepLabel { max-width: 70px; } .tableTitle { font-size: 14px; } }
+@media (max-width: 900px) { .orderMetaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 4px; } .actionsRow { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .toolbar, .controllerCard, .tableHeaderBar { padding: 18px; } .filterGroup, .toolbarActions, .searchBox { width: 100%; } .searchInput { width: 100%; border-radius: 4px; } .filterGroup > select { width: 100%; } .toolbarActions > button { flex: 1; } .orderMetaGrid { grid-template-columns: minmax(0, 1fr); gap: 14px; border-radius: 4px; } .stepLabel { width: 100%; } .tableTitle { font-size: 14px; } }

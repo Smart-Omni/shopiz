@@ -285,16 +285,18 @@ export default function OrderLifecycleTab({ showToast }) {
 
           {/* Stepper Pipeline */}
           <div className={s.stepper}>
-            <div className={s.stepperTrack} />
-            <div
-              className={s.stepperProgress}
-              style={{
-                width:
-                  currentStepIdx >= 0
-                    ? `${(currentStepIdx / (STEP_STAGES.length - 1)) * 100}%`
-                    : "0%",
-              }}
-            />
+            <div className={s.stepperRail} aria-hidden="true">
+              <div className={s.stepperTrack} />
+              <div
+                className={s.stepperProgress}
+                style={{
+                  width:
+                    currentStepIdx >= 0
+                      ? `${(currentStepIdx / (STEP_STAGES.length - 1)) * 100}%`
+                      : "0%",
+                }}
+              />
+            </div>
             {STEP_STAGES.map((step, idx) => {
               const isPast = currentStepIdx >= idx;
               const isCurrent = currentStepIdx === idx;
