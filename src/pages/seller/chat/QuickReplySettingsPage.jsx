@@ -215,7 +215,7 @@ export default function QuickReplySettingsPage({ shopId = 727720655, onNavigateT
   return (
     <div className={s.container}>
       {/* 1. Breadcrumb */}
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
+      <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/seller?tab=orders_all">Trang chủ</Link>
         <ChevronRight size={14} />
         <Link
@@ -227,7 +227,7 @@ export default function QuickReplySettingsPage({ shopId = 727720655, onNavigateT
             }
           }}
         >
-          Quản lý Chat
+          Quản lý Trò chuyện
         </Link>
         <ChevronRight size={14} />
         <strong>Tin nhắn nhanh</strong>
@@ -245,7 +245,7 @@ export default function QuickReplySettingsPage({ shopId = 727720655, onNavigateT
             />
           </h2>
           <p className={s.visDesc}>
-            Hiển thị Tin nhắn nhanh khi đang nhập văn bản trong cửa sổ Chat của bạn
+            Hiển thị Tin nhắn nhanh khi đang nhập văn bản trong cửa sổ Trò chuyện của bạn
           </p>
         </div>
         <label className={s.switch} title="Bật/Tắt gợi ý tin nhắn nhanh">

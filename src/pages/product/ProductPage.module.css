@@ -13,7 +13,7 @@
   width: max-content;
   max-width: calc(100vw - 32px);
   padding: 17px 24px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   border: 1px solid #555;
   border-radius: 4px;
@@ -148,7 +148,7 @@
 .mallBadge {
   display: inline-block;
   vertical-align: middle;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   padding: 2px 7px;
   font-size: 10px;
@@ -210,7 +210,7 @@
   letter-spacing: -1px;
 }
 .pricePanel > div > span {
-  background: #111;
+  background: var(--brand);
   color: white;
   padding: 4px 7px;
   font-size: 10px;
@@ -369,12 +369,12 @@
   background: #e5e5e5;
 }
 .buyNow {
-  background: #111;
+  background: var(--brand);
   color: white;
   min-width: 150px;
 }
 .buyNow:hover {
-  background: #292929;
+  background: var(--hover);
 }
 .assurance {
   display: flex;
@@ -681,7 +681,7 @@
   font-size: 12px;
 }
 .pagination button[aria-current="page"] {
-  background: #111;
+  background: var(--brand);
   color: white;
 }
 .pagination button:disabled {

@@ -35,7 +35,7 @@ export function validBirthday(profile) {
 function defaults(user) {
   return {
     profile: {
-      name: user?.name || "Guest Shopper",
+      name: user?.name || "Khách mua hàng",
       email: user?.email || "guest@shopiz.com",
       phone: user?.phone || "0901234567",
       gender: "",
@@ -46,7 +46,7 @@ function defaults(user) {
     },
     addresses: sampleAddresses.map((address) => ({
       ...address,
-      name: user?.name || "Guest Shopper",
+      name: user?.name || "Khách mua hàng",
       phone: user?.phone || address.phone,
     })),
   };
@@ -141,10 +141,10 @@ export function AccountProvider({ children }) {
             name: a.recipient_name,
             phone: a.recipient_phone,
             street: a.address_line,
-            ward: a.ward?.trim() || "Ben Nghe",
-            district: a.district || "District 1",
+            ward: a.ward?.trim() || "Bến Nghé",
+            district: a.district || "Quận 1",
             city: a.city || "Ho Chi Minh City",
-            label: a.state || (a.is_default ? "Default" : "Home"),
+            label: a.state || (a.is_default ? "Mặc định" : "Home"),
             isDefault: Boolean(a.is_default),
           }));
           setRecords((curr) => {

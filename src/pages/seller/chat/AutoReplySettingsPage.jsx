@@ -137,7 +137,7 @@ export default function AutoReplySettingsPage({ shopId = 727720655, onNavigateTa
   return (
     <div className={s.container}>
       {/* 1. Breadcrumb */}
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
+      <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/seller?tab=orders_all">Trang chủ</Link>
         <ChevronRight size={14} />
         <Link
@@ -149,7 +149,7 @@ export default function AutoReplySettingsPage({ shopId = 727720655, onNavigateTa
             }
           }}
         >
-          Quản lý Chat
+          Quản lý Trò chuyện
         </Link>
         <ChevronRight size={14} />
         <strong>Tin nhắn tự động</strong>
@@ -181,13 +181,13 @@ export default function AutoReplySettingsPage({ shopId = 727720655, onNavigateTa
             Tin nhắn tự động tiêu chuẩn
           </h2>
           <p className={s.sectionDesc}>
-            Sau khi kích hoạt, tin nhắn sẽ được tự động gửi đến Người mua khi họ bắt đầu chat với bạn.
+            Sau khi kích hoạt, tin nhắn sẽ được tự động gửi đến Người mua khi họ bắt đầu trò chuyện với bạn.
           </p>
         </div>
 
         <div className={s.messageConfigBox}>
           <div className={s.configHead}>
-            <span className={s.configHeadTitle}>Cài đặt Shop</span>
+            <span className={s.configHeadTitle}>Cài đặt Cửa hàng</span>
             <div className={s.configControls}>
               <label className={s.switch} title="Bật/Tắt tin nhắn tự động tiêu chuẩn">
                 <input
@@ -266,7 +266,7 @@ export default function AutoReplySettingsPage({ shopId = 727720655, onNavigateTa
 
         <div className={s.messageConfigBox}>
           <div className={s.configHead}>
-            <span className={s.configHeadTitle}>Cài đặt Shop</span>
+            <span className={s.configHeadTitle}>Cài đặt Cửa hàng</span>
             <div className={s.configControls}>
               <label className={s.switch} title="Bật/Tắt tin nhắn tự động ngoài giờ làm việc">
                 <input

@@ -177,9 +177,11 @@ Shopiz (`frontend`) is deployed on **Vercel**, while the Shopee Simulator (`back
 2. Navigate to **Settings** $\rightarrow$ **Environment Variables**.
 3. Add a new variable:
    - **Key**: `VITE_API_BASE_URL`
-   - **Value**: `https://<your-render-backend>.onrender.com/api/v2` (e.g. `https://shopee-simulator.onrender.com/api/v2`).
+   - **Value**: `https://<your-render-backend>.onrender.com` (e.g. `https://shopee-simulator.onrender.com`). Use the origin only; the API client appends `/api/v2` automatically.
    - **Target**: Production, Preview, and Development.
 4. Click **Save** and trigger a **Redeploy** on Vercel so Vite bakes the production backend API URL into the client bundle.
+
+For local development, copy `.env.example` to `.env.local`, then restart `npm run dev`. This connects the frontend directly to the hosted backend instead of the default proxy at `127.0.0.1:8080`. The `.env.local` file is ignored by Git.
 
 ### 2. Single-Page Application (SPA) Routing on Vercel
 - The repository includes [`vercel.json`](file:///Users/nguyetminh/Dev/shopee-docs/shopee-markdown/shopiz/vercel.json) at the root of `shopiz/` configured with:

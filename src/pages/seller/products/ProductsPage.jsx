@@ -70,7 +70,7 @@ const QUICK_FILTER_CHIPS = [
   "Tiềm năng Dịch Vụ Hiển Thị",
   "Sản phẩm tiêu chuẩn được liên kết không chính xác",
   "Đủ điều kiện liên kết Sản phẩm tiêu chuẩn",
-  "Gained Voucher",
+  "Mã giảm giá đã nhận",
 ];
 
 export default function ProductsPage({ shopId = 727720655, onCreateProduct = () => {}, onEditProduct = () => {} }) {
@@ -790,7 +790,7 @@ export default function ProductsPage({ shopId = 727720655, onCreateProduct = () 
                       <small>ID: {product.item_id} · {product.category_name}</small>
                       <strong>{money(product.original_price)}</strong>
                       <span>{stock === 0 ? "Hết hàng" : `Kho hàng: ${stock}`}</span>
-                      <div className={s.productCardRating}>{productMetrics[String(product.item_id)] ? <><Star size={13} fill="#faad14" color="#faad14" /> {Number(productMetrics[String(product.item_id)].rating_star).toFixed(1)} ({productMetrics[String(product.item_id)].comment_count}) · {productMetrics[String(product.item_id)].sale} sold · {productMetrics[String(product.item_id)].views} views · {productMetrics[String(product.item_id)].likes} likes</> : "—"}</div>
+                      <div className={s.productCardRating}>{productMetrics[String(product.item_id)] ? <><Star size={13} fill="#faad14" color="#faad14" /> {Number(productMetrics[String(product.item_id)].rating_star).toFixed(1)} ({productMetrics[String(product.item_id)].comment_count}) · {productMetrics[String(product.item_id)].sale} đã bán · {productMetrics[String(product.item_id)].views} lượt xem · {productMetrics[String(product.item_id)].likes} lượt thích</> : "—"}</div>
                       <div className={s.productCardActions}>
                         <button type="button" className={s.actionLink} onClick={() => onEditProduct(product)}>Cập nhật</button>
                         <button type="button" className={s.actionLink} onClick={() => handleToggleUnlist(product)}>{product.item_status === "NORMAL" ? "Ẩn" : "Hiện"}</button>

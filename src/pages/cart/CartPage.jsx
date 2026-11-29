@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -48,7 +49,7 @@ function CartRow({ line, max }) {
   const { setQuantity, removeItem, toggleItem } = useCart();
   const [value, setValue] = useState(String(line.quantity));
   useEffect(() => setValue(String(line.quantity)), [line.quantity]);
-  const name = `${line.product.title} · ${line.variant}${line.size ? ` · ${line.size}` : ""}`;
+  const name = `${line.product.title} · ${viLabels[line.variant] || line.variant}${line.size ? ` · ${line.size}` : ""}`;
   function commit() {
     const number = Math.floor(Number(value));
     const next = Number.isFinite(number)
@@ -62,7 +63,7 @@ function CartRow({ line, max }) {
       <input
         className={s.rowSelect}
         type="checkbox"
-        aria-label={`Select ${name}`}
+        aria-label={`Chọn ${name}`}
         checked={line.selected}
         onChange={() => toggleItem(line.id)}
       />
@@ -85,7 +86,7 @@ function CartRow({ line, max }) {
       <div className={s.variation}>
         <span>Phân loại hàng:</span>
         <p>
-          {line.variant}
+          {viLabels[line.variant] || line.variant}
           {line.size ? ` · ${line.size}` : ""}
         </p>
       </div>
@@ -96,14 +97,14 @@ function CartRow({ line, max }) {
       <div className={s.quantityCell}>
         <div className={s.quantity}>
           <button
-            aria-label={`Decrease quantity for ${name}`}
+            aria-label={`Giảm số lượng cho ${name}`}
             disabled={line.quantity <= 1}
             onClick={() => setQuantity(line.id, line.quantity - 1)}
           >
             <Minus size={12} />
           </button>
           <input
-            aria-label={`Quantity for ${name}`}
+            aria-label={`Số lượng của ${name}`}
             type="number"
             min="1"
             max={max}
@@ -118,7 +119,7 @@ function CartRow({ line, max }) {
             }}
           />
           <button
-            aria-label={`Increase quantity for ${name}`}
+            aria-label={`Tăng số lượng cho ${name}`}
             disabled={line.quantity >= max}
             onClick={() => setQuantity(line.id, line.quantity + 1)}
           >
@@ -133,7 +134,7 @@ function CartRow({ line, max }) {
       <div className={s.actions}>
         <button
           className={s.remove}
-          aria-label={`Remove ${name}`}
+          aria-label={`Xóa ${name}`}
           onClick={() => removeItem(line.id)}
         >
           Xóa
@@ -178,8 +179,7 @@ export default function CartPage() {
       <div className={s.cartContent}>
         {storageError && (
           <p className={s.storageNotice} role="status">
-            Your cart is available for this visit. Browser storage is
-            unavailable, so it may not be saved after you leave.
+            Giỏ hàng khả dụng trong phiên này. Bộ nhớ trình duyệt không khả dụng nên giỏ hàng có thể không được lưu khi bạn rời đi.
           </p>
         )}
         {!lines.length ? (
@@ -187,12 +187,12 @@ export default function CartPage() {
             <span>
               <ShoppingCart size={42} strokeWidth={1.2} />
             </span>
-            <h2>Your next favorite is waiting.</h2>
+            <h2>Sản phẩm yêu thích đang chờ bạn.</h2>
             <p>
-              Your shopping cart is empty. Find a little more of what you love.
+              Giỏ hàng đang trống. Khám phá thêm những sản phẩm bạn yêu thích.
             </p>
             <Link to="/">
-              Explore the marketplace
+              Khám phá sàn mua sắm
               <ArrowRight size={15} />
             </Link>
           </section>
@@ -203,13 +203,13 @@ export default function CartPage() {
                 all={all}
                 some={some}
                 onChange={selectAll}
-                label="Product"
-                ariaLabel="Select all products"
+                label="Sản phẩm"
+                ariaLabel="Chọn tất cả sản phẩm"
               />
-              <span>Unit Price</span>
-              <span>Quantity</span>
-              <span>Item Subtotal</span>
-              <span>Action</span>
+              <span>Đơn giá</span>
+              <span>Số lượng</span>
+              <span>Thành tiền</span>
+              <span>Thao tác</span>
             </div>
             {groups.map((group) => (
               <section
@@ -227,7 +227,7 @@ export default function CartPage() {
                         value,
                       )
                     }
-                    label={`Select ${group.seller} products`}
+                    label={`Chọn ${group.seller} sản phẩm`}
                     hideLabel
                   />
                   <Store size={17} />
@@ -235,18 +235,18 @@ export default function CartPage() {
                   <Link
                     to={`/shop/${getProductDetails(group.lines[0].product).seller.id}`}
                   >
-                    Visit Shop
+                    Xem cửa hàng
                     <ChevronRight size={12} />
                   </Link>
                 </div>
                 <div className={s.groupProducts}>
                   <div className={s.offerStrip}>
-                    <span>SHOP OFFERS</span>
-                    <p>Discover more everyday favorites from this shop.</p>
+                    <span>ƯU ĐÃI CỦA CỬA HÀNG</span>
+                    <p>Khám phá thêm sản phẩm yêu thích tại cửa hàng này.</p>
                     <Link
                       to={`/shop/${getProductDetails(group.lines[0].product).seller.id}`}
                     >
-                      Shop more
+                      Mua thêm
                       <ChevronRight size={12} />
                     </Link>
                   </div>
@@ -269,9 +269,9 @@ export default function CartPage() {
                 </div>
                 <div className={s.shopVouchers}>
                   <Ticket size={17} />
-                  <span>See all shop vouchers</span>
+                  <span>Xem tất cả mã giảm giá của cửa hàng</span>
                   <button onClick={() => setVoucherOpen(true)}>
-                    Explore vouchers
+                    Khám phá mã giảm giá
                   </button>
                 </div>
                 <div className={s.shippingNote}>
@@ -288,7 +288,7 @@ export default function CartPage() {
               <div className={s.voucherRow}>
                 <span>
                   <Ticket size={18} />
-                  Shopiz Voucher
+                  Mã giảm giá Shopee
                 </span>
                 <div className={s.voucherSelection}>
                   <button
@@ -303,7 +303,7 @@ export default function CartPage() {
                   {appliedVoucher && (
                     <button
                       className={s.removeVoucher}
-                      aria-label="Remove voucher"
+                      aria-label="Bỏ mã giảm giá"
                       onClick={() => applyVoucher("")}
                     >
                       <X size={14} />
@@ -316,8 +316,8 @@ export default function CartPage() {
                   <span>
                     {voucherEligibility.eligible
                       ? appliedVoucher.type === "shipping"
-                        ? "Voucher vận chuyển đã chọn"
-                        : "Voucher giảm giá"
+                        ? "Mã giảm giá vận chuyển đã chọn"
+                        : "Mã giảm giá giảm giá"
                       : voucherEligibility.reason}
                   </span>
                   <strong>−{money(voucherDiscount)}</strong>

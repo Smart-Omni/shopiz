@@ -424,7 +424,7 @@ export default function OrderDetailModal({
                   )}
                   {Number(order.voucher_from_seller || 0) > 0 && (
                     <div className={s.summaryRow}>
-                      <dt>Voucher giảm giá từ Shop</dt>
+                      <dt>Mã giảm giá giảm giá từ Cửa hàng</dt>
                       <dd style={{ color: "#ee4d2d" }}>−{money(order.voucher_from_seller)}</dd>
                     </div>
                   )}

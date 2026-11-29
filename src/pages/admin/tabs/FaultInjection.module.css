@@ -1,20 +1,22 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  min-width: 0;
 }
 
 .introCard {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--admin-border);
+  padding: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
+  min-width: 0;
 }
 
 .introLeft {
@@ -23,42 +25,45 @@
 
 .introTitle {
   font-size: 16px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: #333;
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0 0 4px;
+  line-height: 1.5;
 }
 
 .introDesc {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--admin-muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.75;
 }
 
 .faultGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
 .faultCard {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--admin-border);
+  padding: 22px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: border-color 0.15s;
+  min-width: 0;
 }
 
 .faultCard.activeFault {
   border-color: #f87171;
   background: #fffafa;
+  border-left: 3px solid #dc2626;
 }
 
 .cardHead {
@@ -67,20 +72,23 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 12px;
+  flex-wrap: nowrap;
 }
 
 .cardIconTitle {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
 .cardIcon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #f3f4f6;
-  color: #4b5563;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--admin-soft);
+  color: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,17 +101,18 @@
 }
 
 .cardTitle {
-  font-size: 14px;
-  font-weight: 700;
-  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
   margin: 0 0 3px;
+  line-height: 1.5;
 }
 
 .cardDesc {
-  font-size: 11px;
-  color: #6b7280;
+  font-size: 12px;
+  color: var(--admin-muted);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.7;
 }
 
 /* Switch */
@@ -130,7 +139,7 @@
   bottom: 0;
   background-color: #d1d5db;
   transition: 0.2s;
-  border-radius: 24px;
+  border-radius: 999px;
 }
 
 .slider:before {
@@ -143,7 +152,7 @@
   background-color: white;
   transition: 0.2s;
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 input:checked + .slider {
@@ -157,12 +166,15 @@ input:checked + .slider:before {
 .cardBottom {
   margin-top: 10px;
   padding-top: 12px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid #f5f5f5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: #6b7280;
+  color: var(--admin-muted);
+  gap: 12px;
+  flex-wrap: wrap;
+  line-height: 1.6;
 }
 
 .numInput {
@@ -184,50 +196,63 @@ input:checked + .slider:before {
   font-size: 13px;
   font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, monospace;
-  color: #7b2cbf;
+  color: var(--brand);
 }
 
 .btnReset {
-  padding: 8px 16px;
+  padding: 8px 14px;
   font-size: 12px;
-  font-weight: 600;
-  background: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  font-weight: 500;
+  background: #fff;
+  color: #555;
+  border: 1px solid #d8d8d8;
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   transition: all 0.15s;
+  min-height: 36px;
+  justify-content: center;
+  line-height: 1.5;
 }
 
 .btnReset:hover {
-  background: #e5e7eb;
-  color: #111827;
+  background: #fafafa;
+  color: var(--brand);
+  border-color: var(--brand);
 }
 
 .btnSave {
-  padding: 8px 18px;
+  padding: 8px 14px;
   font-size: 12px;
-  font-weight: 600;
-  background: #7b2cbf;
-  color: #ffffff;
-  border: 1px solid #7b2cbf;
-  border-radius: 6px;
+  font-weight: 500;
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   transition: all 0.15s;
+  min-height: 36px;
+  justify-content: center;
+  line-height: 1.5;
 }
 
 .btnSave:hover {
-  background: #5a189a;
+  background: var(--hover);
+  border-color: var(--hover);
+  opacity: 1;
 }
 
 @media (max-width: 900px) {
   .faultGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }
+
+
+.switch:focus-within .slider { outline: 2px solid var(--brand); outline-offset: 3px; } @media (max-width: 640px) { .introCard, .faultCard { padding: 18px; } .introTitle { align-items: flex-start; } .introTitle > svg { flex-shrink: 0; } .cardIconTitle { min-width: 0; flex: 1; } }

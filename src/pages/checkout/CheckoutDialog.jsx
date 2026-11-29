@@ -32,7 +32,7 @@ export default function CheckoutDialog({ title, onClose, children }) {
     >
       <header>
         <h2 id="checkout-dialog-title">{title}</h2>
-        <button aria-label="Close checkout dialog" onClick={close}>
+        <button aria-label="Đóng cửa sổ thanh toán" onClick={close}>
           <X size={19} />
         </button>
       </header>

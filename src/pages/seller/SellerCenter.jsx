@@ -58,10 +58,10 @@ const money = (n) =>
   }).format(n);
 
 const statuses = {
-  pending: "To Confirm",
-  shipping: "Shipping",
-  completed: "Completed",
-  cancelled: "Cancelled",
+  pending: "Chờ xác nhận",
+  shipping: "Vận chuyển",
+  completed: "Hoàn thành",
+  cancelled: "Đã hủy",
 };
 
 function Card({ title, action, children, className = "" }) {
@@ -160,9 +160,9 @@ export default function SellerCenter() {
 
             return {
               id: o.order_sn,
-              buyer: o.buyer_username || o.recipient_name || "Shopper",
+              buyer: o.buyer_username || o.recipient_name || "Người mua",
               product: {
-                title: firstItem.item_name || "Order Item",
+                title: firstItem.item_name || "Sản phẩm trong đơn hàng",
                 image:
                   "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=120&q=80",
                 price: Number(o.total_amount) / 25000,
@@ -186,8 +186,8 @@ export default function SellerCenter() {
       .getShopDetail(numericShopId)
       .then((detail) => {
         if (!detail) return;
-        setSavedName(detail.shop_name || "Official Store");
-        setShopName(detail.shop_name || "Official Store");
+        setSavedName(detail.shop_name || "Cửa hàng chính hãng");
+        setShopName(detail.shop_name || "Cửa hàng chính hãng");
         if (detail.products && detail.products.length > 0) {
           const mappedProducts = detail.products.map((p) => ({
             id: String(p.item_id),
@@ -221,7 +221,7 @@ export default function SellerCenter() {
             minimum: Number(v.min_basket_price || 0),
             expiresAt: v.end_time
               ? new Date(v.end_time * 1000).toLocaleDateString("vi-VN")
-              : "Active",
+              : "Đang hoạt động",
           }));
           setActiveVouchers(mappedVouchers);
         }
@@ -231,7 +231,7 @@ export default function SellerCenter() {
 
   function exportOrders() {
     const csv =
-      "\uFEFFOrder ID,Buyer,Status,Total\n" +
+      "\uFEFFMã đơn hàng,Người mua,Trạng thái,Tổng tiền\n" +
       orders
         .map(
           (o) =>
@@ -668,17 +668,17 @@ export default function SellerCenter() {
                     <br />
                     Tiếp cận hàng triệu khách hàng.
                   </h2>
-                  <p>Khám phá các công cụ thúc đẩy doanh số bán hàng của shop.</p>
+                  <p>Khám phá các công cụ thúc đẩy doanh số bán hàng của cửa hàng.</p>
                 </div>
                 <Gift size={110} strokeWidth={0.9} />
               </div>
               {activeVouchers.length > 0 && (
-                <Card title="Chương trình Khuyến mãi & Voucher của Shop">
+                <Card title="Chương trình Khuyến mãi & Mã giảm giá của Cửa hàng">
                   <div className={s.tableScroll}>
                     <table>
                       <thead>
                         <tr>
-                          <th>Mã Voucher</th>
+                          <th>Mã Mã giảm giá</th>
                           <th>Ưu đãi</th>
                           <th>Đơn tối thiểu</th>
                           <th>Trạng thái</th>
@@ -714,8 +714,8 @@ export default function SellerCenter() {
                 {[
                   [
                     Ticket,
-                    "Mã Giảm Giá Của Shop",
-                    "Tạo voucher thu hút người mua quay lại.",
+                    "Mã Giảm Giá Của Cửa hàng",
+                    "Tạo mã giảm giá thu hút người mua quay lại.",
                     "VOUCHER10",
                   ],
                   [
@@ -726,7 +726,7 @@ export default function SellerCenter() {
                   ],
                   [
                     Gift,
-                    "Combo Khuyến Mãi",
+                    "Bộ sản phẩm Khuyến Mãi",
                     "Khuyến khích giỏ hàng giá trị lớn với gói ưu đãi.",
                     "COMBO",
                   ],
@@ -859,7 +859,7 @@ export default function SellerCenter() {
           ) : isShopProfileTab || isShopSettingsTab ? (
             <Card
               title={
-                isShopProfileTab ? "Thông Tin Hồ Sơ Shop" : "Thiết Lập Shop"
+                isShopProfileTab ? "Thông Tin Hồ Sơ Cửa hàng" : "Thiết Lập Cửa hàng"
               }
             >
               <form
@@ -867,7 +867,7 @@ export default function SellerCenter() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   setSavedName(shopName.trim());
-                  setNotice("Đã lưu thông tin Shop thành công!");
+                  setNotice("Đã lưu thông tin Cửa hàng thành công!");
                 }}
               >
                 <div className={s.profileIntro}>
@@ -875,12 +875,12 @@ export default function SellerCenter() {
                   <div>
                     <strong>{savedName}</strong>
                     <p>
-                      <Star size={14} /> 4.9 · Shop Yêu Thích
+                      <Star size={14} /> 4.9 · Cửa hàng Yêu Thích
                     </p>
                   </div>
                 </div>
                 <label>
-                  Tên Shop
+                  Tên Cửa hàng
                   <input
                     required
                     maxLength={60}
@@ -889,7 +889,7 @@ export default function SellerCenter() {
                   />
                 </label>
                 <label>
-                  Mô tả Shop
+                  Mô tả Cửa hàng
                   <textarea
                     defaultValue="Trải nghiệm mua sắm chính hãng với hàng ngàn ưu đãi hấp dẫn tại Kênh Người Bán."
                     maxLength={500}
@@ -926,7 +926,7 @@ export default function SellerCenter() {
           {notice}
           <button
             className={s.iconButton}
-            aria-label="Dismiss notification"
+            aria-label="Đóng thông báo"
             onClick={() => setNotice("")}
           >
             <X size={16} />

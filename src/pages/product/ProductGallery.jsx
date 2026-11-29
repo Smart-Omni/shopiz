@@ -14,12 +14,12 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
   const safeGallery =
     Array.isArray(gallery) && gallery.length > 0
       ? gallery
-      : [{ label: "Overview", scale: 1, position: "center" }];
+      : [{ label: "Tổng quan", scale: 1, position: "center" }];
   const current = safeGallery[active] || safeGallery[0];
   const prodImg =
     product?.image ||
     "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=85";
-  const prodTitle = product?.title || "Product";
+  const prodTitle = product?.title || "Sản phẩm";
 
   function change(delta) {
     setActive((index) => (index + delta + safeGallery.length) % safeGallery.length);
@@ -28,18 +28,18 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
-        onMessage("Product link copied.");
-      } else onMessage(`Share this product: ${window.location.href}`);
+        onMessage("Đã sao chép liên kết sản phẩm.");
+      } else onMessage(`Chia sẻ sản phẩm này: ${window.location.href}`);
     } catch {
-      onMessage(`Share this product: ${window.location.href}`);
+      onMessage(`Chia sẻ sản phẩm này: ${window.location.href}`);
     }
   }
   return (
-    <section className={s.gallery} aria-label="Product gallery">
+    <section className={s.gallery} aria-label="Bộ sưu tập ảnh sản phẩm">
       <button
         className={s.mainImage}
         onClick={() => dialog.current.showModal()}
-        aria-label="Enlarge product image"
+        aria-label="Phóng to ảnh sản phẩm"
       >
         <img
           src={prodImg}
@@ -56,7 +56,7 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
       <div className={s.thumbnails}>
         <button
           className={s.galleryArrow}
-          aria-label="Previous image"
+          aria-label="Ảnh trước"
           onClick={() => change(-1)}
         >
           <ChevronLeft size={18} />
@@ -65,7 +65,7 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
           <button
             key={item.label}
             className={active === index ? s.activeThumb : ""}
-            aria-label={`Show ${item.label.toLowerCase()}`}
+            aria-label={`Hiển thị ${item.label.toLowerCase()}`}
             aria-pressed={active === index}
             onClick={() => setActive(index)}
           >
@@ -81,7 +81,7 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
         ))}
         <button
           className={s.galleryArrow}
-          aria-label="Next image"
+          aria-label="Ảnh tiếp theo"
           onClick={() => change(1)}
         >
           <ChevronRight size={18} />
@@ -90,25 +90,25 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
       <div className={s.galleryActions}>
         <button onClick={share}>
           <Share2 size={16} />
-          Share
+          Chia sẻ
         </button>
         <span />
         <button aria-pressed={liked} onClick={onToggleLike}>
           <Heart size={17} fill={liked ? "currentColor" : "none"} />
-          {liked ? "Saved to favorites" : "Save to favorites"}{likeCount ? ` · ${likeCount}` : ""}
+          {liked ? "Đã lưu vào yêu thích" : "Lưu vào yêu thích"}{likeCount ? ` · ${likeCount}` : ""}
         </button>
       </div>
       <dialog
         ref={dialog}
         className={s.imageDialog}
-        aria-label="Enlarged product image"
+        aria-label="Ảnh sản phẩm phóng to"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current.close();
         }}
       >
         <button
           className={s.closeDialog}
-          aria-label="Close enlarged image"
+          aria-label="Đóng ảnh phóng to"
           onClick={() => dialog.current.close()}
         >
           <X size={22} />
@@ -125,7 +125,7 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
         </div>
         <div className={s.expandedControls}>
           <button
-            aria-label="Previous enlarged image"
+            aria-label="Ảnh phóng to trước"
             onClick={() => change(-1)}
           >
             <ChevronLeft size={20} />
@@ -133,7 +133,7 @@ export default function ProductGallery({ product, gallery, onMessage, liked = fa
           <span>
             {current.label} · {active + 1} / {safeGallery.length}
           </span>
-          <button aria-label="Next enlarged image" onClick={() => change(1)}>
+          <button aria-label="Ảnh phóng to tiếp theo" onClick={() => change(1)}>
             <ChevronRight size={20} />
           </button>
         </div>

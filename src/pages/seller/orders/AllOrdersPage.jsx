@@ -697,8 +697,8 @@ export default function AllOrdersPage({ shopId = 727720655, onViewDetail }) {
                               type="button"
                               className={s.buyerChatBtn}
                               onClick={() => handleOpenChat(order.buyer_username, order.buyer_user_id)}
-                              title="Chat với người mua"
-                              aria-label="Chat với người mua"
+                              title="Trò chuyện với người mua"
+                              aria-label="Trò chuyện với người mua"
                             >
                               <MessageSquare size={13} fill="#ee4d2d" color="#ee4d2d" />
                             </button>

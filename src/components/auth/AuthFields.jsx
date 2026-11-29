@@ -4,7 +4,7 @@ import { Eye, EyeOff, Facebook } from "lucide-react";
 import s from "./AuthFields.module.css";
 export function PasswordField({
   id,
-  label = "Password",
+  label = "Mật khẩu",
   value,
   onChange,
   error,
@@ -29,7 +29,7 @@ export function PasswordField({
         />
         <button
           type="button"
-          aria-label={`${visible ? "Hide" : "Show"} ${label.toLowerCase()}`}
+          aria-label={`${visible ? "Ẩn" : "Hiện"} ${label.toLowerCase()}`}
           aria-pressed={visible}
           onClick={() => setVisible(!visible)}
         >
@@ -48,7 +48,7 @@ export function SocialButtons({ onSelect }) {
   return (
     <>
       <div className={s.divider}>
-        <span>OR</span>
+        <span>HOẶC</span>
       </div>
       <div className={s.social}>
         <button type="button" onClick={() => onSelect("Facebook")}>
@@ -68,9 +68,9 @@ export function SocialButtons({ onSelect }) {
 export function Terms() {
   return (
     <p className={s.terms}>
-      By continuing, you agree to Shopiz’s{" "}
-      <Link to="/info/terms-of-service">Terms of Service</Link> and{" "}
-      <Link to="/info/privacy-policy">Privacy Policy</Link>.
+      Bằng việc tiếp tục, bạn đồng ý với{" "}
+      <Link to="/info/terms-of-service">Điều khoản dịch vụ</Link> và{" "}
+      <Link to="/info/privacy-policy">Chính sách bảo mật</Link>.
     </p>
   );
 }
