@@ -217,8 +217,20 @@ export default function CheckoutPage() {
     (sum, group) => sum + Math.round(Number(methodFor(group.shop.id)?.fee || 0)),
     0,
   );
+  const voucherSubtotal = appliedVoucher?.shopId
+    ? selected
+        .filter((line) => {
+          const sid = Number(line.product.shopId || line.product.seller?.id);
+          return !Number.isNaN(sid) && sid === Number(appliedVoucher.shopId);
+        })
+        .reduce(
+          (sum, item) =>
+            sum + Math.round(Number(item.product.price) || 0) * item.quantity,
+          0,
+        )
+    : subtotal;
   const discountStatus = voucherStatus(appliedVoucher, {
-    subtotal,
+    subtotal: voucherSubtotal,
     selectedCount,
     shippingFee,
   });
@@ -328,7 +340,12 @@ export default function CheckoutPage() {
               : "Shopee Xpress"),
           shipping_fee: resolvedFee,
           message_to_seller: notes[group.shop.id] || "",
-          voucher_code: discountStatus.eligible ? appliedVoucher.code : undefined,
+          voucher_code:
+            discountStatus.eligible &&
+            (!appliedVoucher?.shopId ||
+              Number(appliedVoucher.shopId) === backendShopId)
+              ? appliedVoucher.code
+              : undefined,
           items: group.lines.map((l) => ({
             item_id: Number(l.product.itemId || l.product.id),
             model_id: l.modelId ? Number(l.modelId) : (l.product.modelId ? Number(l.product.modelId) : undefined),
