@@ -17,9 +17,29 @@ import {
 
 const CartContext = createContext(null);
 const voucherKey = "shopiz-cart-voucher-v1";
+const liveVoucherKey = "shopiz-cart-live-voucher-v1";
+
+function readLiveVoucher() {
+  try {
+    const raw = localStorage.getItem(liveVoucherKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.code === "string" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function readVoucher() {
   try {
-    return findVoucher(localStorage.getItem(voucherKey))?.code || null;
+    const stored = localStorage.getItem(voucherKey);
+    if (!stored) return null;
+    const mock = findVoucher(stored);
+    if (mock) return mock.code;
+    const live = readLiveVoucher();
+    return live && live.code.toUpperCase() === stored.toUpperCase()
+      ? live.code
+      : null;
   } catch {
     return null;
   }
@@ -38,6 +58,7 @@ export function CartProvider({ children }) {
   const current = useRef(items);
   const [storageError, setStorageError] = useState(false);
   const [voucherCode, setVoucherCode] = useState(readVoucher);
+  const [liveVoucher, setLiveVoucher] = useState(readLiveVoucher);
   function commit(next) {
     current.current = next;
     setItems(next);
@@ -55,8 +76,14 @@ export function CartProvider({ children }) {
         current.current = next;
         setItems(next);
       }
-      if (event.key === voucherKey || event.key === null)
+      if (
+        event.key === voucherKey ||
+        event.key === liveVoucherKey ||
+        event.key === null
+      ) {
+        setLiveVoucher(readLiveVoucher());
         setVoucherCode(readVoucher());
+      }
     }
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
@@ -142,31 +169,80 @@ export function CartProvider({ children }) {
       ),
     0,
   );
-  const appliedVoucher = findVoucher(voucherCode);
+  const appliedVoucher =
+    findVoucher(voucherCode) ||
+    (liveVoucher &&
+    voucherCode &&
+    liveVoucher.code.toUpperCase() === voucherCode.toUpperCase()
+      ? liveVoucher
+      : null);
+  const shopSubtotalFor = (shopId) => {
+    if (!shopId) return subtotal;
+    return selected
+      .filter((line) => {
+        const lineShop = Number(line.product.shopId || line.product.seller?.id);
+        return !Number.isNaN(lineShop) && lineShop === Number(shopId);
+      })
+      .reduce(
+        (sum, item) =>
+          sum + Math.round(Number(item.product.price) || 0) * item.quantity,
+        0,
+      );
+  };
+  const voucherBaseSubtotal = appliedVoucher?.shopId
+    ? shopSubtotalFor(appliedVoucher.shopId)
+    : subtotal;
   const voucherEligibility = voucherStatus(appliedVoucher, {
-    subtotal,
+    subtotal: voucherBaseSubtotal,
     selectedCount,
   });
   const voucherDiscount = voucherEligibility.discount;
   const total = Math.max(0, subtotal - voucherDiscount);
-  function applyVoucher(code, { shippingFee = 0 } = {}) {
+  function applyVoucher(code, { shippingFee = 0, live = null } = {}) {
     if (!code) {
       setVoucherCode(null);
+      setLiveVoucher(null);
       try {
         localStorage.removeItem(voucherKey);
+        localStorage.removeItem(liveVoucherKey);
       } catch {
         setStorageError(true);
       }
       return { success: true };
     }
-    const voucher = findVoucher(code);
+    const voucher =
+      findVoucher(code) ||
+      (live && live.code?.toUpperCase() === String(code).trim().toUpperCase()
+        ? live
+        : liveVoucher &&
+            liveVoucher.code?.toUpperCase() === String(code).trim().toUpperCase()
+          ? liveVoucher
+          : null);
+    const eligibleSubtotal = voucher?.shopId
+      ? shopSubtotalFor(voucher.shopId)
+      : subtotal;
     const status = voucherStatus(voucher, {
-      subtotal,
+      subtotal: eligibleSubtotal,
       selectedCount,
       shippingFee,
     });
     if (!status.eligible) return { success: false, error: status.reason };
     setVoucherCode(voucher.code);
+    if (voucher.live) {
+      setLiveVoucher(voucher);
+      try {
+        localStorage.setItem(liveVoucherKey, JSON.stringify(voucher));
+      } catch {
+        setStorageError(true);
+      }
+    } else {
+      setLiveVoucher(null);
+      try {
+        localStorage.removeItem(liveVoucherKey);
+      } catch {
+        setStorageError(true);
+      }
+    }
     try {
       localStorage.setItem(voucherKey, voucher.code);
     } catch {
