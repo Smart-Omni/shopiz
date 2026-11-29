@@ -22,6 +22,16 @@
 * {
   box-sizing: border-box;
 }
+/* Keep every surface square, including CSS Modules and inline component styles. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-track {
+  border-radius: 0 !important;
+}
 body {
   margin: 0;
 }
