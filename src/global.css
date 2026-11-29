@@ -6,9 +6,9 @@
   background: #f5f5f5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --brand: #d8431f;
-  --brand-deep: #c63d1b;
-  --hover: #b93618;
+  --brand: #ee4d2d;
+  --brand-deep: #e84829;
+  --hover: #f05d40;
   --secondary-black: var(--brand-deep);
   --background: #ffffff;
   --secondary-background: #f5f5f5;
