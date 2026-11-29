@@ -194,7 +194,7 @@ export default function TestControlPage() {
         <div className={s.kpiGrid} aria-label="Tổng quan nền tảng">
           <div className={s.kpiCard}>
             <Gavel className={s.kpiIcon} size={18} aria-hidden="true" />
-            <span className={s.kpiTitle}>Khiếu nại Chờ Shopee Phán quyết</span>
+            <span className={s.kpiTitle}>Khiếu nại chờ Shopee xử lý</span>
             <span className={s.kpiValue} style={{ color: "#dc2626" }}>
               {kpiStats.disputes}
             </span>

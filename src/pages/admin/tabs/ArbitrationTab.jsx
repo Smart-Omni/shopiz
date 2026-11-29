@@ -81,7 +81,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
   const handleOpenArbitrate = (item) => {
     setVerdict("BUYER_WIN");
     setCompensationAmount(0);
-    setRulingNotes("Trọng tài Shopee xét duyệt chứng cứ: Người mua cung cấp đầy đủ video bóc hàng.");
+    setRulingNotes("Shopee đã kiểm tra thông tin: Người mua cung cấp đầy đủ video mở kiện hàng.");
     setActiveModal({ type: "arbitrate", item });
   };
 
@@ -129,15 +129,15 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
       );
       showToast(
         verdict === "BUYER_WIN"
-          ? "Phán quyết: Người Mua Thắng (Hoàn tiền)"
+          ? "Đã lưu kết quả: Hoàn tiền cho người mua"
           : verdict === "PLATFORM_COMPENSATE"
-            ? "Phán quyết: Shopee Đền Bù cho Cửa hàng & Hoàn tiền khách"
-            : "Phán quyết: Người Bán Thắng (Giải ngân đơn hàng)"
+            ? "Đã lưu kết quả: Shopee hỗ trợ hoàn tiền cho người mua và bù chi phí cho cửa hàng"
+            : "Đã lưu kết quả: Giải ngân cho người bán"
       );
       setActiveModal(null);
       onRefresh?.();
     } catch (err) {
-      showToast(err.message || "Lỗi khi đưa ra phán quyết", "error");
+      showToast(err.message || "Không thể lưu kết quả xử lý", "error");
     } finally {
       setLoadingAction(false);
     }
@@ -167,10 +167,10 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
         <div>
           <h2 className={s.cardTitle}>
             <Gavel size={18} color="var(--brand)" />
-            Cổng Trọng Tài & Nghiệm Thu Kho Shopee Nền tảng
+            Trung tâm xử lý khiếu nại & Kiểm tra hàng hoàn
           </h2>
           <p className={s.cardDesc}>
-            Giám định khiếu nại đổi trả, xử lý nghiệm thu bưu phẩm hoàn về kho, và ban hành phán quyết trọng tài chính thức.
+            Xem xét yêu cầu đổi trả, kiểm tra hàng hoàn về kho và lựa chọn hướng xử lý phù hợp cho người mua và người bán.
           </p>
         </div>
         <button type="button" className={s.btnPrimary} onClick={onRefresh}>
@@ -181,7 +181,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
       {/* Sub Filters */}
       <div className={s.filterTabs}>
         {[
-          { id: "ALL", label: `Tất cả vụ án (${summary.total || 0})` },
+          { id: "ALL", label: `Tất cả yêu cầu (${summary.total || 0})` },
           { id: "JUDGING", label: `Chờ CS duyệt (${summary.judging || 0})` },
           { id: "PROCESSING", label: `Chờ kho nghiệm thu (${summary.processing || 0})` },
           { id: "SELLER_DISPUTE", label: `Shop khiếu nại (${summary.disputed || 0})` },
@@ -210,7 +210,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               <th>Số Tiền Hoàn</th>
               <th>Trạng Thái</th>
               <th>Khiếu Nại Cửa hàng</th>
-              <th style={{ textAlign: "right" }}>Thao Tác Trọng Tài</th>
+              <th style={{ textAlign: "right" }}>Thao tác xử lý</th>
             </tr>
           </thead>
           <tbody>
@@ -313,10 +313,10 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                           type="button"
                           className={s.btnDispute}
                           onClick={() => handleOpenArbitrate(r)}
-                          title="Ban hành phán quyết trọng tài"
+                          title="Chọn hướng xử lý khiếu nại"
                         >
                           <Gavel size={12} style={{ display: "inline", marginRight: 4 }} />
-                          Phán quyết
+                          Chọn hướng xử lý
                         </button>
                       )}
                     </div>
@@ -423,7 +423,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               {activeModal.item.ruling_notes && (
                 <div className={s.detailSection} style={{ background: "var(--admin-soft)", borderColor: "var(--admin-soft-border)" }}>
                   <div className={s.sectionHeader} style={{ color: "var(--brand)" }}>
-                    <Gavel size={14} /> Phán Quyết Trọng Tài Shopee Nền tảng
+                    <Gavel size={14} /> Kết quả xử lý từ Shopee
                   </div>
                   <div style={{ color: "var(--brand)", fontWeight: 600 }}>{activeModal.item.ruling_notes}</div>
                 </div>
@@ -537,7 +537,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
             <div className={modalS.modalHeader}>
               <h3 className={modalS.modalTitle}>
                 <Gavel size={18} color="var(--brand)" style={{ display: "inline", marginRight: 6 }} />
-                Phán Quyết Trọng Tài Shopee: {activeModal.item.return_sn}
+                Xử lý khiếu nại: {activeModal.item.return_sn}
               </h3>
               <button type="button" className={modalS.modalCloseBtn} onClick={() => setActiveModal(null)}>
                 <X size={18} />
@@ -545,15 +545,15 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
             </div>
             <div className={modalS.modalBody}>
               <div className={s.formGroup}>
-                <label className={s.formLabel}>Phán quyết bên thắng kiện *</label>
+                <label className={s.formLabel}>Hướng xử lý *</label>
                 <select
                   className={s.formSelect}
                   value={verdict}
                   onChange={(e) => setVerdict(e.target.value)}
                 >
-                  <option value="BUYER_WIN">Người Mua Thắng (BUYER_WIN - Hoàn lại tiền cho khách hàng)</option>
-                  <option value="SELLER_WIN">Người Bán Thắng (SELLER_WIN - Giải ngân đơn hàng cho cửa hàng)</option>
-                  <option value="PLATFORM_COMPENSATE">Shopee Đền Bù (PLATFORM_COMPENSATE - Hoàn tiền khách & đền bù cửa hàng)</option>
+                  <option value="BUYER_WIN">Hoàn tiền cho người mua</option>
+                  <option value="SELLER_WIN">Giải ngân cho người bán</option>
+                  <option value="PLATFORM_COMPENSATE">Shopee hỗ trợ hai bên (hoàn tiền và bù chi phí cho cửa hàng)</option>
                 </select>
               </div>
 
@@ -568,7 +568,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                     color: "#065f46",
                   }}
                 >
-                  <strong>Mức đền bù tự động từ Shopee:</strong>{" "}
+                  <strong>Khoản hỗ trợ tự động từ Shopee:</strong>{" "}
                   {money(activeModal.item.refund_amount)} (100% giá trị khiếu nại — tự động cộng vào doanh thu Cửa hàng).
                 </div>
               )}
@@ -584,18 +584,18 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                     color: "var(--brand)",
                   }}
                 >
-                  <strong>Giải ngân cho Cửa hàng:</strong> Bác bỏ yêu cầu hoàn tiền của Người mua; Cửa hàng nhận đủ doanh thu đơn hàng ban đầu (0 ₫ bồi thường thêm).
+                  <strong>Giải ngân cho Cửa hàng:</strong> Không áp dụng hoàn tiền; cửa hàng nhận đủ doanh thu đơn hàng ban đầu (không phát sinh khoản hỗ trợ bổ sung).
                 </div>
               )}
 
               <div className={s.formGroup}>
-                <label className={s.formLabel}>Căn cứ phán quyết trọng tài (Ruling Notes) *</label>
+                <label className={s.formLabel}>Thông tin và lý do xử lý *</label>
                 <textarea
                   className={s.formTextarea}
                   rows={4}
                   value={rulingNotes}
                   onChange={(e) => setRulingNotes(e.target.value)}
-                  placeholder="Ghi rõ căn cứ phân giải dựa trên bằng chứng video bóc hàng của các bên..."
+                  placeholder="Nhập thông tin đã kiểm tra và lý do lựa chọn hướng xử lý..."
                 />
               </div>
             </div>
@@ -609,7 +609,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                 onClick={submitArbitrate}
                 disabled={loadingAction || !rulingNotes.trim()}
               >
-                {loadingAction ? "Đang ban hành..." : "Ban hành phán quyết chính thức"}
+                {loadingAction ? "Đang lưu..." : "Lưu kết quả xử lý"}
               </button>
             </div>
           </div>
