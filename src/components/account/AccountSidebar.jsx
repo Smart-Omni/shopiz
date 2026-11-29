@@ -16,11 +16,11 @@ export default function AccountSidebar() {
   const expanded =
     pathname === "/account/profile" || pathname === "/account/addresses";
   return (
-    <aside className={s.sidebar} aria-label="Account navigation">
+    <aside className={s.sidebar} aria-label="Điều hướng tài khoản">
       <div className={s.profile}>
         <span className={s.avatar}>
           {profile.avatar ? (
-            <img src={profile.avatar} alt="Profile avatar" />
+            <img src={profile.avatar} alt="Ảnh đại diện" />
           ) : (
             <UserRound size={23} />
           )}
@@ -29,19 +29,19 @@ export default function AccountSidebar() {
           <strong>{profile.name}</strong>
           <Link to="/account/profile">
             <Pencil size={11} />
-            Edit Profile
+            Sửa hồ sơ
           </Link>
         </div>
       </div>
-      <nav aria-label="Account sections">
+      <nav aria-label="Các mục tài khoản">
         <Link to="/notifications">
           <Bell size={17} />
-          Notifications
+          Thông báo
         </Link>
         <div className={s.accountGroup}>
           <Link to="/account/profile" className={expanded ? s.selected : ""}>
             <UserRound size={17} />
-            My Account
+            Tài khoản của tôi
           </Link>
           {expanded && (
             <div className={s.subnav}>
@@ -51,7 +51,7 @@ export default function AccountSidebar() {
                   pathname === "/account/profile" ? "page" : undefined
                 }
               >
-                Profile
+                Hồ sơ
               </Link>
               <Link
                 to="/account/addresses"
@@ -59,7 +59,7 @@ export default function AccountSidebar() {
                   pathname === "/account/addresses" ? "page" : undefined
                 }
               >
-                Addresses
+                Địa chỉ
               </Link>
             </div>
           )}
@@ -69,15 +69,15 @@ export default function AccountSidebar() {
           aria-current={pathname === "/account/purchases" ? "page" : undefined}
         >
           <ClipboardList size={17} />
-          My Purchases
+          Đơn mua
         </Link>
         <Link to="/vouchers">
           <Ticket size={17} />
-          My Vouchers
+          Mã giảm giá của tôi
         </Link>
         <Link to="/info/coins">
           <Coins size={17} />
-          Shopiz Coins
+          Xu Shopee
         </Link>
       </nav>
     </aside>

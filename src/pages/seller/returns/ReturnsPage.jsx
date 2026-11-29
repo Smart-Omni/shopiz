@@ -479,7 +479,7 @@ export default function ReturnsPage({ shopId = 727720655 }) {
             onClick={handleExport}
             title="Xuất danh sách yêu cầu"
           >
-            <FileSpreadsheet size={15} /> Export
+            <FileSpreadsheet size={15} /> Xuất dữ liệu
           </button>
         </div>
       </div>
@@ -870,7 +870,7 @@ export default function ReturnsPage({ shopId = 727720655 }) {
               <textarea
                 className={s.disputeTextarea}
                 rows={4}
-                placeholder="Nêu rõ lý do từ chối yêu cầu và bằng chứng đóng gói của Shop..."
+                placeholder="Nêu rõ lý do từ chối yêu cầu và bằng chứng đóng gói của Cửa hàng..."
                 value={disputeReason}
                 onChange={(e) => setDisputeReason(e.target.value)}
                 disabled={disputeSubmitting}

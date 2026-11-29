@@ -1,22 +1,22 @@
 export const sampleAddresses = [
   {
     id: "home",
-    name: "Demo Shopper",
+    name: "Khách hàng mô phỏng",
     phone: "0901234567",
-    street: "12 Example Street",
-    ward: "Ben Nghe",
-    district: "District 1",
+    street: "12 Đường Mẫu",
+    ward: "Bến Nghé",
+    district: "Quận 1",
     city: "Ho Chi Minh City",
     label: "Home",
     isDefault: true,
   },
   {
     id: "work",
-    name: "Demo Shopper",
+    name: "Khách hàng mô phỏng",
     phone: "0901234567",
-    street: "24 Sample Avenue",
-    ward: "Dich Vong",
-    district: "Cau Giay",
+    street: "24 Đại lộ Mẫu",
+    ward: "Dịch Vọng",
+    district: "Cầu Giấy",
     city: "Hanoi",
     label: "Office",
     isDefault: false,
@@ -25,13 +25,13 @@ export const sampleAddresses = [
 export function validateAddress(address) {
   const errors = {};
   if (address.name.trim().length < 2)
-    errors.name = "Enter the recipient’s full name.";
+    errors.name = "Nhập họ và tên người nhận.";
   if (!/^\+?\d{9,15}$/.test(address.phone.replace(/[\s().-]/g, "")))
-    errors.phone = "Enter a valid phone number (9–15 digits).";
+    errors.phone = "Nhập số điện thoại hợp lệ (9–15 chữ số).";
   if (address.street.trim().length < 5)
-    errors.street = "Enter a complete street address.";
+    errors.street = "Nhập địa chỉ cụ thể đầy đủ.";
   for (const key of ["ward", "district", "city"])
-    if (!address[key].trim()) errors[key] = `Enter your ${key}.`;
+    if (!address[key].trim()) errors[key] = `Vui lòng nhập thông tin địa chỉ còn thiếu.`;
   return errors;
 }
 export const formatAddress = (address) =>

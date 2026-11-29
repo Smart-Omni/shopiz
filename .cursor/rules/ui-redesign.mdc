@@ -1,0 +1,6 @@
+---
+description: Required workflow and boundaries for UI redesign work
+alwaysApply: true
+---
+
+For UI redesign work, follow the repository's root `AGENTS.md` rules: use `codex/ui-redesign`, commit each completed change before starting another, preserve existing functions and APIs, and obtain explicit user approval before pushing only to that branch. Never merge into `develop` or `main` without explicit user authorization.

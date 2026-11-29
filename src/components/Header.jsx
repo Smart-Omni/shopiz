@@ -1,3 +1,4 @@
+import { viLabels } from "../data/viLabels";
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
   Link,
@@ -75,12 +76,12 @@ function AccountMenu({ onNavigate }) {
         <ChevronDown size={12} aria-hidden="true" />
       </button>
       {open && (
-        <nav id={id} className={s.accountPopup} aria-label="Account menu">
+        <nav id={id} className={s.accountPopup} aria-label="Menu tài khoản">
           <Link to="/account/profile" onClick={close}>
-            My Account
+            Tài khoản của tôi
           </Link>
           <Link to="/account/purchases" onClick={close}>
-            My Purchases
+            Đơn mua
           </Link>
           <button
             onClick={() => {
@@ -88,7 +89,7 @@ function AccountMenu({ onNavigate }) {
               close();
             }}
           >
-            Log Out
+            Đăng xuất
           </button>
         </nav>
       )}
@@ -106,16 +107,16 @@ export function UtilityNav() {
           to={isSeller ? "/seller" : "/login"}
           state={isSeller ? undefined : { returnTo: "/seller", notice: user ? "seller_required" : undefined }}
         >
-          Seller Center
+          Kênh người bán
         </Link>
         <i />
         <Link to="/test-control" style={{ color: "#7b2cbf", fontWeight: 700 }}>
-          Test Control
+          Trung tâm kiểm thử
         </Link>
         <i />
-        <Link to="/download">Download App</Link>
+        <Link to="/download">Tải ứng dụng</Link>
         <i />
-        <span>Follow Us</span>
+        <span>Theo dõi chúng tôi</span>
         <Link to="/social/facebook" aria-label="Facebook">
           <Facebook size={13} />
         </Link>
@@ -125,22 +126,22 @@ export function UtilityNav() {
       </div>
       <div>
         <Link to="/notifications">
-          <Bell size={13} /> Notifications
+          <Bell size={13} /> Thông báo
         </Link>
         <Link to="/help">
-          <HelpCircle size={13} /> Help
+          <HelpCircle size={13} /> Trợ giúp
         </Link>
         <Link to="/language">
-          <Globe size={13} /> English <ChevronDown size={11} />
+          <Globe size={13} /> Tiếng Việt <ChevronDown size={11} />
         </Link>
         {user ? (
           <AccountMenu />
         ) : (
           <>
-            <Link to="/login">Login</Link>
+            <Link to="/login">Đăng nhập</Link>
             <i />
             <Link to="/register">
-              <strong>Sign Up</strong>
+              <strong>Đăng ký</strong>
             </Link>
           </>
         )}
@@ -166,12 +167,12 @@ export function SearchBar({ compact = false }) {
         role="search"
       >
         <input
-          aria-label="Search products"
-          placeholder="Search for your next favorite find"
+          aria-label="Tìm sản phẩm"
+          placeholder="Tìm sản phẩm bạn yêu thích"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button aria-label="Search" type="submit">
+        <button aria-label="Tìm kiếm" type="submit">
           <Search size={21} />
         </button>
       </form>
@@ -186,10 +187,10 @@ export function SearchBar({ compact = false }) {
             "Dưới 200.000₫",
           ].map((x) => (
             <Link
-              key={x}
+              key={viLabels[x] || x}
               to={`/search?q=${encodeURIComponent(x === "Dưới 200.000₫" ? "" : x)}${x === "Dưới 200.000₫" ? "&max=200000" : ""}`}
             >
-              {x}
+              {viLabels[x] || x}
             </Link>
           ))}
         </div>
@@ -215,19 +216,19 @@ export default function Header({ variant = "marketplace" }) {
       </div>
       <div className={s.container}>
         <div className={s.main}>
-          <Link className={s.logo} to="/" aria-label="Shopiz homepage">
+          <Link className={s.logo} to="/" aria-label="Trang chủ Shopee">
             <ShoppingBag strokeWidth={1.5} />
             <span>
-              shopiz<span className={s.logoDot}>.</span>
+              Shopee
             </span>
           </Link>
           {isCompact && (
             <h1 className={s.cartTitle}>
-              {isCheckout ? "Checkout" : "Shopping Cart"}
+              {isCheckout ? "Thanh toán" : "Giỏ hàng"}
               {isCart && (
                 <span
                   aria-live="polite"
-                  aria-label={`${itemCount} items in cart`}
+                  aria-label={`${itemCount} sản phẩm trong giỏ hàng`}
                 >
                   ({itemCount})
                 </span>
@@ -237,15 +238,15 @@ export default function Header({ variant = "marketplace" }) {
           {!isCheckout && <SearchBar compact={isCart} />}
           {isCheckout && (
             <Link className={s.backToCart} to="/cart">
-              Back to cart
+              Quay lại giỏ hàng
             </Link>
           )}
           {!isCompact && (
-            <Link className={s.cart} to="/cart" aria-label="Shopping cart">
+            <Link className={s.cart} to="/cart" aria-label="Giỏ hàng">
               <ShoppingCart size={27} />
               <span
                 aria-live="polite"
-                aria-label={`${itemCount} items in cart`}
+                aria-label={`${itemCount} sản phẩm trong giỏ hàng`}
               >
                 {itemCount > 99 ? "99+" : itemCount}
               </span>
@@ -253,7 +254,7 @@ export default function Header({ variant = "marketplace" }) {
           )}
           <button
             className={s.menuButton}
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-label={open ? "Đóng điều hướng" : "Mở điều hướng"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
@@ -264,13 +265,13 @@ export default function Header({ variant = "marketplace" }) {
           <nav className={s.mobileNav}>
             {user && <AccountMenu onNavigate={() => setOpen(false)} />}
             {[
-              ["Seller Center", "seller"],
-              ["Download App", "download"],
-              ["Notifications", "notifications"],
-              ["Help", "help"],
-              ["English", "language"],
-              ["Login", "login"],
-              ["Sign Up", "register"],
+              ["Kênh người bán", "seller"],
+              ["Tải ứng dụng", "download"],
+              ["Thông báo", "notifications"],
+              ["Trợ giúp", "help"],
+              ["Tiếng Việt", "language"],
+              ["Đăng nhập", "login"],
+              ["Đăng ký", "register"],
             ]
               .filter(
                 ([, path]) => !user || !["login", "register"].includes(path),

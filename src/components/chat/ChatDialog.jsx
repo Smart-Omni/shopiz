@@ -22,16 +22,16 @@ export default function ChatDialog({
   const inputRef = useRef(null);
 
   const shopId = shop?.id || shop?.shopId || shop?.shop_id || 727720655;
-  const shopName = shop?.name || shop?.shopName || shop?.shop_name || "Official Flagship";
+  const shopName = shop?.name || shop?.shopName || shop?.shop_name || "Gian hàng chính hãng";
   const buyerId = user?.id || 1001;
   const buyerUsername = user?.username || user?.name || "demo";
   const dialogLabel =
     title ||
     (productContext
-      ? "Chat with the shop"
+      ? "Trò chuyện với cửa hàng"
       : shop?.brand
-        ? `Chat with ${shop.brand}`
-        : `Chat with ${shopName}`);
+        ? `Trò chuyện với ${shop.brand}`
+        : `Trò chuyện với ${shopName}`);
 
   const scrollToBottom = (smooth = true) => {
     messagesEndRef.current?.scrollIntoView({
@@ -133,7 +133,7 @@ export default function ChatDialog({
             buyerUsername,
             senderType: "SELLER",
             message:
-              "Dạ chào bạn, Shopiz đã nhận được thông tin tư vấn của bạn! Nhân viên shop sẽ hỗ trợ phản hồi trong giây lát ạ.",
+              "Dạ chào bạn, Shopee đã nhận được thông tin tư vấn của bạn! Nhân viên cửa hàng sẽ hỗ trợ phản hồi trong giây lát ạ.",
           });
 
           if (autoReplyRes?.message_id) {
@@ -183,7 +183,7 @@ export default function ChatDialog({
               <h3>{shopName}</h3>
               <p className={s.shopStatus}>
                 <span className={s.statusDot} />
-                Online recently
+                Vừa mới truy cập
               </p>
             </div>
           </div>
@@ -192,12 +192,12 @@ export default function ChatDialog({
               to={`/shop/${shop?.id || shopId}`}
               className={s.viewShopLink}
             >
-              View Shop
+              Xem cửa hàng
             </Link>
             <button
               className={s.closeBtn}
               onClick={onClose}
-              aria-label="Close chat"
+              aria-label="Đóng trò chuyện"
             >
               <X size={18} />
             </button>
@@ -225,7 +225,7 @@ export default function ChatDialog({
                 )
               }
             >
-              Send inquiry
+              Gửi yêu cầu tư vấn
             </button>
           </div>
         )}
@@ -234,12 +234,12 @@ export default function ChatDialog({
           {loading && messages.length === 0 ? (
             <div className={s.emptyState}>
               <Loader2 size={24} className={s.spin} />
-              <p>Loading messages...</p>
+              <p>Đang tải tin nhắn...</p>
             </div>
           ) : messages.length === 0 ? (
             <div className={s.emptyState}>
               <MessageCircle size={32} strokeWidth={1.2} />
-              <p>Start a conversation with {shopName}!</p>
+              <p>Bắt đầu trò chuyện với {shopName}!</p>
             </div>
           ) : (
             messages.map((m) => {
@@ -277,7 +277,7 @@ export default function ChatDialog({
           <input
             ref={inputRef}
             type="text"
-            placeholder="Type a message..."
+            placeholder="Nhập tin nhắn..."
             value={text}
             onChange={(e) => setText(e.target.value)}
             disabled={sending}
@@ -286,7 +286,7 @@ export default function ChatDialog({
             type="submit"
             className={s.sendBtn}
             disabled={!text.trim() || sending}
-            aria-label="Send message"
+            aria-label="Gửi tin nhắn"
           >
             <Send size={15} />
           </button>

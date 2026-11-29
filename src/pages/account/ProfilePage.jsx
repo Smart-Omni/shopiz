@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useRef, useState } from "react";
 import { UserRound } from "lucide-react";
 import AccountSidebar from "../../components/account/AccountSidebar";
@@ -40,13 +41,13 @@ export default function ProfilePage() {
     event.preventDefault();
     const next = {};
     if (draft.name.trim().length < 2)
-      next.name = "Enter a name with at least 2 characters.";
+      next.name = "Nhập tên có ít nhất 2 ký tự.";
     if (!validBirthday(draft))
-      next.birthday = "Choose a valid date of birth that is not in the future.";
+      next.birthday = "Chọn ngày sinh hợp lệ, không nằm trong tương lai.";
     setErrors(next);
     if (Object.keys(next).length) return;
     saveProfile({ ...draft, name: draft.name.trim() });
-    setMessage("Your profile has been saved.");
+    setMessage("Đã lưu hồ sơ của bạn.");
   }
   function editContact(key) {
     setContact(key);
@@ -63,14 +64,14 @@ export default function ProfilePage() {
     ) {
       setContactError(
         contact === "email"
-          ? "Enter a valid email address."
-          : "Enter a valid phone number (9–15 digits).",
+          ? "Nhập địa chỉ email hợp lệ."
+          : "Nhập số điện thoại hợp lệ (9–15 chữ số).",
       );
       return;
     }
     change(contact, value);
     setContact(null);
-    setMessage("Contact updated. Save your profile to keep this change.");
+    setMessage("Đã cập nhật thông tin liên hệ. Hãy lưu hồ sơ để giữ thay đổi.");
   }
   function selectImage(event) {
     const file = event.target.files?.[0];
@@ -84,7 +85,7 @@ export default function ProfilePage() {
     ) {
       setErrors((current) => ({
         ...current,
-        avatar: "Choose a JPEG or PNG image up to 1 MB.",
+        avatar: "Chọn ảnh JPEG hoặc PNG có dung lượng tối đa 1 MB.",
       }));
       return;
     }
@@ -93,7 +94,7 @@ export default function ProfilePage() {
       if (operation === version.current)
         setErrors((current) => ({
           ...current,
-          avatar: "This image could not be opened. Choose another file.",
+          avatar: "Không thể mở ảnh này. Vui lòng chọn tệp khác.",
         }));
     };
     reader.onerror = fail;
@@ -123,21 +124,21 @@ export default function ProfilePage() {
       <section className={s.panel}>
         <header className={s.heading}>
           <div>
-            <h1>My Profile</h1>
+            <h1>Hồ sơ của tôi</h1>
             <p>
-              Manage your profile information to keep your account up to date.
+              Quản lý thông tin hồ sơ để cập nhật tài khoản của bạn.
             </p>
           </div>
         </header>
         <form className={s.profileBody} noValidate onSubmit={save}>
           <div className={s.fields}>
             <div className={s.row}>
-              <span className={s.fieldLabel}>Username</span>
+              <span className={s.fieldLabel}>Tên đăng nhập</span>
               <span>{username}</span>
             </div>
             <div className={s.row}>
               <label className={s.fieldLabel} htmlFor="profile-name">
-                Name
+                Họ và tên
               </label>
               <div>
                 <input
@@ -164,29 +165,29 @@ export default function ProfilePage() {
                 <span>{maskEmail(draft.email)}</span>
                 <button
                   type="button"
-                  aria-label="Change email"
+                  aria-label="Đổi email"
                   onClick={() => editContact("email")}
                 >
-                  Change
+                  Thay đổi
                 </button>
               </div>
             </div>
             <div className={s.row}>
-              <span className={s.fieldLabel}>Phone Number</span>
+              <span className={s.fieldLabel}>Số điện thoại</span>
               <div className={s.contact}>
                 <span>********{draft.phone.slice(-2)}</span>
                 <button
                   type="button"
-                  aria-label="Change phone number"
+                  aria-label="Đổi số điện thoại"
                   onClick={() => editContact("phone")}
                 >
-                  Change
+                  Thay đổi
                 </button>
               </div>
             </div>
             <div className={s.row}>
               <span className={s.fieldLabel} id="gender-label">
-                Gender
+                Giới tính
               </span>
               <div
                 className={s.radios}
@@ -194,8 +195,8 @@ export default function ProfilePage() {
                 aria-labelledby="gender-label"
               >
                 {[
-                  ["male", "Male"],
-                  ["female", "Female"],
+                  ["male", "Nam"],
+                  ["female", "Nữ"],
                   ["other", "Other"],
                 ].map(([value, label]) => (
                   <label key={value}>
@@ -205,14 +206,14 @@ export default function ProfilePage() {
                       checked={draft.gender === value}
                       onChange={() => change("gender", value)}
                     />
-                    {label}
+                    {viLabels[label] || label}
                   </label>
                 ))}
               </div>
             </div>
             <div className={s.row}>
               <span className={s.fieldLabel} id="birthday-label">
-                Date of Birth
+                Ngày sinh
               </span>
               <div>
                 <div
@@ -221,11 +222,11 @@ export default function ProfilePage() {
                   aria-labelledby="birthday-label"
                 >
                   <select
-                    aria-label="Birth day"
+                    aria-label="Ngày sinh"
                     value={draft.day}
                     onChange={(e) => change("day", e.target.value)}
                   >
-                    <option value="">Day</option>
+                    <option value="">Ngày</option>
                     {Array.from({ length: 31 }, (_, i) => (
                       <option key={i + 1} value={i + 1}>
                         {i + 1}
@@ -233,25 +234,25 @@ export default function ProfilePage() {
                     ))}
                   </select>
                   <select
-                    aria-label="Birth month"
+                    aria-label="Tháng sinh"
                     value={draft.month}
                     onChange={(e) => change("month", e.target.value)}
                   >
-                    <option value="">Month</option>
+                    <option value="">Tháng</option>
                     {Array.from({ length: 12 }, (_, i) => (
                       <option key={i + 1} value={i + 1}>
-                        {new Date(2000, i).toLocaleString("en", {
+                        {new Date(2000, i).toLocaleString("vi-VN", {
                           month: "short",
                         })}
                       </option>
                     ))}
                   </select>
                   <select
-                    aria-label="Birth year"
+                    aria-label="Năm sinh"
                     value={draft.year}
                     onChange={(e) => change("year", e.target.value)}
                   >
-                    <option value="">Year</option>
+                    <option value="">Năm</option>
                     {Array.from({ length: year - 1899 }, (_, i) => (
                       <option key={year - i} value={year - i}>
                         {year - i}
@@ -270,7 +271,7 @@ export default function ProfilePage() {
               <span />
               <div>
                 <button className={s.primary} type="submit">
-                  Save
+                  Lưu
                 </button>
                 {message && (
                   <p className={s.feedback} role="status">
@@ -279,21 +280,19 @@ export default function ProfilePage() {
                 )}
                 {storageError && (
                   <p className={s.error} role="status">
-                    Browser storage is unavailable. Changes are kept for this
-                    visit only.
+                    Bộ nhớ trình duyệt không khả dụng. Thay đổi chỉ được giữ trong phiên truy cập này.
                   </p>
                 )}
                 <p className={s.hint}>
-                  Profile changes are saved in this browser. Demo sign-in
-                  credentials stay the same.
+                  Thay đổi hồ sơ được lưu trên trình duyệt này. Thông tin đăng nhập mô phỏng vẫn giữ nguyên.
                 </p>
               </div>
             </div>
           </div>
-          <aside className={s.photo} aria-label="Profile picture">
+          <aside className={s.photo} aria-label="Ảnh đại diện">
             <div className={s.largeAvatar}>
               {draft.avatar ? (
-                <img src={draft.avatar} alt="Profile preview" />
+                <img src={draft.avatar} alt="Xem trước ảnh đại diện" />
               ) : (
                 <UserRound size={63} strokeWidth={1} />
               )}
@@ -303,20 +302,20 @@ export default function ProfilePage() {
               type="button"
               onClick={() => fileRef.current.click()}
             >
-              Select Image
+              Chọn ảnh
             </button>
             <input
               className={s.srOnly}
               ref={fileRef}
               type="file"
-              aria-label="Upload profile image"
+              aria-label="Tải ảnh đại diện lên"
               accept="image/jpeg,image/png"
               onChange={selectImage}
             />
             <p>
-              File size: maximum 1 MB
+              Dung lượng tối đa: 1 MB
               <br />
-              File formats: JPEG, PNG
+              Định dạng: JPEG, PNG
             </p>
             {draft.avatar && (
               <button
@@ -327,7 +326,7 @@ export default function ProfilePage() {
                   change("avatar", "");
                 }}
               >
-                Remove Image
+                Xóa ảnh
               </button>
             )}
             {errors.avatar && (
@@ -340,13 +339,13 @@ export default function ProfilePage() {
       </section>
       {contact && (
         <CheckoutDialog
-          title={contact === "email" ? "Change Email" : "Change Phone Number"}
+          title={contact === "email" ? "Đổi email" : "Đổi số điện thoại"}
           onClose={() => setContact(null)}
         >
           <form noValidate onSubmit={updateContact}>
             <div className={d.dialogBody}>
               <label className={s.modalLabel} htmlFor="contact-value">
-                {contact === "email" ? "Email address" : "Phone number"}
+                {contact === "email" ? "Địa chỉ email" : "Số điện thoại"}
               </label>
               <input
                 className={s.modalInput}
@@ -364,7 +363,7 @@ export default function ProfilePage() {
                 </p>
               )}
               <p className={s.hint}>
-                This updates your demo profile contact information only.
+                Thao tác này chỉ cập nhật thông tin liên hệ trong hồ sơ mô phỏng.
               </p>
             </div>
             <footer className={d.dialogFooter}>
@@ -373,10 +372,10 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => setContact(null)}
               >
-                Cancel
+                Hủy
               </button>
               <button className={d.primary} type="submit">
-                Update
+                Cập nhật
               </button>
             </footer>
           </form>

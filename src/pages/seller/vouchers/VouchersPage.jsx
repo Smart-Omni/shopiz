@@ -56,50 +56,50 @@ const toLocalDatetimeString = (date) => {
 
 const USECASE_DETAILS = {
   1: {
-    name: "Voucher toàn Shop",
-    desc: "Voucher áp dụng cho tất cả sản phẩm trong Shop của bạn",
+    name: "Mã giảm giá toàn Cửa hàng",
+    desc: "Mã giảm giá áp dụng cho tất cả sản phẩm trong Cửa hàng của bạn",
     icon: Store,
     section: "conversion",
   },
   2: {
-    name: "Voucher sản phẩm",
-    desc: "Voucher chỉ áp dụng cho những sản phẩm nhất định mà Shop chọn",
+    name: "Mã giảm giá sản phẩm",
+    desc: "Mã giảm giá chỉ áp dụng cho những sản phẩm nhất định mà Cửa hàng chọn",
     icon: Package,
     section: "conversion",
   },
   5: {
-    name: "Voucher riêng tư",
-    desc: "Voucher áp dụng cho nhóm Khách hàng Shop muốn thông qua mã Voucher",
+    name: "Mã giảm giá riêng tư",
+    desc: "Mã giảm giá áp dụng cho nhóm Khách hàng Cửa hàng muốn thông qua mã Mã giảm giá",
     icon: Lock,
     section: "channel",
   },
   6: {
     name: "Voucher Shopee Live",
-    desc: "Voucher độc quyền áp dụng các sản phẩm trong livestream của Shop thúc đẩy chuyển đổi đơn...",
+    desc: "Mã giảm giá độc quyền áp dụng các sản phẩm trong livestream của Cửa hàng thúc đẩy chuyển đổi đơn...",
     icon: Video,
     section: "channel",
   },
   7: {
     name: "Voucher Shopee Video",
-    desc: "Voucher áp dụng độc quyền cho các sản phẩm trên Video của Shop để tăng doanh số bán hàng",
+    desc: "Mã giảm giá áp dụng độc quyền cho các sản phẩm trên Video của Cửa hàng để tăng doanh số bán hàng",
     icon: PlayCircle,
     section: "channel",
   },
   3: {
-    name: "Voucher Khách hàng mới",
-    desc: "Voucher nhằm thu hút Khách hàng mới và Khách hàng tiềm năng",
+    name: "Mã giảm giá Khách hàng mới",
+    desc: "Mã giảm giá nhằm thu hút Khách hàng mới và Khách hàng tiềm năng",
     icon: UserPlus,
     section: "audience",
   },
   4: {
-    name: "Voucher Khách hàng mua lại",
-    desc: "Voucher nhằm thu hút khách hàng mục tiêu có đơn mua lại tại Shop",
+    name: "Mã giảm giá Khách hàng mua lại",
+    desc: "Mã giảm giá nhằm thu hút khách hàng mục tiêu có đơn mua lại tại Cửa hàng",
     icon: Users,
     section: "audience",
   },
   9: {
-    name: "Voucher Ưu Đãi Follower",
-    desc: "Khuyến khích người mua theo dõi Shop bằng cách tặng Voucher cho người theo dõi mới",
+    name: "Mã giảm giá Ưu Đãi Follower",
+    desc: "Khuyến khích người mua theo dõi Cửa hàng bằng cách tặng Mã giảm giá cho người theo dõi mới",
     icon: HeartHandshake,
     section: "audience",
   },
@@ -330,12 +330,12 @@ export default function VouchersPage({ shopId = 727720655 }) {
     let fullCode = "";
     if (formUsecase !== 6 && formUsecase !== 7 && formUsecase !== 9) {
       if (!formCodeSuffix.trim()) {
-        setFormError("Vui lòng nhập mã voucher (tối đa 5 ký tự chữ cái và số).");
+        setFormError("Vui lòng nhập mã mã giảm giá (tối đa 5 ký tự chữ cái và số).");
         return;
       }
       const regex = /^[A-Z0-9]{1,5}$/;
       if (!regex.test(formCodeSuffix.trim())) {
-        setFormError("Mã voucher chỉ được bao gồm chữ cái in hoa (A-Z) và số (0-9), tối đa 5 ký tự.");
+        setFormError("Mã mã giảm giá chỉ được bao gồm chữ cái in hoa (A-Z) và số (0-9), tối đa 5 ký tự.");
         return;
       }
       fullCode = `${prefix}${formCodeSuffix.trim()}`;
@@ -382,7 +382,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
 
     // Validate product voucher selection
     if (formUsecase === 2 && formSelectedItems.length === 0) {
-      setFormError("Vui lòng chọn ít nhất 1 sản phẩm áp dụng cho Voucher sản phẩm.");
+      setFormError("Vui lòng chọn ít nhất 1 sản phẩm áp dụng cho Mã giảm giá sản phẩm.");
       return;
     }
 
@@ -451,9 +451,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
       <div className={styles.breadcrumb}>
         <span>Trang chủ</span>
         <span>&gt;</span>
-        <span>Kênh Marketing</span>
+        <span>Kênh tiếp thị</span>
         <span>&gt;</span>
-        <span>Mã Giảm Giá Của Shop</span>
+        <span>Mã Giảm Giá Của Cửa hàng</span>
         {viewMode !== "list" && (
           <>
             <span>&gt;</span>
@@ -467,9 +467,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
           {/* State A: Landing / Create Voucher Section */}
           <div className={styles.landingCard}>
             <div className={styles.landingHeader}>
-              <h2 className={styles.landingTitle}>Tạo Voucher</h2>
+              <h2 className={styles.landingTitle}>Tạo Mã giảm giá</h2>
               <p className={styles.landingDesc}>
-                Tạo Mã giảm giá toàn shop hoặc Mã giảm giá sản phẩm ngay bây giờ để thu hút người mua.
+                Tạo Mã giảm giá toàn cửa hàng hoặc Mã giảm giá sản phẩm ngay bây giờ để thu hút người mua.
                 <a
                   href="#learn-more"
                   className={styles.learnMoreLink}
@@ -493,9 +493,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                       <Store size={22} />
                     </div>
                     <div className={styles.cardInfo}>
-                      <h4 className={styles.cardTitle}>Voucher toàn Shop</h4>
+                      <h4 className={styles.cardTitle}>Mã giảm giá toàn Cửa hàng</h4>
                       <p className={styles.cardDesc}>
-                        Voucher áp dụng cho tất cả sản phẩm trong Shop của bạn
+                        Mã giảm giá áp dụng cho tất cả sản phẩm trong Cửa hàng của bạn
                       </p>
                     </div>
                   </div>
@@ -503,7 +503,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                     <button
                       type="button"
                       className={styles.createBtn}
-                      aria-label="Tạo Voucher toàn Shop"
+                      aria-label="Tạo Mã giảm giá toàn Cửa hàng"
                       onClick={() => handleOpenCreate(1)}
                     >
                       Tạo
@@ -517,9 +517,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                       <Package size={22} />
                     </div>
                     <div className={styles.cardInfo}>
-                      <h4 className={styles.cardTitle}>Voucher sản phẩm</h4>
+                      <h4 className={styles.cardTitle}>Mã giảm giá sản phẩm</h4>
                       <p className={styles.cardDesc}>
-                        Voucher chỉ áp dụng cho những sản phẩm nhất định mà Shop chọn
+                        Mã giảm giá chỉ áp dụng cho những sản phẩm nhất định mà Cửa hàng chọn
                       </p>
                     </div>
                   </div>
@@ -527,7 +527,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                     <button
                       type="button"
                       className={styles.createBtn}
-                      aria-label="Tạo Voucher sản phẩm"
+                      aria-label="Tạo Mã giảm giá sản phẩm"
                       onClick={() => handleOpenCreate(2)}
                     >
                       Tạo
@@ -542,7 +542,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
               <>
                 {/* Section B: Tập trung vào Kênh hiển thị Voucher */}
                 <div className={styles.groupSection}>
-                  <div className={styles.groupTitle}>Tập trung vào Kênh hiển thị Voucher</div>
+                  <div className={styles.groupTitle}>Tập trung vào Kênh hiển thị Mã giảm giá</div>
                   <div className={styles.cardsGrid3}>
                     <div className={styles.voucherCard}>
                       <div className={styles.cardTop}>
@@ -550,9 +550,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <Lock size={22} />
                         </div>
                         <div className={styles.cardInfo}>
-                          <h4 className={styles.cardTitle}>Voucher riêng tư</h4>
+                          <h4 className={styles.cardTitle}>Mã giảm giá riêng tư</h4>
                           <p className={styles.cardDesc}>
-                            Voucher áp dụng cho nhóm Khách hàng Shop muốn thông qua mã Voucher
+                            Mã giảm giá áp dụng cho nhóm Khách hàng Cửa hàng muốn thông qua mã Mã giảm giá
                           </p>
                         </div>
                       </div>
@@ -560,7 +560,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <button
                           type="button"
                           className={styles.createBtn}
-                          aria-label="Tạo Voucher riêng tư"
+                          aria-label="Tạo Mã giảm giá riêng tư"
                           onClick={() => handleOpenCreate(5)}
                         >
                           Tạo
@@ -574,9 +574,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <Video size={22} />
                         </div>
                         <div className={styles.cardInfo}>
-                          <h4 className={styles.cardTitle}>Voucher Shopee Live</h4>
+                          <h4 className={styles.cardTitle}>Mã giảm giá Shopee Live</h4>
                           <p className={styles.cardDesc}>
-                            Voucher độc quyền áp dụng các sản phẩm trong livestream của Shop thúc đẩy chuyển đổi đơn...
+                            Mã giảm giá độc quyền áp dụng các sản phẩm trong livestream của Cửa hàng thúc đẩy chuyển đổi đơn...
                           </p>
                         </div>
                       </div>
@@ -584,7 +584,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <button
                           type="button"
                           className={styles.createBtn}
-                          aria-label="Tạo Voucher Shopee Live"
+                          aria-label="Tạo Mã giảm giá Shopee Live"
                           onClick={() => handleOpenCreate(6)}
                         >
                           Tạo
@@ -598,9 +598,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <PlayCircle size={22} />
                         </div>
                         <div className={styles.cardInfo}>
-                          <h4 className={styles.cardTitle}>Voucher Shopee Video</h4>
+                          <h4 className={styles.cardTitle}>Mã giảm giá Shopee Video</h4>
                           <p className={styles.cardDesc}>
-                            Voucher áp dụng độc quyền cho các sản phẩm trên Video của Shop để tăng doanh số bán hàng
+                            Mã giảm giá áp dụng độc quyền cho các sản phẩm trên Video của Cửa hàng để tăng doanh số bán hàng
                           </p>
                         </div>
                       </div>
@@ -608,7 +608,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <button
                           type="button"
                           className={styles.createBtn}
-                          aria-label="Tạo Voucher Shopee Video"
+                          aria-label="Tạo Mã giảm giá Shopee Video"
                           onClick={() => handleOpenCreate(7)}
                         >
                           Tạo
@@ -628,9 +628,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <UserPlus size={22} />
                         </div>
                         <div className={styles.cardInfo}>
-                          <h4 className={styles.cardTitle}>Voucher Khách hàng mới</h4>
+                          <h4 className={styles.cardTitle}>Mã giảm giá Khách hàng mới</h4>
                           <p className={styles.cardDesc}>
-                            Voucher nhằm thu hút Khách hàng mới và Khách hàng tiềm năng
+                            Mã giảm giá nhằm thu hút Khách hàng mới và Khách hàng tiềm năng
                           </p>
                         </div>
                       </div>
@@ -638,7 +638,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <button
                           type="button"
                           className={styles.createBtn}
-                          aria-label="Tạo Voucher Khách hàng mới"
+                          aria-label="Tạo Mã giảm giá Khách hàng mới"
                           onClick={() => handleOpenCreate(3)}
                         >
                           Tạo
@@ -652,9 +652,9 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <Users size={22} />
                         </div>
                         <div className={styles.cardInfo}>
-                          <h4 className={styles.cardTitle}>Voucher Khách hàng mua lại</h4>
+                          <h4 className={styles.cardTitle}>Mã giảm giá Khách hàng mua lại</h4>
                           <p className={styles.cardDesc}>
-                            Voucher nhằm thu hút khách hàng mục tiêu có đơn mua lại tại Shop
+                            Mã giảm giá nhằm thu hút khách hàng mục tiêu có đơn mua lại tại Cửa hàng
                           </p>
                         </div>
                       </div>
@@ -662,7 +662,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <button
                           type="button"
                           className={styles.createBtn}
-                          aria-label="Tạo Voucher Khách hàng mua lại"
+                          aria-label="Tạo Mã giảm giá Khách hàng mua lại"
                           onClick={() => handleOpenCreate(4)}
                         >
                           Tạo
@@ -678,7 +678,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                         <div className={styles.cardInfo}>
                           <h4 className={styles.cardTitle}>Ưu đãi Follower</h4>
                           <p className={styles.cardDesc}>
-                            Khuyến khích người mua theo dõi Shop bằng cách tặng Voucher cho người theo dõi mới
+                            Khuyến khích người mua theo dõi Cửa hàng bằng cách tặng Mã giảm giá cho người theo dõi mới
                           </p>
                         </div>
                       </div>
@@ -731,16 +731,16 @@ export default function VouchersPage({ shopId = 727720655 }) {
                 className={`${styles.mainTab} ${activeMainTab === "package" ? styles.activeMainTab : ""}`}
                 onClick={() => setActiveMainTab("package")}
               >
-                Voucher Package
+                Gói mã giảm giá
               </button>
             </div>
 
             {activeMainTab === "package" ? (
               <div style={{ padding: "40px 20px", textAlign: "center", color: "#666" }}>
                 <Ticket size={40} style={{ color: "#ee4d2d", marginBottom: 12 }} />
-                <h3>Gói Voucher Package</h3>
+                <h3>Gói mã giảm giá</h3>
                 <p style={{ maxWidth: 500, margin: "8px auto 0", fontSize: 13, color: "#888" }}>
-                  Chương trình gói Voucher tiếp thị giúp shop tiếp cận hàng triệu khách hàng tiềm năng trên toàn sàn.
+                  Chương trình gói Mã giảm giá tiếp thị giúp cửa hàng tiếp cận hàng triệu khách hàng tiềm năng trên toàn sàn.
                   Tính năng hiện đang được Shopee tối ưu hóa.
                 </p>
               </div>
@@ -798,13 +798,13 @@ export default function VouchersPage({ shopId = 727720655 }) {
                     value={searchType}
                     onChange={(e) => setSearchType(e.target.value)}
                   >
-                    <option value="voucher_name">Tên Voucher</option>
-                    <option value="voucher_code">Mã voucher</option>
+                    <option value="voucher_name">Tên Mã giảm giá</option>
+                    <option value="voucher_code">Mã mã giảm giá</option>
                   </select>
                   <input
                     type="text"
                     className={styles.searchInput}
-                    placeholder="Input"
+                    placeholder="Nhập"
                     value={keywordDraft}
                     onChange={(e) => setKeywordDraft(e.target.value)}
                   />
@@ -823,7 +823,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                   <table className={styles.table}>
                     <thead>
                       <tr>
-                        <th>Tên Voucher | Mã voucher</th>
+                        <th>Tên Mã giảm giá | Mã mã giảm giá</th>
                         <th style={{ minWidth: 150 }}>Loại mã</th>
                         <th style={{ minWidth: 130 }}>Sản phẩm áp dụng</th>
                         <th style={{ minWidth: 140 }}>Người mua mục tiêu</th>
@@ -892,7 +892,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                                       {v.voucher_name}
                                     </span>
                                     <span className={styles.voucherCode}>
-                                      Mã voucher: <strong>{v.voucher_code}</strong>
+                                      Mã mã giảm giá: <strong>{v.voucher_code}</strong>
                                     </span>
                                   </div>
                                 </div>
@@ -1043,7 +1043,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                 <span className={styles.helperText}>
                   {formUsecase === 9
                     ? "Tên chương trình Ưu Đãi Follower sẽ không được hiển thị cho Người mua."
-                    : "Tên Voucher sẽ không được hiển thị cho Người mua"}
+                    : "Tên Mã giảm giá sẽ không được hiển thị cho Người mua"}
                 </span>
               </div>
             </div>
@@ -1051,7 +1051,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
             {/* Mã voucher */}
             <div className={styles.formRow}>
               <div className={styles.formLabel}>
-                <span className={styles.requiredStar}>*</span> Mã voucher
+                <span className={styles.requiredStar}>*</span> Mã mã giảm giá
               </div>
               <div className={styles.formControl}>
                 {formUsecase === 9 ? (
@@ -1060,7 +1060,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                   </span>
                 ) : formUsecase === 6 || formUsecase === 7 ? (
                   <div className={styles.orangeNotice} style={{ marginTop: 0 }}>
-                    Mã voucher sẽ được hệ thống tạo tự động khi lưu chương trình theo tiêu chuẩn Shopee Live & Video.
+                    Mã mã giảm giá sẽ được hệ thống tạo tự động khi lưu chương trình theo tiêu chuẩn Shopee Phát trực tiếp & Video.
                   </div>
                 ) : (
                   <>
@@ -1088,7 +1088,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
             {/* Thời gian sử dụng */}
             <div className={styles.formRow}>
               <div className={styles.formLabel}>
-                <span className={styles.requiredStar}>*</span> {formUsecase === 9 ? "Thời hạn nhận Voucher" : "Thời gian sử dụng mã"}
+                <span className={styles.requiredStar}>*</span> {formUsecase === 9 ? "Thời hạn nhận Mã giảm giá" : "Thời gian sử dụng mã"}
               </div>
               <div className={styles.formControl}>
                 <div className={styles.dateTimeRow}>
@@ -1125,7 +1125,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                 <div className={styles.formLabel}>Ngày Hết hạn</div>
                 <div className={styles.formControl}>
                   <span style={{ fontSize: 13, color: "#333", fontWeight: 500, paddingTop: 8 }}>
-                    7 ngày kể từ lúc Voucher được lưu vào Kho Voucher
+                    7 ngày kể từ lúc Mã giảm giá được lưu vào Kho Mã giảm giá
                   </span>
                 </div>
               </div>
@@ -1137,7 +1137,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                 <div className={styles.formLabel}>Đối tượng áp dụng</div>
                 <div className={styles.formControl}>
                   <div className={styles.orangeNotice} style={{ marginTop: 0 }}>
-                    Voucher Khách hàng mới chỉ áp dụng cho Người mua chưa từng có đơn hàng hoàn thành nào tại Shop.
+                    Mã giảm giá Khách hàng mới chỉ áp dụng cho Người mua chưa từng có đơn hàng hoàn thành nào tại Cửa hàng.
                   </div>
                 </div>
               </div>
@@ -1193,7 +1193,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
 
             {/* Benefit type */}
             <div className={styles.formRow}>
-              <div className={styles.formLabel}>Loại Voucher</div>
+              <div className={styles.formLabel}>Loại Mã giảm giá</div>
               <div className={styles.formControl}>
                 <div className={styles.radioGroup}>
                   <label className={styles.radioLabel}>
@@ -1270,7 +1270,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
 
                 {formUsecase === 9 && (
                   <span className={styles.helperText} style={{ marginTop: 6, display: "block" }}>
-                    Những mã Voucher hấp dẫn sẽ thu hút thêm nhiều khách và tăng lượng theo dõi cho Shop bạn.
+                    Những mã Mã giảm giá hấp dẫn sẽ thu hút thêm nhiều khách và tăng lượng theo dõi cho Cửa hàng bạn.
                   </span>
                 )}
 
@@ -1387,7 +1387,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                     <div className={styles.radioGroup}>
                       <label className={styles.radioLabel}>
                         <input type="radio" checked readOnly />
-                        Chia sẻ thông qua mã Voucher (Riêng tư)
+                        Chia sẻ thông qua mã Mã giảm giá (Riêng tư)
                       </label>
                     </div>
                   ) : (
@@ -1399,7 +1399,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           checked={formDisplayChannel === "all"}
                           onChange={() => setFormDisplayChannel("all")}
                         />
-                        Hiển thị nhiều nơi <Info size={13} style={{ color: "#999" }} title="Hiển thị trên trang chủ Shop, chi tiết sản phẩm, giỏ hàng" />
+                        Hiển thị nhiều nơi <Info size={13} style={{ color: "#999" }} title="Hiển thị trên trang chủ Cửa hàng, chi tiết sản phẩm, giỏ hàng" />
                       </label>
                       <label className={styles.radioLabel}>
                         <input
@@ -1408,7 +1408,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           checked={formDisplayChannel === "private"}
                           onChange={() => setFormDisplayChannel("private")}
                         />
-                        Chia sẻ thông qua mã Voucher <Info size={13} style={{ color: "#999" }} title="Chỉ những người nhận được mã voucher mới có thể áp dụng" />
+                        Chia sẻ thông qua mã Mã giảm giá <Info size={13} style={{ color: "#999" }} title="Chỉ những người nhận được mã mã giảm giá mới có thể áp dụng" />
                       </label>
                     </div>
                   )}
@@ -1423,7 +1423,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                 {formUsecase === 9 ? (
                   <div style={{ display: "flex", alignItems: "center", gap: 6, paddingTop: 4 }}>
                     <strong style={{ fontSize: 13, color: "#222" }}>Tất cả sản phẩm</strong>
-                    <Info size={14} style={{ color: "#999", cursor: "help" }} title="Áp dụng cho toàn bộ sản phẩm đang hoạt động của Shop" />
+                    <Info size={14} style={{ color: "#999", cursor: "help" }} title="Áp dụng cho toàn bộ sản phẩm đang hoạt động của Cửa hàng" />
                   </div>
                 ) : formUsecase !== 2 ? (
                   <>
@@ -1462,7 +1462,7 @@ export default function VouchersPage({ shopId = 727720655 }) {
                           <thead>
                             <tr>
                               <th>Sản phẩm</th>
-                              <th style={{ width: 140 }}>Original Price</th>
+                              <th style={{ width: 140 }}>Giá gốc</th>
                               <th style={{ width: 110 }}>
                                 Số Lượng Hàng <Info size={13} style={{ verticalAlign: "middle", color: "#999" }} />
                               </th>

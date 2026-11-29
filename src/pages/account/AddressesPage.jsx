@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useState } from "react";
 import { Plus, MapPin } from "lucide-react";
 import AccountSidebar from "../../components/account/AccountSidebar";
@@ -20,33 +21,33 @@ export default function AddressesPage() {
   function save(address) {
     if (!saveAddress(address)) {
       setNotice(
-        "You can save up to 20 addresses. Remove one before adding another.",
+        "Bạn có thể lưu tối đa 20 địa chỉ. Hãy xóa một địa chỉ trước khi thêm mới.",
       );
       return;
     }
     setEditor(null);
-    setNotice("Your address has been saved.");
+    setNotice("Đã lưu địa chỉ của bạn.");
   }
   return (
     <div className={s.page}>
       <AccountSidebar />
       <section className={s.panel}>
         <header className={s.heading}>
-          <h1>My Addresses</h1>
+          <h1>Địa chỉ của tôi</h1>
           <button
             className={s.primary}
             disabled={addresses.length >= 20}
             onClick={() => setEditor({})}
           >
             <Plus size={16} />
-            Add New Address
+            Thêm địa chỉ mới
           </button>
         </header>
         <div className={s.addressBody}>
-          <h2>Addresses</h2>
+          <h2>Địa chỉ</h2>
           {addresses.length >= 20 && (
             <p className={s.hint}>
-              You can save up to 20 addresses. Remove one to add another.
+              Bạn có thể lưu tối đa 20 địa chỉ. Hãy xóa một địa chỉ để thêm mới.
             </p>
           )}
           {notice && (
@@ -56,8 +57,7 @@ export default function AddressesPage() {
           )}
           {storageError && (
             <p className={s.error} role="status">
-              Browser storage is unavailable. Changes are kept for this visit
-              only.
+              Bộ nhớ trình duyệt không khả dụng. Thay đổi chỉ được giữ trong phiên truy cập này.
             </p>
           )}
           {addresses.length ? (
@@ -65,7 +65,7 @@ export default function AddressesPage() {
               <article
                 key={address.id}
                 className={s.address}
-                aria-label={`${address.label} address for ${address.name}`}
+                aria-label={`${viLabels[address.label] || address.label} - địa chỉ của ${address.name}`}
               >
                 <div className={s.addressInfo}>
                   <h3>
@@ -78,16 +78,16 @@ export default function AddressesPage() {
                     {address.ward}, {address.district}, {address.city}
                   </p>
                   <div className={s.badges}>
-                    {address.isDefault && <span>Default</span>}
-                    <small>{address.label}</small>
+                    {address.isDefault && <span>Mặc định</span>}
+                    <small>{viLabels[address.label] || address.label}</small>
                   </div>
                 </div>
                 <div className={s.addressActions}>
                   <div>
-                    <button onClick={() => setEditor({ address })}>Edit</button>
+                    <button onClick={() => setEditor({ address })}>Sửa</button>
                     {!address.isDefault && (
                       <button onClick={() => setDeleting(address)}>
-                        Delete
+                        Xóa
                       </button>
                     )}
                   </div>
@@ -96,10 +96,10 @@ export default function AddressesPage() {
                     disabled={address.isDefault}
                     onClick={() => {
                       setDefaultAddress(address.id);
-                      setNotice("Default address updated.");
+                      setNotice("Đã cập nhật địa chỉ mặc định.");
                     }}
                   >
-                    Set as Default
+                    Đặt làm mặc định
                   </button>
                 </div>
               </article>
@@ -107,12 +107,12 @@ export default function AddressesPage() {
           ) : (
             <div className={s.empty}>
               <MapPin size={36} strokeWidth={1.2} />
-              <h3>No addresses yet</h3>
-              <p>Add a delivery address to your account.</p>
+              <h3>Chưa có địa chỉ</h3>
+              <p>Thêm địa chỉ giao hàng vào tài khoản.</p>
             </div>
           )}
           <p className={s.hint}>
-            Addresses are saved in this browser for your demo account.
+            Địa chỉ được lưu trên trình duyệt này cho tài khoản mô phỏng của bạn.
           </p>
         </div>
       </section>
@@ -125,28 +125,28 @@ export default function AddressesPage() {
       )}
       {deleting && (
         <CheckoutDialog
-          title="Delete Address"
+          title="Xóa địa chỉ"
           onClose={() => setDeleting(null)}
         >
           <div className={d.dialogBody}>
-            <p>Remove this address from your address book?</p>
+            <p>Bạn muốn xóa địa chỉ này khỏi sổ địa chỉ?</p>
             <p className={s.hint}>
               {deleting.street}, {deleting.city}
             </p>
           </div>
           <footer className={d.dialogFooter}>
             <button className={d.secondary} onClick={() => setDeleting(null)}>
-              Cancel
+              Hủy
             </button>
             <button
               className={d.primary}
               onClick={() => {
                 removeAddress(deleting.id);
                 setDeleting(null);
-                setNotice("Address deleted.");
+                setNotice("Đã xóa địa chỉ.");
               }}
             >
-              Delete Address
+              Xóa địa chỉ
             </button>
           </footer>
         </CheckoutDialog>

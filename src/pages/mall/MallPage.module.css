@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  background: #111;
+  background: var(--brand);
   color: white;
   padding: 12px 18px;
   font-size: 11px;
