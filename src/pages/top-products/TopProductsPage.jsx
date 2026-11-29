@@ -36,25 +36,25 @@ export default function TopProductsPage() {
     );
   return (
     <div className={s.page}>
-      <Breadcrumb label="Top Products" />
+      <Breadcrumb label="Sản phẩm bán chạy" />
       <div className={s.topHeading}>
-        <span className={s.eyebrow}>THE MARKETPLACE FAVORITES</span>
+        <span className={s.eyebrow}>SẢN PHẨM ĐƯỢC YÊU THÍCH</span>
         <h1>
-          <Trophy size={25} /> Top Products
+          <Trophy size={25} /> Sản phẩm bán chạy
         </h1>
-        <p>Popular searches. Most-loved finds. See what’s leading the list.</p>
+        <p>Tìm kiếm phổ biến. Sản phẩm yêu thích. Khám phá những lựa chọn hàng đầu.</p>
       </div>
       <div
         className={s.categoryTabs}
         role="group"
-        aria-label="Popular searches"
+        aria-label="Tìm kiếm phổ biến"
       >
         <button
           aria-pressed={!query}
           className={!query ? s.selected : ""}
           onClick={() => setParams({})}
         >
-          All top products
+          Tất cả sản phẩm bán chạy
         </button>
         {topSearches.map((t) => (
           <button
@@ -69,15 +69,15 @@ export default function TopProductsPage() {
       </div>
       <div className={s.toolbar}>
         <span>
-          {topic ? topic.label : query || "Trending across Shopiz"} ·{" "}
-          {ranked.length} products
+          {topic ? topic.label : query || "Xu hướng trên Shopiz"} ·{" "}
+          {ranked.length} sản phẩm
         </span>
         <label>
-          Rank by{" "}
+          Xếp hạng theo{" "}
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="sold">Best selling</option>
-            <option value="rating">Top rated</option>
-            <option value="price">Price: low to high</option>
+            <option value="sold">Bán chạy nhất</option>
+            <option value="rating">Đánh giá cao nhất</option>
+            <option value="price">Giá: Thấp đến cao</option>
           </select>
         </label>
       </div>
@@ -87,9 +87,9 @@ export default function TopProductsPage() {
             <div key={p.id} className={s.rankedCard}>
               <span
                 className={`${s.rank} ${index < 3 ? s.podium : ""}`}
-                aria-label={`Rank ${index + 1}`}
+                aria-label={`Hạng ${index + 1}`}
               >
-                TOP <strong>{index + 1}</strong>
+                HẠNG <strong>{index + 1}</strong>
               </span>
               <ProductCard product={p} />
             </div>
@@ -99,7 +99,7 @@ export default function TopProductsPage() {
         <EmptyState />
       )}
       <p className={s.dataNote}>
-        Rankings and search trends use the simulator’s sample catalog.
+        Xếp hạng và xu hướng tìm kiếm sử dụng danh mục mẫu của hệ thống mô phỏng.
       </p>
       <TrustBar />
     </div>

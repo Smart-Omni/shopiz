@@ -115,7 +115,7 @@ export function CartProvider({ children }) {
         shopName: item.shopName || "",
         seller: {
           id: item.shopId || "shop-001",
-          name: item.shopName || "Official Store",
+          name: item.shopName || "Cửa hàng chính hãng",
         },
       };
     return {

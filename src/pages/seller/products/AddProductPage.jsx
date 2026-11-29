@@ -262,7 +262,7 @@ export default function AddProductPage({ shopId, itemId, onCancel, onSaved }) {
       next.preorderDaysToShip = "Thời gian chuẩn bị hàng đặt trước phải từ 5 đến 15 ngày.";
     }
     if (!form.termsAccepted) next.termsAccepted = "Vui lòng đồng ý với Điều khoản và Điều kiện.";
-    if (!itemId && config?.is_vacation && status === "NORMAL") next.status = "Shop đang trong chế độ nghỉ lễ. Sản phẩm chỉ có thể lưu ở trạng thái ẩn.";
+    if (!itemId && config?.is_vacation && status === "NORMAL") next.status = "Cửa hàng đang trong chế độ nghỉ lễ. Sản phẩm chỉ có thể lưu ở trạng thái ẩn.";
     setErrors(next);
     return Object.keys(next).length === 0;
   };

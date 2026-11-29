@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
@@ -46,7 +47,7 @@ function ProductSection({ title, items, to, description }) {
           {description && <p>{description}</p>}
         </div>
         <Link to={to}>
-          See all
+          Xem tất cả
           <ChevronRight size={13} />
         </Link>
       </div>
@@ -147,23 +148,23 @@ function Storefront({ shop }) {
         JSON.stringify(next ? [...existing, shop.id] : existing),
       );
       setNotice(
-        next ? "You’re now following this shop." : "You unfollowed this shop.",
+        next ? "Bạn đã theo dõi cửa hàng này." : "Bạn đã bỏ theo dõi cửa hàng này.",
       );
     } catch {
-      setNotice("Your follow preference is updated for this visit.");
+      setNotice("Đã cập nhật lựa chọn theo dõi cho phiên truy cập này.");
     }
   }
   const shopUrl = `/shop/${shop.id}`;
   return (
     <div className={s.page}>
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
+      <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/">Trang chủ</Link>
         <ChevronRight size={12} />
         <Link to="/collection/mall">Shopiz Mall</Link>
         <ChevronRight size={12} />
         <span>{shop.brand}</span>
       </nav>
-      <section className={s.profile} aria-label="Shop profile">
+      <section className={s.profile} aria-label="Hồ sơ cửa hàng">
         <div className={s.identity}>
           <div className={s.brandRow}>
             <span className={s.avatar}>
@@ -185,7 +186,7 @@ function Storefront({ shop }) {
             </button>
             <button onClick={() => setChatOpen(true)}>
               <MessageCircle size={14} />
-              Chat ngay
+              Trò chuyện ngay
             </button>
           </div>
         </div>
@@ -216,7 +217,7 @@ function Storefront({ shop }) {
         <p className={s.notice} role="status">
           {notice}
           <button
-            aria-label="Dismiss shop notice"
+            aria-label="Đóng thông báo cửa hàng"
             onClick={() => setNotice("")}
           >
             <X size={14} />
@@ -224,16 +225,16 @@ function Storefront({ shop }) {
         </p>
       )}
       <div className={s.shopNavigation}>
-        <nav aria-label="Shop navigation">
+        <nav aria-label="Điều hướng cửa hàng">
           {[
             ["home", "Trang chủ"],
             ["products", "Tất cả sản phẩm"],
             ["new", "Hàng mới về"],
             ["top", "Bán chạy"],
-            ["about", "Hồ sơ shop"],
+            ["about", "Hồ sơ cửa hàng"],
           ].map(([value, label]) => (
             <button
-              key={value}
+              key={viLabels[value] || value}
               className={tab === value ? s.activeTab : ""}
               aria-current={tab === value ? "page" : undefined}
               onClick={() => navigateTab(value)}
@@ -244,7 +245,7 @@ function Storefront({ shop }) {
         </nav>
         <form
           role="search"
-          aria-label="Search this shop"
+          aria-label="Tìm trong cửa hàng này"
           onSubmit={(e) => {
             e.preventDefault();
             setParams({
@@ -254,12 +255,12 @@ function Storefront({ shop }) {
           }}
         >
           <input
-            aria-label="Search this shop"
-            placeholder="Tìm trong Shop này"
+            aria-label="Tìm trong cửa hàng này"
+            placeholder="Tìm trong Cửa hàng này"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button aria-label="Search shop products">
+          <button aria-label="Tìm sản phẩm trong cửa hàng">
             <Search size={16} />
           </button>
         </form>
@@ -267,20 +268,20 @@ function Storefront({ shop }) {
       {tab === "home" ? (
         <>
           <ProductSection
-            title="RECOMMENDED FOR YOU"
-            description="A few favorites to get you started"
+            title="GỢI Ý DÀNH CHO BẠN"
+            description="Một vài gợi ý để bạn bắt đầu"
             items={topProducts}
             to={`${shopUrl}?tab=products`}
           />
           <section className={s.hero}>
             <div>
               <span className={s.eyebrow}>
-                {shop.brand} · THE EVERYDAY COLLECTION
+                {shop.brand} · BỘ SƯU TẬP MỖI NGÀY
               </span>
               <h2>{shop.heroTitle}</h2>
               <p>{shop.heroText}</p>
               <Link to={`${shopUrl}?tab=products`}>
-                Explore the collection
+                Khám phá bộ sưu tập
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -291,33 +292,33 @@ function Storefront({ shop }) {
                   catalog[0]?.image ||
                   "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=85"
                 }
-                alt={`Featured ${shop.brand} product`}
+                alt={`Sản phẩm nổi bật ${shop.brand}`}
               />
               <span className={s.heroStamp}>
-                CONSIDERED
+                CHỌN LỌC
                 <br />
-                EVERYDAY FINDS
+                SẢN PHẨM MỖI NGÀY
               </span>
             </div>
           </section>
           <section className={s.followPanel}>
             <div>
               <span className={s.eyebrow}>
-                YOUR NEXT FAVORITES, ALL IN ONE PLACE
+                SẢN PHẨM YÊU THÍCH, TẤT CẢ TẠI MỘT NƠI
               </span>
-              <h2>A little closer to what you love.</h2>
-              <p>Follow {shop.brand} and keep your everyday finds close.</p>
+              <h2>Thêm gần những điều bạn yêu thích.</h2>
+              <p>Theo dõi {shop.brand} để không bỏ lỡ các sản phẩm yêu thích.</p>
             </div>
             <button onClick={toggleFollow} aria-pressed={followed}>
               {followed ? <Check size={17} /> : <Heart size={17} />}{" "}
-              {followed ? "Following Store" : "Follow Store"}
+              {followed ? "Đang theo dõi cửa hàng" : "Theo dõi cửa hàng"}
             </button>
           </section>
           <section className={s.collectionSection}>
             <div className={s.sectionHeading}>
               <div>
-                <h2>EVERY FIND HAS A STORY</h2>
-                <p>Discover the collections, made for your everyday.</p>
+                <h2>MỖI SẢN PHẨM MỘT CÂU CHUYỆN</h2>
+                <p>Khám phá bộ sưu tập dành cho cuộc sống mỗi ngày.</p>
               </div>
             </div>
             <div className={s.collections}>
@@ -348,20 +349,20 @@ function Storefront({ shop }) {
             </div>
           </section>
           <ProductSection
-            title="THE MOST-LOVED FINDS"
+            title="SẢN PHẨM ĐƯỢC YÊU THÍCH NHẤT"
             items={topProducts}
             to={`${shopUrl}?tab=top`}
-            description="The favorites our sample catalog keeps coming back to"
+            description="Những sản phẩm được yêu thích trong danh mục mẫu"
           />
           {offers.length > 0 && (
             <section className={s.offers}>
               <div className={s.sectionHeading}>
                 <div>
-                  <h2>SHOP VOUCHERS & CAMPAIGNS</h2>
-                  <p>Exclusive promotional savings from {shop.name}.</p>
+                  <h2>MÃ GIẢM GIÁ & CHƯƠNG TRÌNH CỦA CỬA HÀNG</h2>
+                  <p>Ưu đãi độc quyền từ {shop.name}.</p>
                 </div>
                 <Link to="/cart">
-                  View in cart
+                  Xem trong giỏ hàng
                   <ChevronRight size={13} />
                 </Link>
               </div>
@@ -370,21 +371,21 @@ function Storefront({ shop }) {
                   <article key={offer.code}>
                     <span>
                       {offer.type === "percent"
-                        ? `${offer.percent}% OFF`
+                        ? `${offer.percent}% GIẢM`
                         : money(offer.amount) + " OFF"}
                     </span>
                     <div>
                       <strong>{offer.code}</strong>
                       <p>
-                        Min. spend {money(offer.minimum)}
+                        Đơn tối thiểu {money(offer.minimum)}
                         {offer.maxDiscount
-                          ? ` · Up to ${money(offer.maxDiscount)} off`
+                          ? ` · Tối đa ${money(offer.maxDiscount)} giảm`
                           : ""}
                       </p>
-                      <small>Valid through {offer.expiresAt || "limited time"}</small>
+                      <small>Có hiệu lực đến {offer.expiresAt || "thời gian có hạn"}</small>
                     </div>
                     <Link to="/cart">
-                      Use in cart
+                      Dùng trong giỏ hàng
                       <ChevronRight size={12} />
                     </Link>
                   </article>
@@ -396,15 +397,15 @@ function Storefront({ shop }) {
             {[
               [
                 ShieldCheck,
-                "Shop with confidence",
-                "A considered collection of everyday finds",
+                "An tâm mua sắm",
+                "Bộ sưu tập sản phẩm hằng ngày được chọn lọc",
               ],
               [
                 Truck,
-                "Free standard shipping",
-                "On all items in this sample collection",
+                "Miễn phí vận chuyển tiêu chuẩn",
+                "Áp dụng cho mọi sản phẩm trong bộ sưu tập mẫu",
               ],
-              [Package, "Easy returns", "15-day return policy preview"],
+              [Package, "Đổi trả dễ dàng", "Minh họa chính sách đổi trả trong 15 ngày"],
             ].map(([Icon, title, text]) => (
               <div key={title}>
                 <Icon size={30} strokeWidth={1.2} />
@@ -414,7 +415,7 @@ function Storefront({ shop }) {
             ))}
           </div>
           <ProductSection
-            title="NEW TO THE COLLECTION"
+            title="SẢN PHẨM MỚI TRONG BỘ SƯU TẬP"
             items={latest}
             to={`${shopUrl}?tab=new`}
           />
@@ -426,7 +427,7 @@ function Storefront({ shop }) {
               >
                 <span>{name}</span>
                 <small>
-                  Explore the edit
+                  Khám phá bộ sưu tập
                   <ArrowRight size={14} />
                 </small>
               </Link>
@@ -440,33 +441,32 @@ function Storefront({ shop }) {
         </>
       ) : tab === "about" ? (
         <section className={s.about}>
-          <span className={s.eyebrow}>MEET {shop.brand}</span>
+          <span className={s.eyebrow}>KHÁM PHÁ {shop.brand}</span>
           <h2>{shop.tagline}</h2>
           <p>{shop.story}</p>
           <div>
-            <h3>Shopping with {shop.brand}</h3>
+            <h3>Mua sắm cùng {shop.brand}</h3>
             <ul>
               <li>
-                {catalog.length} sample products, curated for the everyday.
+                {catalog.length} sản phẩm mẫu được chọn lọc cho mỗi ngày.
               </li>
-              <li>Free standard delivery and a 15-day returns preview.</li>
+              <li>Minh họa giao hàng tiêu chuẩn miễn phí và đổi trả trong 15 ngày.</li>
               <li>
-                Store ratings, follower counts and offers are illustrative.
+                Điểm đánh giá, số người theo dõi và ưu đãi của cửa hàng mang tính minh họa.
               </li>
             </ul>
             <p>
-              This is an independent Shopiz simulator storefront. Orders,
-              payments and seller messaging are not connected.
+              Đây là cửa hàng mô phỏng độc lập trên Shopiz. Đơn hàng, thanh toán và nhắn tin với người bán chưa được kết nối.
             </p>
           </div>
           <Link to="/help">
-            Shopping help
+            Hỗ trợ mua sắm
             <ArrowRight size={14} />
           </Link>
         </section>
       ) : (
         <div className={s.catalogLayout}>
-          <aside className={s.sidebar} aria-label="Shop categories">
+          <aside className={s.sidebar} aria-label="Danh mục cửa hàng">
             <h2>
               <Store size={15} />
               DANH MỤC SHOP
@@ -533,7 +533,7 @@ function Storefront({ shop }) {
                 Bán chạy
               </button>
               <select
-                aria-label="Sắp xếp giá shop"
+                aria-label="Sắp xếp giá cửa hàng"
                 value={sort.startsWith("price-") ? sort : ""}
                 onChange={(e) => update({ sort: e.target.value })}
               >
@@ -546,12 +546,12 @@ function Storefront({ shop }) {
             </div>
             {visible.length ? (
               <>
-                <div className={s.catalogGrid} aria-label="Sản phẩm của shop">
+                <div className={s.catalogGrid} aria-label="Sản phẩm của cửa hàng">
                   {visible.map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}
                 </div>
-                <nav className={s.pagination} aria-label="Phân trang sản phẩm shop">
+                <nav className={s.pagination} aria-label="Phân trang sản phẩm cửa hàng">
                   <button
                     aria-label="Trang trước"
                     disabled={page === 1}
@@ -581,8 +581,8 @@ function Storefront({ shop }) {
             ) : (
               <div className={s.empty}>
                 <Search size={30} strokeWidth={1.3} />
-                <h3>No products found in this shop</h3>
-                <p>Try another keyword or category.</p>
+                <h3>Không tìm thấy sản phẩm trong cửa hàng này</h3>
+                <p>Thử từ khóa hoặc danh mục khác.</p>
               </div>
             )}
           </section>
@@ -643,20 +643,20 @@ export default function ShopPage() {
         );
 
         const shopName =
-          detail?.shop_name || rawProducts[0]?.shop_name || "Official Store";
+          detail?.shop_name || rawProducts[0]?.shop_name || "Cửa hàng chính hãng";
         setShop({
           id: String(detail?.shop_id || shopId),
           brand: shopName.split(" ")[0],
           name: shopName,
-          tagline: detail?.tagline || "Official Flagship Store",
-          offer: "Official Store Quality Guarantee",
+          tagline: detail?.tagline || "Gian hàng chính hãng",
+          offer: "Cam kết chất lượng chính hãng",
           products: mappedProducts.map((p) => p.id),
           catalogProducts: mappedProducts,
           followers: Number(detail?.followers || 12800),
           rating: String(detail?.rating || "5.0"),
           responseRate: detail?.response_rate || "98%",
-          responseTime: detail?.response_time || "Within a few hours",
-          joined: detail?.joined || "Recently",
+          responseTime: detail?.response_time || "Trong vài giờ",
+          joined: detail?.joined || "Gần đây",
           offers: (detail?.vouchers || []).map((v) => ({
             code: v.code,
             type: v.type,
@@ -670,12 +670,12 @@ export default function ShopPage() {
             detail?.has_campaign ||
               (detail?.vouchers && detail.vouchers.length > 0),
           ),
-          heroTitle: "A little more\nin every day.",
+          heroTitle: "Thêm niềm vui\ntrong mỗi ngày.",
           heroText:
-            "Authentic merchandise with official warranty and fast shipping.",
+            "Hàng chính hãng, bảo hành chính thức và giao hàng nhanh.",
           story:
             detail?.story ||
-            `Welcome to ${shopName} on Shopiz. Explore quality everyday essentials, trusted electronics, and lifestyle finds.`,
+            `Chào mừng đến với ${shopName} trên Shopiz. Khám phá đồ dùng chất lượng, thiết bị điện tử uy tín và sản phẩm phong cách sống.`,
         });
       })
       .catch((err) => {
@@ -700,7 +700,7 @@ export default function ShopPage() {
           justifyContent: "center",
         }}
       >
-        Loading shop details...
+        Đang tải thông tin cửa hàng...
       </div>
     );
   }
@@ -708,6 +708,6 @@ export default function ShopPage() {
   return shop ? (
     <Storefront key={shop.id} shop={shop} />
   ) : (
-    <PlaceholderPage title="Shop not found" />
+    <PlaceholderPage title="Không tìm thấy cửa hàng" />
   );
 }

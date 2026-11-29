@@ -59,23 +59,23 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
   return (
     <div className={s.container}>
       {/* 1. Breadcrumb */}
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
+      <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/seller?tab=orders_all">Trang chủ</Link>
         <ChevronRight size={14} />
-        <strong>Quản lý Chat</strong>
+        <strong>Quản lý Trò chuyện</strong>
       </nav>
 
       {/* 2. Chat Performance Card */}
       <section className={s.card} aria-labelledby="chat-perf-heading">
         <div className={s.cardHeader}>
           <h2 id="chat-perf-heading" className={s.cardTitle}>
-            Quản lý Chat <span className={s.cardSubtitle}>(Hiệu quả Chat)</span>
+            Quản lý Trò chuyện <span className={s.cardSubtitle}>(Hiệu quả Trò chuyện)</span>
           </h2>
           <button
             type="button"
             className={s.seeMoreLink}
             onClick={() => setShowDetailModal(true)}
-            aria-label="Xem thêm chi tiết hiệu quả chat"
+            aria-label="Xem thêm chi tiết hiệu quả trò chuyện"
           >
             <span>Xem thêm</span>
             <ChevronRight size={15} />
@@ -86,8 +86,8 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
           {/* Metric 1: Lượt chat */}
           <div className={s.metricCol}>
             <div className={s.metricLabel}>
-              <span>Lượt chat</span>
-              <CircleHelp size={15} className={s.helpIcon} title="Tổng số lượt hội thoại chat với người mua trong 30 ngày qua" />
+              <span>Lượt trò chuyện</span>
+              <CircleHelp size={15} className={s.helpIcon} title="Tổng số lượt hội thoại trò chuyện với người mua trong 30 ngày qua" />
             </div>
             <div className={s.metricValue}>{performance.chat_count}</div>
             <div className={s.metricComparison}>
@@ -102,8 +102,8 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
           {/* Metric 2: Chat Response Rate */}
           <div className={s.metricCol}>
             <div className={s.metricLabel}>
-              <span>Chat Response Rate</span>
-              <CircleHelp size={15} className={s.helpIcon} title="Tỷ lệ phản hồi tin nhắn trong vòng 12 giờ của Shop" />
+              <span>Tỷ lệ phản hồi tin nhắn</span>
+              <CircleHelp size={15} className={s.helpIcon} title="Tỷ lệ phản hồi tin nhắn trong vòng 12 giờ của Cửa hàng" />
             </div>
             <div className={s.metricValue}>{performance.response_rate}</div>
             <div className={s.metricComparison}>
@@ -130,7 +130,7 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
       {/* 3. Chat Assistant Section */}
       <section className={s.card} aria-labelledby="chat-assistant-heading">
         <h2 id="chat-assistant-heading" className={s.cardTitle}>
-          Trợ lý Chat
+          Trợ lý Trò chuyện
         </h2>
 
         <div className={s.assistantGrid}>
@@ -237,7 +237,7 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
                 Thẻ Hỏi - Đáp giúp người mua tự tìm câu trả lời cho các thắc mắc thông dụng trước khi gặp nhân viên tư vấn:
               </p>
               <div className={s.faqItem}>
-                <div className={s.faqQuestion}>1. Shop có hỗ trợ xem hàng trước khi nhận không?</div>
+                <div className={s.faqQuestion}>1. Cửa hàng có hỗ trợ xem hàng trước khi nhận không?</div>
                 <div className={s.faqAnswer}>Shopee áp dụng chính sách Đồng kiểm khi nhận hàng. Quý khách có thể kiểm tra ngoại quan cùng shipper trước khi thanh toán.</div>
               </div>
               <div className={s.faqItem}>
@@ -267,7 +267,7 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
         <div className={s.modalBackdrop} role="dialog" aria-modal="true" aria-labelledby="detail-title">
           <div className={s.modalContent}>
             <div className={s.modalHeader}>
-              <h3 id="detail-title">Chi tiết Hiệu quả Vận hành Chat</h3>
+              <h3 id="detail-title">Chi tiết Hiệu quả Vận hành Trò chuyện</h3>
               <button
                 type="button"
                 className={s.closeButton}
@@ -296,7 +296,7 @@ export default function ChatManagementPage({ shopId = 727720655, onNavigateTab }
                   <strong>{performance.response_time}</strong>
                 </div>
                 <p style={{ fontSize: 12, color: "#888", margin: "8px 0 0" }}>
-                  * Dữ liệu được tính toán dựa trên các tin nhắn nhận được trong vòng 30 ngày gần nhất theo chuẩn Shopee Open Platform.
+                  * Dữ liệu được tính toán dựa trên các tin nhắn nhận được trong vòng 30 ngày gần nhất theo chuẩn Shopee Open Nền tảng.
                 </p>
               </div>
             </div>

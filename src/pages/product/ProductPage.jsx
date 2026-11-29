@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -50,11 +51,11 @@ function ProductDetail({ product: p }) {
   const catTitle =
     typeof p.category === "string"
       ? p.category
-      : p.category?.category_name || "General";
+      : p.category?.category_name || "Chung";
 
   const isMockItem = Number(p.id) >= 1 && Number(p.id) <= 18 && p.price < 1000;
   const details = getProductDetails(p);
-  const [variant, setVariant] = useState(details.variants[0] || "Standard");
+  const [variant, setVariant] = useState(details.variants[0] || "Tiêu chuẩn");
   const [size, setSize] = useState(details.sizes[0] || "");
   const [quantity, setQuantity] = useState("1");
   const [destination, setDestination] = useState("Ho Chi Minh City");
@@ -80,14 +81,14 @@ function ProductDetail({ product: p }) {
       return;
     }
     if (!backendItem) {
-      setMessage("Favorites are available for simulator products after sign-in.");
+      setMessage("Đăng nhập để lưu sản phẩm mô phỏng vào mục yêu thích.");
       return;
     }
     try {
       const data = await catalogService.toggleProductLike(itemId, buyerId);
       setLikeState({ liked: Boolean(data.liked), likes: Number(data.likes || 0) });
     } catch {
-      setMessage("Could not update favorites. Please try again.");
+      setMessage("Không thể cập nhật mục yêu thích. Vui lòng thử lại.");
     }
   }
 
@@ -180,12 +181,12 @@ function ProductDetail({ product: p }) {
       : 15000;
 
   const estimatedDays = isMockItem
-    ? `${delivery === "express" ? "1–2" : "3–5"} business days`
+    ? `${delivery === "express" ? "1–2" : "3–5"} ngày làm việc`
     : activeChannel
       ? activeChannel.estimated_delivery_days ||
         activeChannel.estimatedDeliveryDays ||
-        "1–3 business days"
-      : "1–3 business days";
+        "1–3 ngày làm việc"
+      : "1–3 ngày làm việc";
 
   const catalogList = liveCatalog && liveCatalog.length ? liveCatalog : products;
   const related = catalogList
@@ -245,14 +246,14 @@ function ProductDetail({ product: p }) {
           <span>{cartNotice.text}</span>
         </div>
       )}
-      <nav className={s.breadcrumb} aria-label="Breadcrumb">
+      <nav className={s.breadcrumb} aria-label="Đường dẫn điều hướng">
         <Link to="/">Trang chủ</Link>
         <ChevronRight size={12} />
         <Link to={`/category/${encodeURIComponent(catTitle)}`}>
           {catTitle}
         </Link>
         <ChevronRight size={12} />
-        <span>{p.title || "Product"}</span>
+        <span>{p.title || "Sản phẩm"}</span>
       </nav>
       <section className={s.overview}>
         <ProductGallery
@@ -265,7 +266,7 @@ function ProductDetail({ product: p }) {
         />
         <div className={s.purchase}>
           <h1>
-            {p.title}
+            {viLabels[p.title] || p.title}
           </h1>
           <div className={s.metrics}>
             <a href="#product-reviews">
@@ -296,7 +297,7 @@ function ProductDetail({ product: p }) {
               <dd>
                 <Link className={s.voucher} to="/vouchers">
                   <Ticket size={14} />
-                  Xem tất cả voucher
+                  Xem tất cả mã giảm giá
                   <ChevronRight size={12} />
                 </Link>
               </dd>
@@ -306,32 +307,32 @@ function ProductDetail({ product: p }) {
               <dd>
                 <span className={s.deliveryLine}>
                   <Truck size={17} />
-                  Ships from {p.location || "Ho Chi Minh City"}
+                  Gửi từ {viLabels[p.location] || p.location || "TP. Hồ Chí Minh"}
                 </span>
                 <label className={s.deliveryLabel}>
-                  Deliver to{" "}
+                  Giao đến{" "}
                   <select
-                    aria-label="Delivery destination"
+                    aria-label="Địa chỉ nhận hàng"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                   >
                     {["Ho Chi Minh City", "Hanoi", "Da Nang"].map((city) => (
-                      <option key={city}>{city}</option>
+                      <option key={city} value={city}>{viLabels[city] || city}</option>
                     ))}
                   </select>
                 </label>
                 <label className={s.deliveryLabel}>
-                  Shipping{" "}
+                  Vận chuyển{" "}
                   <select
-                    aria-label="Shipping method"
+                    aria-label="Phương thức vận chuyển"
                     value={delivery}
                     onChange={(e) => setDelivery(e.target.value)}
                     disabled={shippingLoading && !shippingChannels.length}
                   >
                     {isMockItem ? (
                       <>
-                        <option value="standard">Standard · Free</option>
-                        <option value="express">Express · {money(2.9)}</option>
+                        <option value="standard">Tiêu chuẩn · Miễn phí</option>
+                        <option value="express">Hỏa tốc · {money(2.9)}</option>
                       </>
                     ) : shippingChannels.length > 0 ? (
                       shippingChannels.map((c) => {
@@ -340,7 +341,7 @@ function ProductDetail({ product: p }) {
                         const fee = Number(
                           c.buyer_paid_shipping_fee ?? c.buyerPaidShippingFee ?? 0,
                         );
-                        const feeStr = fee === 0 ? "Free" : money(fee);
+                        const feeStr = fee === 0 ? "Miễn phí" : money(fee);
                         const isDis = !c.enabled;
                         const disReason = c.disabled_reason || c.disabledReason;
                         return (
@@ -351,30 +352,30 @@ function ProductDetail({ product: p }) {
                       })
                     ) : (
                       <>
-                        <option value="30001">SPX Express · Free</option>
+                        <option value="30001">SPX Express · Miễn phí</option>
                         <option value="30002">SPX Instant · {money(25000)}</option>
-                        <option value="30003">SPX Economy · Free</option>
+                        <option value="30003">SPX Economy · Miễn phí</option>
                       </>
                     )}
                   </select>
                 </label>
                 <small>
                   {shippingLoading ? (
-                    "Calculating shipping fee..."
+                    "Đang tính phí vận chuyển..."
                   ) : (
-                    <>Estimated delivery: {estimatedDays}</>
+                    <>Dự kiến giao hàng: {estimatedDays}</>
                   )}
                 </small>
               </dd>
             </div>
             <div>
-              <dt>Returns</dt>
+              <dt>Đổi trả</dt>
               <dd>
                 <span className={s.deliveryLine}>
                   <RotateCcw size={16} />
-                  15-day easy returns
+                  Đổi trả dễ dàng trong 15 ngày
                 </span>
-                <small>Illustrative shipping and return benefits.</small>
+                <small>Quyền lợi vận chuyển và đổi trả mang tính minh họa.</small>
               </dd>
             </div>
             <div>
@@ -386,12 +387,12 @@ function ProductDetail({ product: p }) {
               >
                 {details.variants.map((value) => (
                   <button
-                    key={value}
+                    key={viLabels[value] || value}
                     aria-pressed={variant === value}
                     className={variant === value ? s.selectedOption : ""}
                     onClick={() => setVariant(value)}
                   >
-                    {value}
+                    {viLabels[value] || value}
                     {variant === value && <Check size={11} />}
                   </button>
                 ))}
@@ -399,27 +400,27 @@ function ProductDetail({ product: p }) {
             </div>
             {details.sizes.length > 0 && (
               <div>
-                <dt>Size</dt>
-                <dd className={s.optionGroup} role="group" aria-label="Size">
+                <dt>Kích cỡ</dt>
+                <dd className={s.optionGroup} role="group" aria-label="Kích cỡ">
                   {details.sizes.map((value) => (
                     <button
-                      key={value}
+                      key={viLabels[value] || value}
                       aria-pressed={size === value}
                       className={size === value ? s.selectedOption : ""}
                       onClick={() => setSize(value)}
                     >
-                      {value}
+                      {viLabels[value] || value}
                     </button>
                   ))}
                 </dd>
               </div>
             )}
             <div>
-              <dt>Quantity</dt>
+              <dt>Số lượng</dt>
               <dd className={s.quantityRow}>
                 <div className={s.quantity}>
                   <button
-                    aria-label="Decrease quantity"
+                    aria-label="Giảm số lượng"
                     disabled={count <= 1}
                     onClick={() => setQuantity(String(count - 1))}
                   >
@@ -430,13 +431,13 @@ function ProductDetail({ product: p }) {
                     min="1"
                     max={currentStock}
                     step="1"
-                    aria-label="Quantity"
+                    aria-label="Số lượng"
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     onBlur={() => setQuantity(String(count))}
                   />
                   <button
-                    aria-label="Increase quantity"
+                    aria-label="Tăng số lượng"
                     disabled={count >= currentStock}
                     onClick={() => setQuantity(String(count + 1))}
                   >
@@ -472,27 +473,27 @@ function ProductDetail({ product: p }) {
       {message && (
         <p className={s.message} role="status">
           {message}
-          <button aria-label="Dismiss message" onClick={() => setMessage("")}>
+          <button aria-label="Đóng thông báo" onClick={() => setMessage("")}>
             <X size={14} />
           </button>
         </p>
       )}
-      <section className={s.seller} aria-label="Seller information">
+      <section className={s.seller} aria-label="Thông tin người bán">
         <div className={s.sellerIdentity}>
           <span className={s.storeAvatar}>
             <Store size={28} strokeWidth={1.3} />
           </span>
           <div>
-            <h2>{details.seller?.name || p.shopName || "Official Store"}</h2>
+            <h2>{details.seller?.name || p.shopName || "Cửa hàng chính hãng"}</h2>
             <p>Vừa mới truy cập</p>
             <div>
               <button onClick={() => setChatOpen(true)}>
                 <MessageCircle size={13} />
-                Chat Ngay
+                Trò chuyện Ngay
               </button>
               <Link to={`/shop/${details.seller?.id || p.shopId || "shop-001"}`}>
                 <Store size={13} />
-                Xem Shop
+                Xem Cửa hàng
               </Link>
             </div>
           </div>
@@ -529,7 +530,7 @@ function ProductDetail({ product: p }) {
               <dd>
                 {label === "Danh Mục" ? (
                   <Link to={`/category/${encodeURIComponent(value)}`}>
-                    {value}
+                    {viLabels[value] || value}
                     <ChevronRight size={11} />
                   </Link>
                 ) : (
@@ -572,44 +573,44 @@ function ProductDetail({ product: p }) {
       >
         <button
           className={s.closeDialog}
-          aria-label="Close preview"
+          aria-label="Đóng bản xem trước"
           onClick={() => preview.current.close()}
         >
           <X size={20} />
         </button>
-        <h2 id="preview-heading">Review your selection</h2>
+        <h2 id="preview-heading">Kiểm tra lựa chọn của bạn</h2>
         <div className={s.orderItem}>
           <img src={p.image} alt={p.title} />
           <div>
             <h3>{p.title}</h3>
             <p>
-              {variant}
-              {size ? ` · ${size}` : ""} · Quantity: {count}
+              {viLabels[variant] || variant}
+              {size ? ` · ${size}` : ""} · Số lượng: {count}
             </p>
             <strong>{money(currentPrice * count)}</strong>
           </div>
         </div>
         <dl className={s.orderTotals}>
           <div>
-            <dt>Delivery to</dt>
-            <dd>{destination}</dd>
+            <dt>Giao đến</dt>
+            <dd>{viLabels[destination] || destination}</dd>
           </div>
           <div>
-            <dt>Carrier</dt>
+            <dt>Đơn vị vận chuyển</dt>
             <dd>{activeChannel?.channel_name || activeChannel?.channelName || "SPX Express"}</dd>
           </div>
           <div>
-            <dt>Shipping</dt>
+            <dt>Vận chuyển</dt>
             <dd>{money(shippingFee)}</dd>
           </div>
           <div>
-            <dt>Total</dt>
+            <dt>Tổng cộng</dt>
             <dd>{money(currentPrice * count + shippingFee)}</dd>
           </div>
         </dl>
         <p className={s.demoNote}>
           <PackageCheck size={16} />
-          This is a selection preview. Checkout is not available.
+          Đây là bản xem trước lựa chọn. Chức năng thanh toán chưa khả dụng.
         </p>
       </dialog>
       <ChatDialog
@@ -700,7 +701,7 @@ export default function ProductPage() {
           justifyContent: "center",
         }}
       >
-        Loading product details...
+        Đang tải chi tiết sản phẩm...
       </div>
     );
   }
@@ -708,6 +709,6 @@ export default function ProductPage() {
   return product ? (
     <ProductDetail key={product.id} product={product} />
   ) : (
-    <Placeholder title="Product not found" />
+    <Placeholder title="Không tìm thấy sản phẩm" />
   );
 }

@@ -4,7 +4,7 @@ import { getProductDetails } from "../../data/productDetails";
 export function getSearchCatalog() {
   return products.map((product) => ({
     ...product,
-    brand: getProductDetails(product)?.brand || "Official Store",
+    brand: getProductDetails(product)?.brand || "Cửa hàng chính hãng",
     freeShipping: true,
   }));
 }
@@ -25,7 +25,7 @@ export function getSearchLocations() {
   return [...new Set(products.map((p) => p.location).filter(Boolean))];
 }
 export function getSearchBrands() {
-  return [...new Set(products.map((p) => getProductDetails(p)?.brand || "Official Store").filter(Boolean))];
+  return [...new Set(products.map((p) => getProductDetails(p)?.brand || "Cửa hàng chính hãng").filter(Boolean))];
 }
 
 export const searchCategories = new Proxy([], {

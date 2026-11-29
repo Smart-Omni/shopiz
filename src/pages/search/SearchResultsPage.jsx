@@ -62,13 +62,13 @@ export default function SearchResultsPage() {
         key === "mall"
           ? "Shopiz Mall"
           : key === "shipping"
-            ? "Free shipping"
+            ? "Miễn phí vận chuyển"
             : key === "rating"
-              ? `${value} stars & up`
+              ? `${value} sao trở lên`
               : key === "min"
-                ? `From ${money(Number(value) || 0)}`
+                ? `Từ ${money(Number(value) || 0)}`
                 : key === "max"
-                  ? `Up to ${money(Number(value) || 0)}`
+                  ? `Đến ${money(Number(value) || 0)}`
                   : value,
     }));
   const related = base[0];
@@ -111,13 +111,13 @@ export default function SearchResultsPage() {
         onClick={() => setFiltersOpen(!filtersOpen)}
       >
         <SlidersHorizontal size={16} />
-        Filters{chips.length > 0 && ` (${chips.length})`}
+        Bộ lọc{chips.length > 0 && ` (${chips.length})`}
       </button>
       <div className={s.layout}>
         <aside
           id="search-filters"
           className={`${s.sidebar} ${filtersOpen ? s.openSidebar : ""}`}
-          aria-label="Search filters"
+          aria-label="Bộ lọc tìm kiếm"
         >
           <SearchFilters
             params={params}
@@ -133,9 +133,9 @@ export default function SearchResultsPage() {
               aria-labelledby="related-shop-heading"
             >
               <div className={s.shopSectionTitle}>
-                <h2 id="related-shop-heading">SHOP RELATED TO “{query}”</h2>
+                <h2 id="related-shop-heading">CỬA HÀNG LIÊN QUAN ĐẾN “{query}”</h2>
                 <Link to={`/shop/${shopSlug}`}>
-                  See all
+                  Xem tất cả
                   <ChevronRight size={12} />
                 </Link>
               </div>
@@ -147,10 +147,10 @@ export default function SearchResultsPage() {
                   <strong>{shop.name}</strong>
                   <span>
                     <Star size={10} fill="currentColor" /> {shop.rating}
-                    <i /> {shop.followers} followers
+                    <i /> {shop.followers} người theo dõi
                   </span>
                   <Link to={`/shop/${shopSlug}`}>
-                    View Shop
+                    Xem cửa hàng
                     <ArrowRight size={11} />
                   </Link>
                 </div>
@@ -172,10 +172,10 @@ export default function SearchResultsPage() {
               <h1>
                 {query ? (
                   <>
-                    Search results for <strong>“{query}”</strong>
+                    Kết quả tìm kiếm cho <strong>“{query}”</strong>
                   </>
                 ) : (
-                  "Discover your next favorite"
+                  "Khám phá sản phẩm yêu thích tiếp theo"
                 )}
               </h1>
               <p aria-live="polite">
@@ -184,11 +184,11 @@ export default function SearchResultsPage() {
             </div>
           </div>
           {chips.length > 0 && (
-            <div className={s.activeFilters} aria-label="Active filters">
+            <div className={s.activeFilters} aria-label="Bộ lọc đang áp dụng">
               {chips.map(({ key, value, label }) => (
                 <button
                   key={`${key}-${value}`}
-                  aria-label={`Remove filter ${label}`}
+                  aria-label={`Xóa bộ lọc ${label}`}
                   onClick={() =>
                     update(
                       {
@@ -205,21 +205,21 @@ export default function SearchResultsPage() {
                 </button>
               ))}
               <button className={s.clearChips} onClick={clear}>
-                Clear all
+                Xóa tất cả
               </button>
             </div>
           )}
           <div className={s.sortBar}>
-            <span>Sort by</span>
+            <span>Sắp xếp theo</span>
             <div
               className={s.sortButtons}
               role="group"
-              aria-label="Sort results"
+              aria-label="Sắp xếp kết quả"
             >
               {[
-                ["relevance", "Relevance"],
-                ["latest", "Latest"],
-                ["sales", "Top Sales"],
+                ["relevance", "Liên quan"],
+                ["latest", "Mới nhất"],
+                ["sales", "Bán chạy"],
               ].map(([value, label]) => (
                 <button
                   key={value}
@@ -232,29 +232,29 @@ export default function SearchResultsPage() {
               ))}
             </div>
             <select
-              aria-label="Sort by price"
+              aria-label="Sắp xếp theo giá"
               value={sort.startsWith("price-") ? sort : ""}
               onChange={(e) => update({ sort: e.target.value })}
             >
               <option value="" disabled>
-                Price
+                Giá
               </option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Giá: Thấp đến cao</option>
+              <option value="price-desc">Giá: Cao đến thấp</option>
             </select>
             <div className={s.pageControls}>
               <span>
                 <strong>{currentPage}</strong>/{totalPages}
               </span>
               <button
-                aria-label="Previous results page"
+                aria-label="Trang kết quả trước"
                 disabled={currentPage === 1}
                 onClick={() => goPage(currentPage - 1)}
               >
                 <ChevronLeft size={15} />
               </button>
               <button
-                aria-label="Next results page"
+                aria-label="Trang kết quả tiếp theo"
                 disabled={currentPage >= totalPages}
                 onClick={() => goPage(currentPage + 1)}
               >
@@ -266,15 +266,15 @@ export default function SearchResultsPage() {
             <>
               <div
                 className={s.productGrid}
-                aria-label="Search result products"
+                aria-label="Sản phẩm tìm kiếm"
               >
                 {items.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
               </div>
-              <nav className={s.pagination} aria-label="Search result pages">
+              <nav className={s.pagination} aria-label="Các trang kết quả tìm kiếm">
                 <button
-                  aria-label="Previous page"
+                  aria-label="Trang trước"
                   disabled={currentPage === 1}
                   onClick={() => goPage(currentPage - 1)}
                 >
@@ -283,7 +283,7 @@ export default function SearchResultsPage() {
                 {Array.from({ length: totalPages }, (_, i) => (
                   <button
                     key={i}
-                    aria-label={`Page ${i + 1}`}
+                    aria-label={`Trang ${i + 1}`}
                     aria-current={currentPage === i + 1 ? "page" : undefined}
                     onClick={() => goPage(i + 1)}
                   >
@@ -291,7 +291,7 @@ export default function SearchResultsPage() {
                   </button>
                 ))}
                 <button
-                  aria-label="Next page"
+                  aria-label="Trang tiếp theo"
                   disabled={currentPage === totalPages}
                   onClick={() => goPage(currentPage + 1)}
                 >
@@ -302,13 +302,13 @@ export default function SearchResultsPage() {
           ) : (
             <section className={s.empty}>
               <Search size={36} strokeWidth={1.2} />
-              <h2>No products found</h2>
-              <p>Try a different keyword or adjust your filters.</p>
+              <h2>Không tìm thấy sản phẩm</h2>
+              <p>Thử từ khóa khác hoặc điều chỉnh bộ lọc.</p>
               {chips.length > 0 ? (
-                <button onClick={clear}>Clear filters</button>
+                <button onClick={clear}>Xóa bộ lọc</button>
               ) : (
                 <Link to="/">
-                  Explore the marketplace
+                  Khám phá sàn mua sắm
                   <ArrowRight size={14} />
                 </Link>
               )}

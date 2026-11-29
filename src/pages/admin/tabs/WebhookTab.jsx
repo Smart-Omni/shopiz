@@ -216,12 +216,12 @@ export default function WebhookTab({ showToast }) {
               onClick={handleUseMockSink}
               title="Sử dụng mock sink có sẵn trả về 200 OK"
             >
-              Mock Sink (200 OK)
+              Điểm nhận thử (200 OK)
             </button>
           </div>
           <div className={s.cardBody}>
             <div className={s.formGroup}>
-              <label className={s.formLabel}>Target Webhook URL *</label>
+              <label className={s.formLabel}>Địa chỉ nhận thông báo webhook *</label>
               <div className={s.inputGroup}>
                 <input
                   type="text"
@@ -276,7 +276,7 @@ export default function WebhookTab({ showToast }) {
                 </select>
               </div>
               <div>
-                <label className={s.formLabel}>Gian Hàng (Shop ID) *</label>
+                <label className={s.formLabel}>Gian Hàng (Cửa hàng ID) *</label>
                 <select
                   className={s.formSelect}
                   value={shopId}
@@ -301,7 +301,7 @@ export default function WebhookTab({ showToast }) {
             </div>
 
             <div className={s.formGroup}>
-              <label className={s.formLabel}>Payload JSON (`data` field) *</label>
+              <label className={s.formLabel}>Nội dung JSON (trường `data`) *</label>
               <textarea
                 className={`${s.formTextarea} ${s.codeArea}`}
                 rows={4}
@@ -380,7 +380,7 @@ export default function WebhookTab({ showToast }) {
               value={filterCode}
               onChange={(e) => setFilterCode(e.target.value)}
             >
-              <option value="">Tất cả mã Push Code</option>
+              <option value="">Tất cả mã sự kiện</option>
               <option value="3">Mã 3: order_status_push</option>
               <option value="4">Mã 4: order_trackingno_push</option>
               <option value="8">Mã 8: reserved_stock_change</option>
@@ -414,9 +414,9 @@ export default function WebhookTab({ showToast }) {
                 <th>Đơn Hàng</th>
                 <th>Địa Chỉ Nhận (Target URL)</th>
                 <th>Trạng Thái</th>
-                <th>HTTP Code</th>
+                <th>Mã HTTP</th>
                 <th>Lần Thử</th>
-                <th style={{ textAlign: "center" }}>Chi Tiết Payload</th>
+                <th style={{ textAlign: "center" }}>Chi tiết nội dung gửi</th>
               </tr>
             </thead>
             <tbody>
@@ -447,17 +447,17 @@ export default function WebhookTab({ showToast }) {
                       {log.status === "SUCCESS" ? (
                         <span className={`${s.badge} ${s.badgeSuccess}`}>
                           <CheckCircle size={10} style={{ display: "inline", marginRight: 3 }} />
-                          SUCCESS
+                          Thành công
                         </span>
                       ) : log.status === "FAILED" ? (
                         <span className={`${s.badge} ${s.badgeFailed}`}>
                           <AlertCircle size={10} style={{ display: "inline", marginRight: 3 }} />
-                          FAILED
+                          Thất bại
                         </span>
                       ) : (
                         <span className={`${s.badge} ${s.badgePending}`}>
                           <Clock size={10} style={{ display: "inline", marginRight: 3 }} />
-                          PENDING
+                          Đang chờ
                         </span>
                       )}
                     </td>
@@ -512,17 +512,17 @@ export default function WebhookTab({ showToast }) {
             </div>
             <div className={modalS.modalBody}>
               <div style={{ marginBottom: 12 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Target URL:</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Địa chỉ nhận:</span>
                 <div className={s.mono} style={{ fontSize: 12, marginTop: 2 }}>{inspectLog.target_url}</div>
               </div>
               <div style={{ marginBottom: 12 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Authorization Signature Header:</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Tiêu đề chữ ký xác thực:</span>
                 <div className={s.mono} style={{ fontSize: 11, background: "#f3f4f6", padding: "6px 10px", borderRadius: 4, marginTop: 4, wordBreak: "break-all" }}>
                   {inspectLog.auth_header || "(Trống)"}
                 </div>
               </div>
               <div>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Payload JSON:</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Nội dung JSON:</span>
                 <pre className={s.jsonViewer} style={{ marginTop: 4 }}>
                   {JSON.stringify(inspectLog.payload, null, 2)}
                 </pre>

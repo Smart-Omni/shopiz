@@ -422,6 +422,21 @@
 }
 
 @media (max-width: 640px) {
+  .headerInner,
+  .headerActions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brandGroup,
+  .brandTitles {
+    min-width: 0;
+  }
+  .brandIcon {
+    flex-shrink: 0;
+  }
+  .brandTitleRow {
+    flex-wrap: wrap;
+  }
   .kpiGrid {
     grid-template-columns: 1fr;
   }

@@ -197,7 +197,7 @@ export default function OrderLifecycleTab({ showToast }) {
             value={selectedShopId}
             onChange={(e) => setSelectedShopId(e.target.value)}
           >
-            <option value="ALL">Tất cả Shop (Multi-Shop)</option>
+            <option value="ALL">Tất cả Cửa hàng (Multi-Cửa hàng)</option>
             <option value="727720655">727720655 - SmartOmni Official Flagship</option>
             <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
             <option value="910283751">910283751 - Saigon Modern Living</option>
@@ -258,7 +258,7 @@ export default function OrderLifecycleTab({ showToast }) {
             <div className={s.metaItem}>
               <span className={s.metaLabel}>Cửa hàng</span>
               <span className={s.metaValue}>
-                {selectedOrder.shop_name || `Shop #${selectedOrder.shop_id}`}
+                {selectedOrder.shop_name || `Cửa hàng #${selectedOrder.shop_id}`}
               </span>
             </div>
             <div className={s.metaItem}>

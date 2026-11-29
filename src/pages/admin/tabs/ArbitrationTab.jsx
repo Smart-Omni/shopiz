@@ -131,7 +131,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
         verdict === "BUYER_WIN"
           ? "Phán quyết: Người Mua Thắng (Hoàn tiền)"
           : verdict === "PLATFORM_COMPENSATE"
-            ? "Phán quyết: Shopee Đền Bù cho Shop & Hoàn tiền khách"
+            ? "Phán quyết: Shopee Đền Bù cho Cửa hàng & Hoàn tiền khách"
             : "Phán quyết: Người Bán Thắng (Giải ngân đơn hàng)"
       );
       setActiveModal(null);
@@ -150,7 +150,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
       case "PROCESSING":
         return <span className={`${s.badge} ${s.badgeProcessing}`}>Chờ kho nghiệm thu</span>;
       case "SELLER_DISPUTE":
-        return <span className={`${s.badge} ${s.badgeDispute}`}>Shop khiếu nại</span>;
+        return <span className={`${s.badge} ${s.badgeDispute}`}>Cửa hàng khiếu nại</span>;
       case "ACCEPTED":
         return <span className={`${s.badge} ${s.badgeAccepted}`}>Đã hoàn tiền</span>;
       case "CLOSED":
@@ -167,7 +167,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
         <div>
           <h2 className={s.cardTitle}>
             <Gavel size={18} color="#7b2cbf" />
-            Cổng Trọng Tài & Nghiệm Thu Kho Shopee Platform
+            Cổng Trọng Tài & Nghiệm Thu Kho Shopee Nền tảng
           </h2>
           <p className={s.cardDesc}>
             Giám định khiếu nại đổi trả, xử lý nghiệm thu bưu phẩm hoàn về kho, và ban hành phán quyết trọng tài chính thức.
@@ -209,7 +209,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               <th>Lý Do Yêu Cầu</th>
               <th>Số Tiền Hoàn</th>
               <th>Trạng Thái</th>
-              <th>Khiếu Nại Shop</th>
+              <th>Khiếu Nại Cửa hàng</th>
               <th style={{ textAlign: "right" }}>Thao Tác Trọng Tài</th>
             </tr>
           </thead>
@@ -226,11 +226,11 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                   <td>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <Store size={12} color="#6b7280" />
-                      <span>Shop #{r.shop_id}</span>
+                      <span>Cửa hàng #{r.shop_id}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4, color: "#6b7280", fontSize: 11 }}>
                       <User size={12} />
-                      <span>{r.buyer_username || `Buyer #${r.buyer_id}`}</span>
+                      <span>{r.buyer_username || `Người mua #${r.buyer_id}`}</span>
                     </div>
                   </td>
                   <td>
@@ -290,7 +290,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                               className={s.btnPrimary}
                               disabled={loadingAction}
                               onClick={() => handleReverseDeliver(r)}
-                              title="Mô phỏng ĐVVC giao hàng hoàn về cho Shop (bắt đầu 2 ngày khiếu nại)"
+                              title="Mô phỏng ĐVVC giao hàng hoàn về cho Cửa hàng (bắt đầu 2 ngày khiếu nại)"
                             >
                               ĐVVC Giao hoàn
                             </button>
@@ -379,7 +379,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                     <div className={s.proofGrid}>
                       {bProofs.map((p, idx) => (
                         <a key={idx} href={p.image_url} target="_blank" rel="noreferrer">
-                          <img src={p.image_url} alt="Buyer proof" className={s.proofThumb} />
+                          <img src={p.image_url} alt="Bằng chứng của người mua" className={s.proofThumb} />
                         </a>
                       ))}
                     </div>
@@ -391,7 +391,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               {activeModal.item.dispute_reason_id && (
                 <div className={s.detailSection} style={{ background: "#fff5f5", borderColor: "#fecaca" }}>
                   <div className={s.sectionHeader} style={{ color: "#b91c1c" }}>
-                    <ShieldAlert size={14} /> Khiếu nại từ Người Bán (Shop #{activeModal.item.shop_id})
+                    <ShieldAlert size={14} /> Khiếu nại từ Người Bán (Cửa hàng #{activeModal.item.shop_id})
                   </div>
                   <div>Lý do: <strong>{disputeReasonMap[activeModal.item.dispute_reason_id] || `Mã ${activeModal.item.dispute_reason_id}`}</strong></div>
                   {activeModal.item.dispute_text_reason && <div style={{ color: "#7f1d1d", marginTop: 4 }}>"{activeModal.item.dispute_text_reason}"</div>}
@@ -408,7 +408,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                               <video src={p.image_url} controls className={s.proofVideo} />
                             ) : (
                               <a href={p.image_url} target="_blank" rel="noreferrer">
-                                <img src={p.image_url} alt="Seller proof" className={s.proofThumb} />
+                                <img src={p.image_url} alt="Bằng chứng của người bán" className={s.proofThumb} />
                               </a>
                             )}
                           </div>
@@ -423,7 +423,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
               {activeModal.item.ruling_notes && (
                 <div className={s.detailSection} style={{ background: "#faf5ff", borderColor: "#e9d5ff" }}>
                   <div className={s.sectionHeader} style={{ color: "#6b21a8" }}>
-                    <Gavel size={14} /> Phán Quyết Trọng Tài Shopee Platform
+                    <Gavel size={14} /> Phán Quyết Trọng Tài Shopee Nền tảng
                   </div>
                   <div style={{ color: "#4c1d95", fontWeight: 600 }}>{activeModal.item.ruling_notes}</div>
                 </div>
@@ -458,7 +458,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                 >
                   <option value="APPROVE_RETURN_REFUND">Trả hàng &amp; Hoàn tiền (6 ngày gửi trả)</option>
                   <option value="APPROVE_REFUND_ONLY">Hoàn tiền ngay — Không trả hàng (2 ngày khiếu nại)</option>
-                  <option value="REQUEST_SELLER_PROOF">Yêu cầu Shop cung cấp bằng chứng</option>
+                  <option value="REQUEST_SELLER_PROOF">Yêu cầu Cửa hàng cung cấp bằng chứng</option>
                   <option value="REJECT">Bác bỏ yêu cầu trả hàng (REJECT)</option>
                 </select>
               </div>
@@ -552,8 +552,8 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                   onChange={(e) => setVerdict(e.target.value)}
                 >
                   <option value="BUYER_WIN">Người Mua Thắng (BUYER_WIN - Hoàn lại tiền cho khách hàng)</option>
-                  <option value="SELLER_WIN">Người Bán Thắng (SELLER_WIN - Giải ngân đơn hàng cho shop)</option>
-                  <option value="PLATFORM_COMPENSATE">Shopee Đền Bù (PLATFORM_COMPENSATE - Hoàn tiền khách &amp; đền bù shop)</option>
+                  <option value="SELLER_WIN">Người Bán Thắng (SELLER_WIN - Giải ngân đơn hàng cho cửa hàng)</option>
+                  <option value="PLATFORM_COMPENSATE">Shopee Đền Bù (PLATFORM_COMPENSATE - Hoàn tiền khách & đền bù cửa hàng)</option>
                 </select>
               </div>
 
@@ -569,7 +569,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                   }}
                 >
                   <strong>Mức đền bù tự động từ Shopee:</strong>{" "}
-                  {money(activeModal.item.refund_amount)} (100% giá trị khiếu nại — tự động cộng vào doanh thu Shop).
+                  {money(activeModal.item.refund_amount)} (100% giá trị khiếu nại — tự động cộng vào doanh thu Cửa hàng).
                 </div>
               )}
 
@@ -584,7 +584,7 @@ export default function ArbitrationTab({ returns = [], summary = {}, onRefresh, 
                     color: "#5b21b6",
                   }}
                 >
-                  <strong>Giải ngân cho Shop:</strong> Bác bỏ yêu cầu hoàn tiền của Người mua; Shop nhận đủ doanh thu đơn hàng ban đầu (0 ₫ bồi thường thêm).
+                  <strong>Giải ngân cho Cửa hàng:</strong> Bác bỏ yêu cầu hoàn tiền của Người mua; Cửa hàng nhận đủ doanh thu đơn hàng ban đầu (0 ₫ bồi thường thêm).
                 </div>
               )}
 

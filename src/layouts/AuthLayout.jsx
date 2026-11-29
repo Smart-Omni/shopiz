@@ -13,46 +13,46 @@ export default function AuthLayout() {
   const { pathname } = useLocation();
   const title =
     pathname === "/login"
-      ? "Log In"
+      ? "Đăng nhập"
       : pathname === "/forgot-password"
-        ? "Reset Password"
-        : "Sign Up";
+        ? "Đặt lại mật khẩu"
+        : "Đăng ký";
   return (
     <>
       <header className={s.header}>
         <div>
-          <Link className={s.logo} to="/" aria-label="Shopiz homepage">
+          <Link className={s.logo} to="/" aria-label="Trang chủ Shopiz">
             <ShoppingBag strokeWidth={1.5} />
             <span>shopiz.</span>
           </Link>
           <span className={s.pageTitle}>{title}</span>
           <Link className={s.help} to="/help">
-            <HelpCircle size={15} /> Need help?
+            <HelpCircle size={15} /> Cần trợ giúp?
           </Link>
         </div>
       </header>
       <main className={s.main}>
         <div className={s.content}>
-          <section className={s.story} aria-label="Welcome to Shopiz">
-            <span className={s.eyebrow}>A LITTLE MORE EVERYDAY</span>
+          <section className={s.story} aria-label="Chào mừng đến với Shopiz">
+            <span className={s.eyebrow}>THÊM NIỀM VUI MỖI NGÀY</span>
             <div className={s.brand}>
               <ShoppingBag strokeWidth={1} />
               <span>shopiz.</span>
             </div>
             <h2>
-              Your next favorite
+              Sản phẩm bạn yêu thích
               <br />
-              starts here.
+              bắt đầu từ đây.
             </h2>
             <p>
-              Good finds. Great prices.
-              <br />A whole world of everyday possibilities.
+              Sản phẩm tốt. Giá hấp dẫn.
+              <br />Vô vàn lựa chọn cho cuộc sống mỗi ngày.
             </p>
             <div className={s.benefits}>
               {[
-                [ShieldCheck, "Shop with confidence"],
-                [Truck, "More delivered for less"],
-                [Sparkles, "Discover something new"],
+                [ShieldCheck, "An tâm mua sắm"],
+                [Truck, "Giao nhiều hơn, phí thấp hơn"],
+                [Sparkles, "Khám phá điều mới"],
               ].map(([Icon, text]) => (
                 <span key={text}>
                   <Icon size={17} strokeWidth={1.4} />

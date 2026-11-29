@@ -77,7 +77,7 @@ export function updateOrderAction(id, action, value) {
       typeof value.comment !== "string" ||
       value.comment.length > 1000)
   )
-    return { success: false, error: "Choose a valid rating and review." };
+    return { success: false, error: "Chọn đánh giá hợp lệ và nhập nhận xét." };
   if (
     action === "cancel" &&
     ![
@@ -88,20 +88,20 @@ export function updateOrderAction(id, action, value) {
       "Other",
     ].includes(value)
   )
-    return { success: false, error: "Select a cancellation reason." };
+    return { success: false, error: "Chọn lý do hủy đơn." };
   const order = readOrders().find((order) => order.id === id);
   if (!order)
     return {
       success: false,
-      error: "This order could not be found. Refresh your purchase history.",
+      error: "Không tìm thấy đơn hàng. Vui lòng tải lại lịch sử mua hàng.",
     };
   const status = orderStatus(order);
   if (action === "cancel" && ["completed", "cancelled"].includes(status))
-    return { success: false, error: "This order can no longer be cancelled." };
+    return { success: false, error: "Đơn hàng này không còn có thể hủy." };
   if (action === "review" && status !== "completed")
-    return { success: false, error: "Only completed orders can be reviewed." };
+    return { success: false, error: "Chỉ có thể đánh giá đơn hàng đã hoàn thành." };
   if (!["cancel", "review"].includes(action))
-    return { success: false, error: "Invalid order action." };
+    return { success: false, error: "Thao tác đơn hàng không hợp lệ." };
   const next =
     action === "cancel"
       ? {

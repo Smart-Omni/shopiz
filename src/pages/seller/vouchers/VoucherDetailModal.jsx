@@ -22,14 +22,14 @@ const formatTimestamp = (ts) => {
 };
 
 const USECASE_NAMES = {
-  1: "Mã giảm giá toàn Shop",
-  2: "Voucher sản phẩm",
-  3: "Voucher Khách hàng mới",
-  4: "Voucher Khách hàng mua lại",
-  5: "Voucher riêng tư",
+  1: "Mã giảm giá toàn Cửa hàng",
+  2: "Mã giảm giá sản phẩm",
+  3: "Mã giảm giá Khách hàng mới",
+  4: "Mã giảm giá Khách hàng mua lại",
+  5: "Mã giảm giá riêng tư",
   6: "Voucher Shopee Live",
   7: "Voucher Shopee Video",
-  9: "Voucher Ưu Đãi Follower",
+  9: "Mã giảm giá Ưu Đãi Follower",
 };
 
 export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
@@ -52,7 +52,7 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
 
   const targetLabel =
     voucher.usecase === 3
-      ? "Khách hàng mới (chưa từng mua tại Shop)"
+      ? "Khách hàng mới (chưa từng mua tại Cửa hàng)"
       : voucher.usecase === 4
       ? `Khách hàng mua lại (${voucher.target_voucher === 3 ? "Đã có 2+ đơn hàng" : "Đã có 1 đơn hàng"})`
       : voucher.usecase === 9
@@ -61,15 +61,15 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
 
   const channelLabel =
     voucher.usecase === 5
-      ? "Chia sẻ thông qua mã Voucher (Riêng tư)"
+      ? "Chia sẻ thông qua mã Mã giảm giá (Riêng tư)"
       : voucher.usecase === 6
       ? "Shopee Live"
       : voucher.usecase === 7
       ? "Shopee Video"
       : voucher.usecase === 9
-      ? "Tự động gửi khi theo dõi Shop"
+      ? "Tự động gửi khi theo dõi Cửa hàng"
       : voucher.display_channel_list && voucher.display_channel_list.length === 0
-      ? "Chia sẻ thông qua mã Voucher"
+      ? "Chia sẻ thông qua mã Mã giảm giá"
       : "Hiển thị nhiều nơi";
 
   return (
@@ -100,7 +100,7 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
                 <span className={styles.value}>{voucher.voucher_name}</span>
               </div>
               <div className={styles.field}>
-                <span className={styles.label}>Mã voucher:</span>
+                <span className={styles.label}>Mã mã giảm giá:</span>
                 <span className={styles.value} style={{ color: "#ee4d2d", fontWeight: 700 }}>
                   {voucher.voucher_code}
                 </span>
@@ -114,7 +114,7 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
                 <span className={styles.value}>{targetLabel}</span>
               </div>
               <div className={styles.field}>
-                <span className={styles.label}>{voucher.usecase === 9 ? "Thời hạn nhận Voucher:" : "Thời gian sử dụng:"}</span>
+                <span className={styles.label}>{voucher.usecase === 9 ? "Thời hạn nhận Mã giảm giá:" : "Thời gian sử dụng:"}</span>
                 <span className={styles.value}>
                   {formatTimestamp(voucher.start_time)} – {formatTimestamp(voucher.end_time)}
                 </span>
@@ -123,7 +123,7 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
                 <div className={styles.field}>
                   <span className={styles.label}>Ngày Hết hạn:</span>
                   <span className={styles.value}>
-                    7 ngày kể từ lúc Voucher được lưu vào Kho Voucher
+                    7 ngày kể từ lúc Mã giảm giá được lưu vào Kho Mã giảm giá
                   </span>
                 </div>
               ) : (
@@ -189,7 +189,7 @@ export default function VoucherDetailModal({ isOpen, voucher, onClose }) {
                 <span className={styles.value}>
                   {voucher.usecase === 2
                     ? `Áp dụng cho ${voucher.item_count || voucher.items?.length || 0} sản phẩm`
-                    : "Tất cả sản phẩm trong Shop"}
+                    : "Tất cả sản phẩm trong Cửa hàng"}
                 </span>
               </div>
             </div>

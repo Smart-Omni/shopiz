@@ -1,3 +1,4 @@
+import { viLabels } from "../data/viLabels";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -31,12 +32,12 @@ export function ProductCard({ product, flash = false }) {
         <span className={s.discount}>−{product.discount}%</span>
         {!flash && (
           <span className={s.shippingBadge}>
-            <Truck size={11} /> Free shipping
+            <Truck size={11} /> Miễn phí vận chuyển
           </span>
         )}
       </div>
       <div className={s.cardBody}>
-        {!flash && <h3>{product.title}</h3>}
+        {!flash && <h3>{viLabels[product.title] || product.title}</h3>}
         <div className={s.price}>
           <strong>{money(product.price)}</strong>
           {flash && <del>{money(product.original)}</del>}
@@ -45,7 +46,7 @@ export function ProductCard({ product, flash = false }) {
           <div
             className={s.progress}
             role="progressbar"
-            aria-label={`${product.title} deal stock sold`}
+            aria-label={`${product.title} số lượng đã bán trong ưu đãi`}
             aria-valuenow={product.progress}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -54,14 +55,14 @@ export function ProductCard({ product, flash = false }) {
             <small>
               <Flame size={11} />{" "}
               {product.progress > 75
-                ? "SELLING FAST"
-                : `${product.sold.toLocaleString()} SOLD`}
+                ? "SẮP CHÁY HÀNG"
+                : `${product.sold.toLocaleString()} ĐÃ BÁN`}
             </small>
           </div>
         ) : (
           <>
             <span className={s.savings}>
-              {product.discount}% off <del>{money(product.original)}</del>
+              {product.discount}% giảm <del>{money(product.original)}</del>
             </span>
             <div className={s.rating}>
               <span>
@@ -71,10 +72,10 @@ export function ProductCard({ product, flash = false }) {
                 {product.sold >= 1000
                   ? `${(product.sold / 1000).toFixed(1)}k`
                   : product.sold}{" "}
-                sold
+                đã bán
               </span>
             </div>
-            <p className={s.location}>{product.location}</p>
+            <p className={s.location}>{viLabels[product.location] || product.location}</p>
           </>
         )}
       </div>
@@ -106,9 +107,9 @@ export function Countdown() {
   return (
     <div
       className={s.countdown}
-      aria-label={`Deal ends in ${Math.floor(remaining / 3600)} hours ${Math.floor((remaining % 3600) / 60)} minutes ${remaining % 60} seconds`}
+      aria-label={`Ưu đãi kết thúc sau ${Math.floor(remaining / 3600)} giờ ${Math.floor((remaining % 3600) / 60)} phút ${remaining % 60} giây`}
     >
-      <span className={s.ends}>ENDS IN</span>
+      <span className={s.ends}>KẾT THÚC SAU</span>
       {[
         Math.floor(remaining / 3600),
         Math.floor((remaining % 3600) / 60),
@@ -118,7 +119,7 @@ export function Countdown() {
           {String(n).padStart(2, "0")}
         </span>
       ))}
-      {remaining === 0 && <span>Deals ended</span>}
+      {remaining === 0 && <span>Ưu đãi đã kết thúc</span>}
     </div>
   );
 }
@@ -129,12 +130,12 @@ export function FlashDeals({ items }) {
       <div className={s.sectionHeader}>
         <div className={s.flashTitle}>
           <h2>
-            FLASH <Zap size={20} fill="currentColor" /> DEALS
+            ƯU ĐÃI <Zap size={20} fill="currentColor" /> CHỚP NHOÁNG
           </h2>
           <Countdown />
         </div>
         <Link className={s.seeAll} to="/collection/flash-deals">
-          See all deals <ChevronRight size={13} />
+          Xem tất cả ưu đãi <ChevronRight size={13} />
         </Link>
       </div>
       <div className={s.flashGrid}>
@@ -153,38 +154,38 @@ export function MallStrip() {
           SHOPIZ MALL
         </h2>
         <Link className={s.seeAll} to="/collection/mall">
-          See all <ChevronRight size={13} />
+          Xem tất cả <ChevronRight size={13} />
         </Link>
       </div>
       <div className={s.mallStrip}>
         <div className={s.mallIntro}>
-          <span>THE REAL DEAL.</span>
+          <span>CHÍNH HÃNG, GIÁ TỐT.</span>
           <h2>
             Shopiz Mall
             <span>
-              Good brands.
+              Thương hiệu uy tín.
               <br />
-              Great peace of mind.
+              An tâm mua sắm.
             </span>
           </h2>
           <Link to="/collection/mall">
-            Explore the brands <ArrowRight size={15} />
+            Khám phá thương hiệu <ArrowRight size={15} />
           </Link>
         </div>
         <Link to="/collection/mall?brand=sonora" className={s.brandBlock}>
           <strong>SONORA</strong>
-          <span>Sound made personal.</span>
-          <p>Up to 40% off</p>
+          <span>Âm thanh mang dấu ấn riêng.</span>
+          <p>Giảm đến 40%</p>
         </Link>
         <Link to="/collection/mall?brand=atelier" className={s.brandBlock}>
           <strong className={s.serif}>atelier.</strong>
-          <span>Considered essentials.</span>
-          <p>New season arrivals</p>
+          <span>Đồ dùng thiết yếu tinh tế.</span>
+          <p>Hàng mới mùa này</p>
         </Link>
         <Link to="/collection/mall?brand=north-form" className={s.brandBlock}>
           <strong>NORTH / FORM</strong>
-          <span>Made for the everyday.</span>
-          <p>Buy more, save more</p>
+          <span>Dành cho cuộc sống mỗi ngày.</span>
+          <p>Mua càng nhiều, tiết kiệm càng lớn</p>
         </Link>
       </div>
     </section>
@@ -195,10 +196,10 @@ export function TopSearches() {
     <section className={s.topSearches} aria-labelledby="top-searches-heading">
       <div className={s.sectionHeader}>
         <h2 className={s.sectionHeading} id="top-searches-heading">
-          TOP SEARCHES
+          TÌM KIẾM HÀNG ĐẦU
         </h2>
         <Link className={s.seeAll} to="/collection/top-products">
-          See all <ChevronRight size={13} />
+          Xem tất cả <ChevronRight size={13} />
         </Link>
       </div>
       <div className={s.searchGrid}>
@@ -210,9 +211,9 @@ export function TopSearches() {
           >
             <div className={s.searchImage}>
               <img src={item.image} alt={item.label} loading="lazy" />
-              <span className={s.searchRank}>TOP {index + 1}</span>
+              <span className={s.searchRank}>HẠNG {index + 1}</span>
               <span className={s.searchVolume}>
-                {item.searches} searches / month
+                {item.searches} lượt tìm / tháng
               </span>
             </div>
             <h3>{item.label}</h3>
@@ -224,8 +225,8 @@ export function TopSearches() {
 }
 export function ProductGrid({
   items = products,
-  title = "JUST FOR YOU",
-  subtitle = "A fresh selection of things you’ll love",
+  title = "DÀNH RIÊNG CHO BẠN",
+  subtitle = "Tuyển chọn mới những sản phẩm bạn yêu thích",
   loadMore = true,
 }) {
   const [count, setCount] = useState(12);
@@ -244,16 +245,16 @@ export function ProductGrid({
         </div>
       ) : (
         <div className={s.empty}>
-          <h2>No finds just yet</h2>
-          <p>Try another search or explore all our everyday favorites.</p>
+          <h2>Chưa tìm thấy sản phẩm</h2>
+          <p>Thử tìm kiếm khác hoặc khám phá các sản phẩm được yêu thích.</p>
           <Link to="/">
-            Continue shopping <ArrowRight size={15} />
+            Tiếp tục mua sắm <ArrowRight size={15} />
           </Link>
         </div>
       )}
       {loadMore && count < items.length && (
         <button className={s.loadMore} onClick={() => setCount((x) => x + 12)}>
-          Discover more <ChevronRight size={14} />
+          Khám phá thêm <ChevronRight size={14} />
         </button>
       )}
     </section>
@@ -263,16 +264,16 @@ export function TrustBar() {
   return (
     <div className={s.trustBar}>
       {[
-        [Truck, "A little extra, delivered", "Free shipping on selected finds"],
+        [Truck, "Thêm ưu đãi khi giao hàng", "Miễn phí vận chuyển cho sản phẩm chọn lọc"],
         [
           ShieldCheck,
-          "Shop with confidence",
-          "Secure payments. Trusted sellers.",
+          "An tâm mua sắm",
+          "Thanh toán bảo mật. Người bán uy tín.",
         ],
         [
           RotateCcw,
-          "Easy from start to finish",
-          "Simple returns within 15 days",
+          "Dễ dàng từ đầu đến cuối",
+          "Đổi trả dễ dàng trong 15 ngày",
         ],
       ].map(([Icon, title, text]) => (
         <div key={title}>

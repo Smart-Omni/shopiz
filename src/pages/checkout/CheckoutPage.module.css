@@ -751,7 +751,7 @@
     color: #888;
   }
   .quantity:before {
-    content: "Quantity: ";
+    content: "Số lượng: ";
   }
   .orderRow > strong {
     grid-column: 2;

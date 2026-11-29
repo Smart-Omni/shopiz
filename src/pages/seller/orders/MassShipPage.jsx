@@ -680,7 +680,7 @@ export default function MassShipPage({ shopId = 727720655, onViewDetail, onNavig
                             />
                             <div className={s.productInfo}>
                               <span className={s.productName} title={firstItem.item_name}>
-                                {firstItem.item_name || "Testing testing testing"}
+                                {firstItem.item_name || "Ghi chú kiểm thử"}
                               </span>
                               {firstItem.model_name && (
                                 <span className={s.productVariation}>

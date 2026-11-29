@@ -49,16 +49,16 @@ export default function MallPage() {
         <h1>
           <ShoppingBag size={28} /> Shopiz Mall
         </h1>
-        <span>Good brands. Great peace of mind.</span>
+        <span>Thương hiệu uy tín. An tâm mua sắm.</span>
       </div>
       <BannerCarousel headingLevel="h2" />
       <TrustBar />
-      <nav className={s.mallShortcuts} aria-label="Mall shortcuts">
+      <nav className={s.mallShortcuts} aria-label="Lối tắt gian hàng chính hãng">
         {[
-          [Crown, "Premium finds", "#mall-products"],
-          [Ticket, "Brand offers", "#brand-offers"],
-          [Sparkles, "Discover brands", "#mall-brands"],
-          [Globe, "Everyday favorites", "#mall-products"],
+          [Crown, "Sản phẩm cao cấp", "#mall-products"],
+          [Ticket, "Ưu đãi thương hiệu", "#brand-offers"],
+          [Sparkles, "Khám phá thương hiệu", "#mall-brands"],
+          [Globe, "Sản phẩm yêu thích mỗi ngày", "#mall-products"],
         ].map(([Icon, label, to]) => (
           <a key={label} href={to}>
             <span>
@@ -71,25 +71,25 @@ export default function MallPage() {
           <span>
             <Zap size={30} strokeWidth={1.3} />
           </span>
-          Flash Sale
+          Ưu đãi chớp nhoáng
         </Link>
       </nav>
       <div className={s.offerBanner} id="brand-offers">
         <div>
-          <span className={s.eyebrow}>THE BRAND EDIT</span>
-          <h2>A little more of what you love.</h2>
-          <p>Discover selected brand offers, all in one place.</p>
+          <span className={s.eyebrow}>TUYỂN CHỌN THƯƠNG HIỆU</span>
+          <h2>Thêm những điều bạn yêu thích.</h2>
+          <p>Khám phá ưu đãi thương hiệu chọn lọc tại một nơi.</p>
         </div>
         <a href="#mall-products">
-          Shop the edit <ArrowRight size={17} />
+          Mua sắm bộ sưu tập <ArrowRight size={17} />
         </a>
       </div>
       <CategoryGrid />
       <section className={s.brands} id="mall-brands">
         <div className={s.sectionHeading}>
-          <h2>MEET YOUR NEW FAVORITES</h2>
+          <h2>KHÁM PHÁ LỰA CHỌN YÊU THÍCH MỚI</h2>
           <button onClick={() => selectBrand("")}>
-            See all brands <ChevronRight size={13} />
+            Xem tất cả thương hiệu <ChevronRight size={13} />
           </button>
         </div>
         <div className={s.brandGrid}>
@@ -114,39 +114,36 @@ export default function MallPage() {
       <section id="mall-products">
         <div className={s.toolbar}>
           <span>
-            <ShieldCheck size={14} /> {brand ? brand.brand : "All Mall brands"}{" "}
-            · {items.length} finds
+            <ShieldCheck size={14} /> {brand ? brand.brand : "Tất cả thương hiệu chính hãng"}{" "}
+            · {items.length} sản phẩm
           </span>
           <label>
-            Sort by{" "}
+            Sắp xếp theo{" "}
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="featured">Featured</option>
-              <option value="popular">Best selling</option>
-              <option value="price">Price: low to high</option>
+              <option value="featured">Nổi bật</option>
+              <option value="popular">Bán chạy nhất</option>
+              <option value="price">Giá: Thấp đến cao</option>
             </select>
           </label>
         </div>
         <CategoryTabs selected={category} onSelect={setCategory} />
         <ProductGrid
           items={items}
-          title={brand ? `${brand.brand} · THE COLLECTION` : "MALL EXCLUSIVES"}
-          subtitle="Discover your next everyday favorite"
+          title={brand ? `${brand.brand} · BỘ SƯU TẬP` : "ĐỘC QUYỀN CHÍNH HÃNG"}
+          subtitle="Khám phá sản phẩm yêu thích tiếp theo"
           loadMore={false}
         />
       </section>
       <div className={s.mallAbout}>
-        <h2>SHOPIZ MALL — A LITTLE MORE CONFIDENCE</h2>
+        <h2>SHOPIZ MALL — THÊM AN TÂM MUA SẮM</h2>
         <p>
-          Explore our fictional brand collections, discover everyday favorites
-          and compare the latest offers in the Shopiz marketplace simulator.
+          Khám phá bộ sưu tập thương hiệu mô phỏng, tìm sản phẩm yêu thích và so sánh các ưu đãi mới nhất trên sàn Shopiz.
         </p>
         <p>
-          Authenticity, shipping and return benefits illustrate the intended
-          shopping experience. All products and offers are demonstration data;
-          no orders or payments are processed.
+          Cam kết chính hãng, vận chuyển và đổi trả minh họa trải nghiệm mua sắm. Sản phẩm và ưu đãi đều là dữ liệu mẫu; không xử lý đơn hàng hay thanh toán thực tế.
         </p>
         <Link to="/help">
-          Learn more about shopping with Shopiz <ArrowRight size={14} />
+          Tìm hiểu thêm về mua sắm tại Shopiz <ArrowRight size={14} />
         </Link>
       </div>
     </div>

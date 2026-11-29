@@ -54,7 +54,7 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       }
       setDraft(voucher.code);
       setError("");
-      setMessage(`${voucher.code} selected. Confirm to apply it to your cart.`);
+      setMessage(`${voucher.code} đã được chọn. Xác nhận để áp dụng vào giỏ hàng.`);
       return;
     }
 
@@ -67,7 +67,7 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       if (res?.valid) {
         setDraft(cleanCode);
         setError("");
-        setMessage(`${cleanCode} validated successfully by Shopee!`);
+        setMessage(`${cleanCode} đã được Shopee xác thực thành công!`);
         return;
       }
     } catch {}
@@ -99,18 +99,18 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
       }}
     >
       <header className={s.header}>
-        <h2 id="voucher-heading">Select Shopiz Voucher</h2>
+        <h2 id="voucher-heading">Chọn mã giảm giá Shopiz</h2>
         <Link to="/help">
-          Help
+          Trợ giúp
           <HelpCircle size={14} />
         </Link>
-        <button aria-label="Close voucher popup" onClick={close}>
+        <button aria-label="Đóng cửa sổ mã giảm giá" onClick={close}>
           <X size={19} />
         </button>
       </header>
       <div className={s.body}>
         <form className={s.codeForm} onSubmit={enterCode}>
-          <label htmlFor="voucher-code">Voucher code</label>
+          <label htmlFor="voucher-code">Mã giảm giá</label>
           <input
             id="voucher-code"
             ref={input}
@@ -126,7 +126,7 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
             aria-describedby={error ? "voucher-error" : undefined}
           />
           <button type="submit" disabled={!code.trim()}>
-            Apply
+            Áp dụng
           </button>
         </form>
         {error && (
@@ -143,14 +143,14 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
         <div
           className={s.voucherList}
           role="group"
-          aria-label="Available vouchers"
+          aria-label="Mã giảm giá khả dụng"
         >
           {["shipping", "shopping"].map((group) => (
             <section key={group}>
               <h3>
                 {group === "shipping"
-                  ? "Free shipping vouchers"
-                  : "Shopping vouchers"}
+                  ? "Mã miễn phí vận chuyển"
+                  : "Mã giảm giá mua sắm"}
               </h3>
               {mockVouchers
                 .filter((v) =>
@@ -180,9 +180,9 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
                           )}
                           <strong>
                             {v.type === "shipping"
-                              ? "FREE SHIP"
+                              ? "MIỄN PHÍ VẬN CHUYỂN"
                               : v.type === "percent"
-                                ? `${v.percent}% OFF`
+                                ? `${v.percent}% GIẢM`
                                 : money(v.amount) + " OFF"}
                           </strong>
                           <small>SHOPIZ</small>
@@ -190,13 +190,13 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
                         <span className={s.details}>
                           <strong>{v.title}</strong>
                           <span>
-                            Min. spend {money(v.minimum)}
+                            Đơn tối thiểu {money(v.minimum)}
                             {v.maxDiscount && v.type !== "shipping"
-                              ? ` · Up to ${money(v.maxDiscount)}`
+                              ? ` · Tối đa ${money(v.maxDiscount)}`
                               : ""}
                           </span>
                           <span className={s.code}>{v.code}</span>
-                          <small>Valid until Dec 31, 2026</small>
+                          <small>Có hiệu lực đến 31/12/2026</small>
                         </span>
                         <input
                           type="radio"
@@ -213,12 +213,10 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
                         />
                       </label>
                       <details className={s.conditions}>
-                        <summary>Terms & conditions</summary>
+                        <summary>Điều kiện áp dụng</summary>
                         <p>
-                          {v.description} Minimum selected-item spend:{" "}
-                          {money(v.minimum)}. One voucher per cart. Applies only
-                          to selected products. Valid through {v.expiresAt}.
-                          Demo offer only.
+                          {v.description} Tổng tiền sản phẩm đã chọn tối thiểu:{" "}
+                          {money(v.minimum)}. Một mã cho mỗi giỏ hàng. Chỉ áp dụng cho sản phẩm đã chọn. Có hiệu lực đến {v.expiresAt}. Ưu đãi mô phỏng.
                         </p>
                       </details>
                       {eligibility.reason && (
@@ -242,21 +240,21 @@ export default function VoucherDialog({ onClose, shippingFee = 0 }) {
             setDraft("");
             setError("");
             setMessage(
-              "No voucher selected. Confirm to remove the current voucher.",
+              "Chưa chọn mã giảm giá. Xác nhận để bỏ mã hiện tại.",
             );
           }}
         >
-          Clear selection
+          Bỏ lựa chọn
         </button>
         <button className={s.back} onClick={close}>
-          Back
+          Quay lại
         </button>
         <button
           className={s.confirm}
           disabled={Boolean(draft && !status?.eligible)}
           onClick={confirm}
         >
-          Confirm
+          Xác nhận
         </button>
       </footer>
     </dialog>

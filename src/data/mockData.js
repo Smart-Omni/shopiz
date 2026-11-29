@@ -3,7 +3,7 @@
 export const mockUsers = [
   {
     id: "user-001",
-    name: "Demo Shopper",
+    name: "Khách hàng mô phỏng",
     username: "demo",
     email: "demo@shopiz.com",
     phone: "0901234567",

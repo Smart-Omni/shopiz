@@ -36,10 +36,10 @@ export class ErrorBoundary extends React.Component {
         >
           <AlertCircle size={44} color="#ee4d2d" style={{ marginBottom: 16 }} />
           <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 8, color: "#222" }}>
-            Something went wrong displaying this section
+            Đã xảy ra lỗi khi hiển thị mục này
           </h2>
           <p style={{ color: "#666", fontSize: "0.9rem", marginBottom: 20, maxWidth: "440px" }}>
-            {this.state.error?.message || "An unexpected error occurred while rendering this page."}
+            {this.state.error?.message || "Đã xảy ra lỗi không mong muốn khi hiển thị trang."}
           </p>
           <div style={{ display: "flex", gap: "12px" }}>
             <button
@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component {
                 fontWeight: 500,
               }}
             >
-              <RotateCcw size={14} /> Try again
+              <RotateCcw size={14} /> Thử lại
             </button>
             <a
               href="/"
@@ -72,7 +72,7 @@ export class ErrorBoundary extends React.Component {
                 fontWeight: 500,
               }}
             >
-              Back to Home
+              Về trang chủ
             </a>
           </div>
         </div>

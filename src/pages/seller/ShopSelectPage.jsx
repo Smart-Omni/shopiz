@@ -43,7 +43,7 @@ const fallbackShops = [
   },
   {
     shop_id: "sonora",
-    shop_name: "SONORA Official Store",
+    shop_name: "Cửa hàng chính hãng SONORA",
     region: "VN",
     status: "NORMAL",
     products_count: 8,
@@ -62,7 +62,7 @@ export default function ShopSelectPage() {
   });
 
   useEffect(() => {
-    document.title = "Select Shop · Shopiz Seller Center";
+    document.title = "Chọn cửa hàng · Kênh người bán Shopiz";
     sellerService
       .getShops()
       .then((serverShops) => {
@@ -102,21 +102,21 @@ export default function ShopSelectPage() {
             </span>
           </Link>
           <span className={s.headerDivider} />
-          <span className={s.headerTitle}>Seller Center</span>
+          <span className={s.headerTitle}>Kênh người bán</span>
         </div>
         <Link to="/" className={s.marketLink}>
-          Back to Shopiz <ExternalLink size={13} />
+          Quay lại Shopiz <ExternalLink size={13} />
         </Link>
       </header>
 
       <main className={s.main}>
         <div className={s.headingArea}>
           <span className={s.badge}>
-            <Store size={14} /> Multi-Shop Management
+            <Store size={14} /> Quản lý nhiều cửa hàng
           </span>
-          <h1>Select Your Shop</h1>
+          <h1>Chọn cửa hàng của bạn</h1>
           <p>
-            Choose which store console and operational metrics you want to manage.
+            Chọn cửa hàng để quản lý hoạt động và theo dõi số liệu vận hành.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export default function ShopSelectPage() {
                 className={`${s.card} ${isCurrent ? s.cardActive : ""}`}
               >
                 {isCurrent && (
-                  <span className={s.cardActiveBadge}>Active Shop</span>
+                  <span className={s.cardActiveBadge}>Cửa hàng đang chọn</span>
                 )}
                 <div className={s.shopHeader}>
                   <div className={s.shopAvatar}>{initials}</div>
@@ -147,13 +147,13 @@ export default function ShopSelectPage() {
 
                 <div className={s.shopMetrics}>
                   <div className={s.metricItem}>
-                    <span className={s.metricLabel}>Products</span>
+                    <span className={s.metricLabel}>Sản phẩm</span>
                     <span className={s.metricValue}>
                       {shop.products_count ?? 0}
                     </span>
                   </div>
                   <div className={s.metricItem}>
-                    <span className={s.metricLabel}>Orders</span>
+                    <span className={s.metricLabel}>Đơn hàng</span>
                     <span className={s.metricValue}>
                       {shop.orders_count ?? 0}
                     </span>
@@ -167,11 +167,11 @@ export default function ShopSelectPage() {
                   >
                     {isCurrent ? (
                       <>
-                        <Check size={16} /> Enter Console
+                        <Check size={16} /> Vào bảng điều khiển
                       </>
                     ) : (
                       <>
-                        Manage this Shop <ArrowRight size={15} />
+                        Quản lý cửa hàng này <ArrowRight size={15} />
                       </>
                     )}
                   </button>
@@ -183,7 +183,7 @@ export default function ShopSelectPage() {
       </main>
 
       <footer className={s.footer}>
-        <span>© 2026 Shopiz Seller Center · Enterprise Multi-Shop Console</span>
+        <span>© 2026 Kênh người bán Shopiz · Bảng điều khiển quản lý nhiều cửa hàng</span>
       </footer>
     </div>
   );

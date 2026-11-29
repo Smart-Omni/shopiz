@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { ArrowRight, ShoppingBag, ShoppingCart } from "lucide-react";
@@ -6,14 +7,14 @@ import shared from "../../styles/Page.module.css";
 import page from "./PlaceholderPage.module.css";
 const s = { ...shared, ...page };
 const pageNames = {
-  seller: "Seller Center",
-  download: "Get the Shopiz App",
-  notifications: "Notifications",
-  help: "How can we help?",
-  language: "Language & Region",
-  login: "Welcome back",
-  signup: "Join Shopiz",
-  vouchers: "A little extra, on us",
+  seller: "Kênh người bán",
+  download: "Tải ứng dụng Shopiz",
+  notifications: "Thông báo",
+  help: "Chúng tôi có thể giúp gì cho bạn?",
+  language: "Ngôn ngữ & Khu vực",
+  login: "Chào mừng bạn trở lại",
+  signup: "Tham gia Shopiz",
+  vouchers: "Thêm ưu đãi dành cho bạn",
 };
 export default function Placeholder({ title }) {
   const location = useLocation();
@@ -22,7 +23,7 @@ export default function Placeholder({ title }) {
   const heading =
     title ||
     pageNames[path] ||
-    (slug || name || "Page not found")
+    (slug || name || "Không tìm thấy trang")
       .split("-")
       .map((x) => x[0]?.toUpperCase() + x.slice(1))
       .join(" ");
@@ -35,17 +36,17 @@ export default function Placeholder({ title }) {
           <ShoppingBag size={35} strokeWidth={1.3} />
         )}
       </span>
-      <span className={s.kicker}>THE SHOPIZ MARKETPLACE</span>
-      <h1>{path === "cart" ? "Your next favorite is waiting." : heading}</h1>
+      <span className={s.kicker}>SÀN MUA SẮM SHOPIZ</span>
+      <h1>{path === "cart" ? "Sản phẩm yêu thích đang chờ bạn." : viLabels[heading] || heading}</h1>
       <p>
         {path === "cart"
-          ? "Your shopping cart is empty. Explore our everyday finds and discover something you love."
+          ? "Giỏ hàng đang trống. Khám phá các sản phẩm hằng ngày và tìm món đồ bạn yêu thích."
           : path === "seller"
-            ? "Your next chapter as a seller starts here. Seller Center is coming in a future simulator release."
-            : "This page is part of the Shopiz simulator and is coming soon. There’s plenty to discover on the marketplace today."}
+            ? "Hành trình bán hàng của bạn bắt đầu từ đây. Kênh người bán sẽ có trong phiên bản mô phỏng sắp tới."
+            : "Trang này thuộc hệ thống mô phỏng Shopiz và sẽ sớm ra mắt. Hãy khám phá các sản phẩm trên sàn mua sắm."}
       </p>
       <Link className={s.primary} to="/">
-        Explore the marketplace <ArrowRight size={16} />
+        Khám phá sàn mua sắm <ArrowRight size={16} />
       </Link>
     </div>
   );

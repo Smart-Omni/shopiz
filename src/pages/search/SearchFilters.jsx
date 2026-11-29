@@ -20,11 +20,11 @@ export default function SearchFilters({ params, update, clear, onClose }) {
       (min && (!Number.isFinite(Number(min)) || Number(min) < 0)) ||
       (max && (!Number.isFinite(Number(max)) || Number(max) < 0))
     ) {
-      setError("Enter a valid non-negative price.");
+      setError("Nhập mức giá hợp lệ, không âm.");
       return;
     }
     if (min && max && Number(min) > Number(max)) {
-      setError("Minimum price must not exceed maximum price.");
+      setError("Giá tối thiểu không được lớn hơn giá tối đa.");
       return;
     }
     setError("");
@@ -46,13 +46,13 @@ export default function SearchFilters({ params, update, clear, onClose }) {
     <>
       <div className={s.filterHeading}>
         <Filter size={15} />
-        <h2>SEARCH FILTERS</h2>
-        <button onClick={onClose} aria-label="Close filters">
+        <h2>BỘ LỌC TÌM KIẾM</h2>
+        <button onClick={onClose} aria-label="Đóng bộ lọc">
           <X size={17} />
         </button>
       </div>
       <fieldset>
-        <legend>By Category</legend>
+        <legend>Theo danh mục</legend>
         {(expanded ? searchCategories : searchCategories.slice(0, 5)).map(
           (name) => checkbox("category", name),
         )}
@@ -62,28 +62,28 @@ export default function SearchFilters({ params, update, clear, onClose }) {
             aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}
           >
-            {expanded ? "Show less" : "More categories"}
+            {expanded ? "Thu gọn" : "Thêm danh mục"}
             <ChevronDown size={12} />
           </button>
         )}
       </fieldset>
       <fieldset>
-        <legend>Shipped From</legend>
+        <legend>Nơi bán</legend>
         {searchLocations.map((name) => checkbox("location", name))}
       </fieldset>
       <fieldset>
-        <legend>Brand</legend>
+        <legend>Thương hiệu</legend>
         {searchBrands.map((name) => checkbox("brand", name))}
       </fieldset>
       <fieldset>
-        <legend>Price Range</legend>
+        <legend>Khoảng giá</legend>
         <form onSubmit={apply} noValidate>
           <div className={s.priceInputs}>
             <input
               type="number"
               min="0"
               step="1000"
-              aria-label="Minimum price"
+              aria-label="Giá tối thiểu"
               placeholder="₫ TỐI THIỂU"
               value={min}
               onChange={(e) => setMin(e.target.value)}
@@ -93,7 +93,7 @@ export default function SearchFilters({ params, update, clear, onClose }) {
               type="number"
               min="0"
               step="1000"
-              aria-label="Maximum price"
+              aria-label="Giá tối đa"
               placeholder="₫ TỐI ĐA"
               value={max}
               onChange={(e) => setMax(e.target.value)}
@@ -105,12 +105,12 @@ export default function SearchFilters({ params, update, clear, onClose }) {
             </p>
           )}
           <button className={s.applyPrice} type="submit">
-            Apply
+            Áp dụng
           </button>
         </form>
       </fieldset>
       <fieldset>
-        <legend>Shop Type</legend>
+        <legend>Loại cửa hàng</legend>
         <label className={s.filterOption}>
           <input
             type="checkbox"
@@ -123,11 +123,11 @@ export default function SearchFilters({ params, update, clear, onClose }) {
         </label>
       </fieldset>
       <fieldset>
-        <legend>Rating</legend>
+        <legend>Đánh giá</legend>
         <div
           className={s.ratingOptions}
           role="group"
-          aria-label="Minimum rating"
+          aria-label="Đánh giá tối thiểu"
         >
           {[5, 4, 3].map((value) => (
             <button
@@ -135,7 +135,7 @@ export default function SearchFilters({ params, update, clear, onClose }) {
               className={
                 params.get("rating") === String(value) ? s.activeRating : ""
               }
-              aria-label={value === 5 ? "5 stars" : `${value} stars & up`}
+              aria-label={value === 5 ? "5 sao" : `${value} sao trở lên`}
               aria-pressed={params.get("rating") === String(value)}
               onClick={() =>
                 update({
@@ -153,13 +153,13 @@ export default function SearchFilters({ params, update, clear, onClose }) {
                   />
                 ))}
               </span>
-              {value < 5 && <small>& up</small>}
+              {value < 5 && <small>trở lên</small>}
             </button>
           ))}
         </div>
       </fieldset>
       <fieldset>
-        <legend>Services & Promotions</legend>
+        <legend>Dịch vụ & Ưu đãi</legend>
         <label className={s.filterOption}>
           <input
             type="checkbox"
@@ -168,11 +168,11 @@ export default function SearchFilters({ params, update, clear, onClose }) {
               update({ shipping: params.get("shipping") === "1" ? "" : "1" })
             }
           />
-          Free shipping
+          Miễn phí vận chuyển
         </label>
       </fieldset>
       <button className={s.clearFilters} onClick={clear}>
-        Clear all filters
+        Xóa tất cả bộ lọc
       </button>
     </>
   );

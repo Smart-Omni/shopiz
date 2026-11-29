@@ -1,3 +1,4 @@
+import { viLabels } from "../../data/viLabels";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -139,10 +140,10 @@ export default function PurchasesPage() {
   async function handleConfirmDelivery(order) {
     try {
       await orderService.confirmDelivery(order.orderSn || order.id, buyerId);
-      setNotice("Delivery confirmed! Your order is now marked as Completed.");
+      setNotice("Đã xác nhận nhận hàng! Đơn hàng của bạn đã hoàn thành.");
       loadBackendOrders();
     } catch (err) {
-      setNotice(`Failed to confirm delivery: ${err.message}`);
+      setNotice(`Không thể xác nhận nhận hàng: ${err.message}`);
     }
   }
 
@@ -200,7 +201,7 @@ export default function PurchasesPage() {
     setOrders(readOrders());
     setFeedback(
       result.success
-        ? `${popup.type === "review" ? "Your review has been saved." : "Your order has been cancelled."}${result.saved ? "" : " Browser storage is unavailable; this change is kept for this visit only."}`
+        ? `${popup.type === "review" ? "Đã lưu đánh giá của bạn." : "Đã hủy đơn hàng của bạn."}${result.saved ? "" : " Bộ nhớ trình duyệt không khả dụng; thay đổi chỉ được giữ trong phiên này."}`
         : result.error,
     );
   }
@@ -216,7 +217,7 @@ export default function PurchasesPage() {
           const sellerName =
             getProductDetails(product)?.seller?.name ||
             item.shopName ||
-            "Official Store";
+            "Cửa hàng chính hãng";
           return [item.title, sellerName];
         }),
       ]
@@ -231,20 +232,20 @@ export default function PurchasesPage() {
       const result = addItem(item);
       added += result.added || 0;
       if (result.error) errors.push(result.error);
-      else if (result.limited) errors.push("Stock limit reached.");
+      else if (result.limited) errors.push("Đã đạt giới hạn tồn kho.");
     }
     setNotice(
       added
-        ? `Added ${added} ${added === 1 ? "item" : "items"} to your cart.${errors.length ? " Some items reached their stock limit." : ""}`
-        : "These items have reached their stock limit. Review your cart.",
+        ? `Đã thêm ${added} ${added === 1 ? "sản phẩm" : "sản phẩm"} vào giỏ hàng.${errors.length ? " Một số sản phẩm đã đạt giới hạn tồn kho." : ""}`
+        : "Các sản phẩm này đã đạt giới hạn tồn kho. Vui lòng kiểm tra giỏ hàng.",
     );
   }
   return (
     <div className={s.page}>
       <AccountSidebar />
-      <section className={s.content} aria-label="Purchase history">
-        <h1 className={s.srOnly}>My Purchases</h1>
-        <nav className={s.tabs} aria-label="Order status">
+      <section className={s.content} aria-label="Lịch sử mua hàng">
+        <h1 className={s.srOnly}>Đơn mua</h1>
+        <nav className={s.tabs} aria-label="Trạng thái đơn hàng">
           {orderTabs.map(([id, label]) => (
             <button
               key={id}
@@ -259,20 +260,20 @@ export default function PurchasesPage() {
         <label className={s.search}>
           <Search size={17} />
           <input
-            aria-label="Search orders"
-            placeholder="Search by shop name, order ID or product name"
+            aria-label="Tìm đơn hàng"
+            placeholder="Tìm theo tên cửa hàng, mã đơn hàng hoặc tên sản phẩm"
             value={query}
             onChange={(e) => update("q", e.target.value)}
           />
-          {query && <button onClick={() => update("q", "")}>Clear</button>}
+          {query && <button onClick={() => update("q", "")}>Xóa</button>}
         </label>
         {notice && (
           <div className={s.notice} role="status">
             <CheckCircle2 size={16} />
             <span>{notice}</span>
-            <Link to="/cart">View Cart</Link>
+            <Link to="/cart">Xem giỏ hàng</Link>
             <button
-              aria-label="Dismiss cart notification"
+              aria-label="Đóng thông báo giỏ hàng"
               onClick={() => setNotice("")}
             >
               ×
@@ -280,7 +281,7 @@ export default function PurchasesPage() {
           </div>
         )}
         <p className={s.demoNote}>
-          Browser-local demo orders · Sample orders are labelled below.
+          Đơn hàng mô phỏng lưu trên trình duyệt · Đơn hàng mẫu được ghi chú bên dưới.
         </p>
         {feedback && (
           <p className={s.actionFeedback} role="status">
@@ -296,7 +297,7 @@ export default function PurchasesPage() {
               const details = getProductDetails(product);
               const shop = details?.seller || {
                 id: item.shopId || "shop-001",
-                name: item.shopName || "Official Store",
+                name: item.shopName || "Cửa hàng chính hãng",
                 rating: "4.9",
                 followers: "15.4k",
                 responseRate: "99%",
@@ -322,7 +323,7 @@ export default function PurchasesPage() {
               <article
                 key={order.id}
                 className={s.order}
-                aria-label={`Order ${order.id}`}
+                aria-label={`Đơn hàng ${order.id}`}
               >
                 {groups.map((group) => (
                   <section key={group.shop.id}>
@@ -340,11 +341,11 @@ export default function PurchasesPage() {
                         }
                       >
                         <MessageCircle size={12} />
-                        Chat Ngay
+                        Trò chuyện Ngay
                       </button>
                       <Link className={s.visit} to={`/shop/${group.shop.id}`}>
                         <Store size={12} />
-                        Xem Shop
+                        Xem Cửa hàng
                       </Link>
                       <div className={s.status}>
                         {orderStatus(order) === "completed" && (
@@ -382,7 +383,7 @@ export default function PurchasesPage() {
                             {item.title}
                           </Link>
                           <p>
-                            Variation: {item.variant}
+                            Phân loại: {viLabels[item.variant] || item.variant}
                             {item.size ? ` · ${item.size}` : ""}
                           </p>
                           <span>x{item.quantity}</span>
@@ -401,10 +402,10 @@ export default function PurchasesPage() {
                   <div className={s.meta}>
                     <button
                       className={s.orderDetailsLink}
-                      aria-label="Order Details"
+                      aria-label="Chi tiết đơn hàng"
                       onClick={() => setPopup({ type: "details", order })}
                     >
-                      {order.isSample ? `Sample order · ${order.id}` : order.id}
+                      {order.isSample ? `Đơn mẫu · ${order.id}` : order.id}
                     </button>
                     <time dateTime={order.createdAt}>
                       {new Date(order.createdAt).toLocaleDateString("en-GB", {
@@ -489,7 +490,7 @@ export default function PurchasesPage() {
                             contactSeller(groups[0].shop, order)
                           }
                         >
-                          Contact Seller
+                          Liên hệ người bán
                         </button>
                       </>
                     ) : orderStatus(order) === "completed" ? (
@@ -503,17 +504,17 @@ export default function PurchasesPage() {
                         <button
                           onClick={() => setPopup({ type: "return", order })}
                         >
-                          Return / Refund
+                          Trả hàng / Hoàn tiền
                         </button>
                         <button
                           onClick={() =>
                             contactSeller(groups[0].shop, order)
                           }
                         >
-                          Contact Seller
+                          Liên hệ người bán
                         </button>
                         <button onClick={() => buyAgain(order)}>
-                          Buy Again
+                          Mua lại
                         </button>
                       </>
                     ) : orderStatus(order) === "cancelled" ? (
@@ -522,21 +523,21 @@ export default function PurchasesPage() {
                           className={s.primary}
                           onClick={() => buyAgain(order)}
                         >
-                          Buy Again
+                          Mua lại
                         </button>
                         <button
                           onClick={() =>
                             setPopup({ type: "cancellation", order })
                           }
                         >
-                          View Cancellation Details
+                          Xem chi tiết hủy đơn
                         </button>
                         <button
                           onClick={() =>
                             contactSeller(groups[0].shop, order)
                           }
                         >
-                          Contact Seller
+                          Liên hệ người bán
                         </button>
                       </>
                     ) : order.backendStatus === "IN_CANCEL" ? (
@@ -549,25 +550,25 @@ export default function PurchasesPage() {
                             contactSeller(groups[0].shop, order)
                           }
                         >
-                          Contact Seller
+                          Liên hệ người bán
                         </button>
                       </>
                     ) : (
                       <>
                         <button className={s.pending} disabled>
-                          Pending
+                          Đang chờ
                         </button>
                         <button
                           onClick={() =>
                             contactSeller(groups[0].shop, order)
                           }
                         >
-                          Contact Seller
+                          Liên hệ người bán
                         </button>
                         <button
                           onClick={() => setPopup({ type: "cancel", order })}
                         >
-                          Cancel Order
+                          Hủy đơn hàng
                         </button>
                       </>
                     )}
@@ -579,14 +580,14 @@ export default function PurchasesPage() {
         ) : (
           <section className={s.empty}>
             <PackageOpen size={43} strokeWidth={1.2} />
-            <h2>No orders found</h2>
+            <h2>Không tìm thấy đơn hàng</h2>
             <p>
               {query
-                ? "Try another order ID, product or shop name."
-                : "You have no orders in this category yet."}
+                ? "Thử mã đơn hàng, sản phẩm hoặc tên cửa hàng khác."
+                : "Bạn chưa có đơn hàng trong mục này."}
             </p>
-            <button onClick={() => setParams({})}>View All Orders</button>
-            <Link to="/">Continue Shopping</Link>
+            <button onClick={() => setParams({})}>Xem tất cả đơn hàng</button>
+            <Link to="/">Tiếp tục mua sắm</Link>
           </section>
         )}
       </section>

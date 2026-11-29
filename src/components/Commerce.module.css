@@ -93,7 +93,7 @@
   transform: scale(1.04);
 }
 .imageFallback:after {
-  content: "Shopiz everyday essentials";
+  content: "Đồ dùng thiết yếu Shopiz";
   height: 100%;
   display: grid;
   place-items: center;

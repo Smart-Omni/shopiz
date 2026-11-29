@@ -747,7 +747,7 @@
     font-size: 13px;
   }
   .lineTotal:before {
-    content: "Subtotal: ";
+    content: "Thành tiền: ";
     font-size: 10px;
     color: #737373;
     font-weight: 400;

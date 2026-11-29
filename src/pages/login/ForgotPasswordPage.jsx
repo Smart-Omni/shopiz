@@ -8,12 +8,11 @@ export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false);
   return (
     <>
-      <h1 className={f.heading}>Reset Password</h1>
-      <p className={f.intro}>Enter your email to preview password recovery.</p>
+      <h1 className={f.heading}>Đặt lại mật khẩu</h1>
+      <p className={f.intro}>Nhập email để xem trước quy trình khôi phục mật khẩu.</p>
       {sent ? (
         <p className={f.message} role="status">
-          Recovery preview complete. No email was sent because account services
-          are not connected.
+          Đã hoàn tất xem trước khôi phục mật khẩu. Không gửi email vì dịch vụ tài khoản chưa được kết nối.
         </p>
       ) : (
         <form
@@ -21,7 +20,7 @@ export default function ForgotPasswordPage() {
           onSubmit={(e) => {
             e.preventDefault();
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-              setError("Enter a valid email address.");
+              setError("Nhập địa chỉ email hợp lệ.");
               return;
             }
             setError("");
@@ -29,7 +28,7 @@ export default function ForgotPasswordPage() {
           }}
         >
           <div className={f.field}>
-            <label htmlFor="recovery-email">Email address</label>
+            <label htmlFor="recovery-email">Địa chỉ email</label>
             <input
               id="recovery-email"
               type="email"
@@ -47,12 +46,12 @@ export default function ForgotPasswordPage() {
             )}
           </div>
           <button className={f.submit} type="submit">
-            CONTINUE
+            TIẾP TỤC
           </button>
         </form>
       )}
       <Link className={s.back} to="/login">
-        Back to Log In
+        Quay lại đăng nhập
       </Link>
     </>
   );

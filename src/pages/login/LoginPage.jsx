@@ -25,13 +25,13 @@ export default function LoginPage() {
     e.preventDefault();
     const next = {};
     if (!identity.trim())
-      next.identity = "Enter your phone number, email or username.";
+      next.identity = "Nhập số điện thoại, email hoặc tên đăng nhập.";
     else if (
       identity.includes("@") &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identity.trim())
     )
-      next.identity = "Enter a valid email address.";
-    if (!password) next.password = "Enter your password.";
+      next.identity = "Nhập địa chỉ email hợp lệ.";
+    if (!password) next.password = "Nhập mật khẩu của bạn.";
     setErrors(next);
     setMessage("");
     setAuthError("");
@@ -39,7 +39,7 @@ export default function LoginPage() {
     if (!Object.keys(next).length) {
       const loggedUser = await login(identity, password, remember);
       if (!loggedUser) {
-        setAuthError("Incorrect phone number, email, username or password.");
+        setAuthError("Số điện thoại, email, tên đăng nhập hoặc mật khẩu không đúng.");
         return;
       }
       setPassword("");
@@ -68,32 +68,32 @@ export default function LoginPage() {
         <span className={f.successIcon}>
           <Check size={25} />
         </span>
-        <h1 className={f.heading}>You’re ready to explore.</h1>
+        <h1 className={f.heading}>Bạn đã sẵn sàng khám phá.</h1>
         <p className={f.successText} role="status">
-          Welcome, {user?.name}. You’re logged in with a demo account.
+          Chào mừng, {user?.name}. Bạn đã đăng nhập bằng tài khoản mô phỏng.
         </p>
         <Link className={f.submit} to={location.state?.returnTo || "/"}>
-          Continue shopping
+          Tiếp tục mua sắm
         </Link>
         <button className={s.startOver} onClick={() => setSuccess(false)}>
-          Back to Log In
+          Quay lại đăng nhập
         </button>
       </div>
     );
   return (
     <>
       <div className={s.title}>
-        <h1 className={f.heading}>Log In</h1>
+        <h1 className={f.heading}>Đăng nhập</h1>
         <button
           type="button"
-          aria-label="Log in with QR code"
+          aria-label="Đăng nhập bằng mã QR"
           onClick={() =>
             setMessage(
-              "QR code login is not connected in this simulator. Use the form to preview the login flow.",
+              "Đăng nhập bằng mã QR chưa được kết nối. Vui lòng sử dụng biểu mẫu đăng nhập.",
             )
           }
         >
-          <span>Log in with QR</span>
+          <span>Đăng nhập bằng QR</span>
           <QrCode size={28} />
         </button>
       </div>
@@ -125,12 +125,12 @@ export default function LoginPage() {
           </p>
         )}
         <div className={f.field}>
-          <label htmlFor="identity">Phone number / Email / Username</label>
+          <label htmlFor="identity">Số điện thoại / Email / Tên đăng nhập</label>
           <input
             id="identity"
             name="username"
             autoComplete="username"
-            placeholder="Phone number / Email / Username"
+            placeholder="Số điện thoại / Email / Tên đăng nhập"
             value={identity}
             onChange={(e) => setIdentity(e.target.value)}
             aria-invalid={Boolean(errors.identity)}
@@ -144,7 +144,7 @@ export default function LoginPage() {
         </div>
         <PasswordField
           id="password"
-          placeholder="Password"
+          placeholder="Mật khẩu"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={errors.password}
@@ -156,15 +156,15 @@ export default function LoginPage() {
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
             />
-            Keep me logged in
+            Duy trì đăng nhập
           </label>
-          <Link to="/forgot-password">Forgot password?</Link>
+          <Link to="/forgot-password">Quên mật khẩu?</Link>
         </div>
         <button className={f.submit} type="submit">
-          LOG IN
+          ĐĂNG NHẬP
         </button>
         <p className={f.hint}>
-          Demo login only. Your password is never saved or sent.
+          Đăng nhập bằng tài khoản mô phỏng.
         </p>
         <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px dashed #eee", fontSize: 12, color: "#666" }}>
           <p style={{ fontWeight: 600, marginBottom: 8, color: "#444" }}>Tài khoản demo:</p>
@@ -188,12 +188,12 @@ export default function LoginPage() {
       </form>
       <SocialButtons
         onSelect={(provider) =>
-          setMessage(`${provider} login is not connected in this simulator.`)
+          setMessage(`${provider} chưa hỗ trợ đăng nhập trong mô phỏng này.`)
         }
       />
       <Terms />
       <p className={f.switch}>
-        New to Shopiz?<Link to="/register">Sign Up</Link>
+        Bạn mới biết đến Shopiz?<Link to="/register">Đăng ký</Link>
       </p>
     </>
   );

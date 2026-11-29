@@ -133,11 +133,11 @@ export default function TestControlPage() {
             </div>
             <div className={s.brandTitles}>
               <div className={s.brandTitleRow}>
-                <span className={s.brandName}>Shopiz Platform Console</span>
-                <span className={s.badgeAdmin}>Admin Testbed</span>
+                <span className={s.brandName}>Bảng điều khiển nền tảng Shopiz</span>
+                <span className={s.badgeAdmin}>Môi trường kiểm thử quản trị</span>
               </div>
               <span className={s.brandSubtitle}>
-                Shopee Open API v2 Simulator & Enterprise E-Commerce Operations
+                Mô phỏng Shopee Open API v2 & Vận hành thương mại điện tử doanh nghiệp
               </span>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function TestControlPage() {
           <div className={s.headerActions}>
             <div className={s.onlineBadge}>
               <span className={s.pulseDot}></span>
-              Simulator Online (Port 8080)
+              Hệ thống mô phỏng đang hoạt động
             </div>
             <Link to="/seller/vouchers" className={`${s.navLinkBtn} ${s.sellerBtn}`}>
               <Store size={14} /> Kênh Người Bán
@@ -161,7 +161,7 @@ export default function TestControlPage() {
       <div className={s.banner}>
         <div className={s.bannerInner}>
           <div className={s.bannerContent}>
-            <h1>Trung tâm Kiểm thử & Điều khiển Nền tảng (Platform Test Control)</h1>
+            <h1>Trung tâm Kiểm thử & Điều khiển Nền tảng</h1>
             <p>
               Bảng điều khiển quản trị toàn diện: Thẩm định khiếu nại Trả hàng/Hoàn tiền,
               giám sát & bắn webhook thời gian thực, mô phỏng lỗi API (Fault Injection),
@@ -176,7 +176,7 @@ export default function TestControlPage() {
               value={selectedShop}
               onChange={(e) => setSelectedShop(e.target.value)}
             >
-              <option value="ALL">Tất cả cửa hàng (Multi-Shop Aggregate)</option>
+              <option value="ALL">Tất cả cửa hàng (Tổng hợp nhiều cửa hàng)</option>
               <option value="727720655">727720655 - SmartOmni Official Flagship</option>
               <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
               <option value="910283751">910283751 - Saigon Modern Living</option>
@@ -225,7 +225,7 @@ export default function TestControlPage() {
             <span className={s.kpiValue} style={{ color: "#7b2cbf" }}>
               {kpiStats.activeShops}
             </span>
-            <span className={s.kpiSubtitle}>Multi-shop OAuth 2.0 connected</span>
+            <span className={s.kpiSubtitle}>Đã kết nối nhiều cửa hàng qua OAuth 2.0</span>
           </div>
         </div>
 
@@ -258,10 +258,10 @@ export default function TestControlPage() {
             onClick={() => handleTabChange("faults")}
           >
             <ZapOff size={16} />
-            <span>Mô phỏng Lỗi & Latency (Fault Injection)</span>
+            <span>Mô phỏng lỗi & Độ trễ</span>
             {kpiStats.activeFaults > 0 && (
               <span className={s.tabBadge} style={{ background: "#fef3c7", color: "#b45309" }}>
-                Active
+                Đang hoạt động
               </span>
             )}
           </button>
@@ -271,7 +271,7 @@ export default function TestControlPage() {
             onClick={() => handleTabChange("orders")}
           >
             <Layers size={16} />
-            <span>Vòng đời Đơn hàng & SLA (Order Lifecycle)</span>
+            <span>Vòng đời đơn hàng & Thời hạn xử lý</span>
           </button>
 
           <button
@@ -279,7 +279,7 @@ export default function TestControlPage() {
             onClick={() => handleTabChange("logistics")}
           >
             <Truck size={16} />
-            <span>Vận chuyển & Quét mã (Carrier Logistics)</span>
+            <span>Vận chuyển & Quét mã</span>
           </button>
 
           <button

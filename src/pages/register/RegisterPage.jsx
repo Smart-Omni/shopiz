@@ -22,7 +22,7 @@ export default function RegisterPage() {
     const next = {};
     if (step === 1) {
       if (!/^\+?\d{9,15}$/.test(phone.replace(/[\s().-]/g, "")))
-        next.phone = "Enter a valid phone number (9–15 digits).";
+        next.phone = "Nhập số điện thoại hợp lệ (9–15 chữ số).";
       setErrors(next);
       if (!Object.keys(next).length) {
         setStep(2);
@@ -30,12 +30,12 @@ export default function RegisterPage() {
       }
       return;
     }
-    if (!name.trim()) next.name = "Enter your name.";
-    if (password.length < 8) next.password = "Use at least 8 characters.";
+    if (!name.trim()) next.name = "Nhập tên của bạn.";
+    if (password.length < 8) next.password = "Sử dụng ít nhất 8 ký tự.";
     if (confirm !== password || !confirm)
-      next.confirm = "Passwords must match.";
+      next.confirm = "Mật khẩu xác nhận phải trùng khớp.";
     if (!agree)
-      next.agree = "Please agree to the Terms of Service and Privacy Policy.";
+      next.agree = "Vui lòng đồng ý với Điều khoản dịch vụ và Chính sách bảo mật.";
     setErrors(next);
     if (!Object.keys(next).length) {
       setPassword("");
@@ -49,24 +49,23 @@ export default function RegisterPage() {
         <span className={f.successIcon}>
           <Check size={25} />
         </span>
-        <h1 className={f.heading}>A good place to start.</h1>
+        <h1 className={f.heading}>Khởi đầu thật dễ dàng.</h1>
         <p className={f.successText} role="status">
-          Your registration preview is complete. No account was created and no
-          verification SMS was sent.
+          Đã hoàn tất xem trước đăng ký. Chưa tạo tài khoản và chưa gửi tin nhắn xác minh.
         </p>
         <Link className={f.submit} to="/login" state={{ identity: phone }}>
-          Continue to Log In
+          Tiếp tục đăng nhập
         </Link>
         <p className={f.switch}>
-          <Link to="/">Explore Shopiz</Link>
+          <Link to="/">Khám phá Shopiz</Link>
         </p>
       </>
     );
   return (
     <>
       <div className={s.title}>
-        <h1 className={f.heading}>Sign Up</h1>
-        <span>Step {step} of 2</span>
+        <h1 className={f.heading}>Đăng ký</h1>
+        <span>Bước {step} trên 2</span>
       </div>
       {step === 2 && (
         <p className={s.phone}>
@@ -78,7 +77,7 @@ export default function RegisterPage() {
               setErrors({});
             }}
           >
-            Change
+            Thay đổi
           </button>
         </p>
       )}
@@ -90,12 +89,12 @@ export default function RegisterPage() {
       <form noValidate onSubmit={submit}>
         {step === 1 ? (
           <div className={f.field}>
-            <label htmlFor="phone">Phone number</label>
+            <label htmlFor="phone">Số điện thoại</label>
             <input
               id="phone"
               type="tel"
               autoComplete="tel"
-              placeholder="Phone number"
+              placeholder="Số điện thoại"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               aria-invalid={Boolean(errors.phone)}
@@ -110,11 +109,11 @@ export default function RegisterPage() {
         ) : (
           <>
             <div className={f.field}>
-              <label htmlFor="name">Your name</label>
+              <label htmlFor="name">Tên của bạn</label>
               <input
                 id="name"
                 autoComplete="name"
-                placeholder="Your name"
+                placeholder="Tên của bạn"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 aria-invalid={Boolean(errors.name)}
@@ -128,8 +127,8 @@ export default function RegisterPage() {
             </div>
             <PasswordField
               id="new-password"
-              label="Password"
-              placeholder="At least 8 characters"
+              label="Mật khẩu"
+              placeholder="Ít nhất 8 ký tự"
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -137,8 +136,8 @@ export default function RegisterPage() {
             />
             <PasswordField
               id="confirm-password"
-              label="Confirm password"
-              placeholder="Re-enter your password"
+              label="Xác nhận mật khẩu"
+              placeholder="Nhập lại mật khẩu"
               autoComplete="new-password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
@@ -152,7 +151,7 @@ export default function RegisterPage() {
                 aria-invalid={Boolean(errors.agree)}
                 aria-describedby={errors.agree ? "agreement-error" : undefined}
               />
-              I agree to Shopiz’s Terms of Service and Privacy Policy.
+              Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của Shopiz.
             </label>
             {errors.agree && (
               <p className={f.error} id="agreement-error">
@@ -162,24 +161,24 @@ export default function RegisterPage() {
           </>
         )}
         <button className={f.submit} type="submit">
-          {step === 1 ? "NEXT" : "CREATE DEMO ACCOUNT"}
+          {step === 1 ? "TIẾP THEO" : "TẠO TÀI KHOẢN MÔ PHỎNG"}
         </button>
         <p className={f.hint}>
-          Preview only. Your details are never saved or sent.
+          Chỉ xem trước. Thông tin của bạn không được lưu hoặc gửi đi.
         </p>
       </form>
       {step === 1 && (
         <SocialButtons
           onSelect={(provider) =>
             setMessage(
-              `${provider} sign-up is not connected in this simulator.`,
+              `${provider} chưa hỗ trợ đăng ký trong mô phỏng này.`,
             )
           }
         />
       )}
       <Terms />
       <p className={f.switch}>
-        Already have an account?<Link to="/login">Log In</Link>
+        Bạn đã có tài khoản?<Link to="/login">Đăng nhập</Link>
       </p>
     </>
   );
