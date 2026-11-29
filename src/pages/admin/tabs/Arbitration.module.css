@@ -260,7 +260,7 @@
   height: 90px;
   border-radius: 6px;
   border: 1px solid #d1d5db;
-  background: #000;
+  background: var(--brand);
 }
 
 .formGroup {

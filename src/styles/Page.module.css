@@ -32,7 +32,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   padding: 14px 22px;
   font-size: 12px;
@@ -40,7 +40,7 @@
   border-radius: 2px;
 }
 .primary:hover {
-  background: #292929;
+  background: var(--hover);
 }
 @media (max-width: 768px) {
   .routePage > h1 {

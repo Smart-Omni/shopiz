@@ -41,12 +41,12 @@
   gap: 25px;
   font-size: 11px;
   padding: 11px 17px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   border-radius: 2px;
 }
 .cta:hover {
-  background: #292929;
+  background: var(--hover);
 }
 .art {
   position: absolute;
@@ -119,7 +119,7 @@
   background: #b9b9b9;
 }
 .dots .activeDot {
-  background: #111;
+  background: var(--brand);
   width: 18px;
   border-radius: 4px;
 }
@@ -173,14 +173,14 @@
   font-weight: 700;
 }
 .mall {
-  background: #1c1c1c;
+  background: var(--brand-deep);
   color: #fff;
 }
 .mall h2 {
   font-size: 19px;
 }
 .mall > svg {
-  color: #b5b5b5;
+  color: #fff;
   transform: rotate(12deg);
   flex-shrink: 0;
 }

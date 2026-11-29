@@ -51,7 +51,7 @@
 }
 .filterOption input {
   margin: 2px 0 0;
-  accent-color: #111;
+  accent-color: var(--brand);
   width: 12px;
   height: 12px;
   flex-shrink: 0;
@@ -90,7 +90,7 @@
 .clearFilters {
   display: block;
   width: 100%;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   border: 0;
   border-radius: 2px;
@@ -101,7 +101,7 @@
 }
 .applyPrice:hover,
 .clearFilters:hover {
-  background: #292929;
+  background: var(--hover);
 }
 .priceError {
   font-size: 10px;
@@ -221,7 +221,7 @@
   font-size: 10px;
 }
 .shopIdentity > a:hover {
-  background: #111;
+  background: var(--brand);
   color: white;
 }
 .shopProducts {
@@ -332,7 +332,7 @@
   white-space: nowrap;
 }
 .sortButtons .activeSort {
-  background: #111;
+  background: var(--brand);
   color: white;
 }
 .sortBar > select {
@@ -395,7 +395,7 @@
   padding: 5px;
 }
 .pagination button[aria-current="page"] {
-  background: #111;
+  background: var(--brand);
   color: white;
   border-radius: 2px;
 }
@@ -432,7 +432,7 @@
   justify-content: center;
   gap: 14px;
   border: 0;
-  background: #111;
+  background: var(--brand);
   color: white;
   padding: 12px 20px;
   font-size: 11px;

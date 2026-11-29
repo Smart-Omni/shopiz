@@ -27,7 +27,7 @@
   text-decoration: none;
 }
 .primary {
-  background: #111;
+  background: var(--brand);
   color: #fff;
 }
 .secondary {
@@ -36,7 +36,7 @@
   border-color: #ddd;
 }
 .primary:hover {
-  background: #333;
+  background: var(--hover);
 }
 .secondary:hover {
   background: #f6f6f6;
@@ -142,7 +142,7 @@
   font-size: 11px;
 }
 .mallBadge {
-  background: #111;
+  background: var(--brand);
   color: #fff;
   padding: 3px 6px;
   font-size: 9px;
@@ -321,7 +321,7 @@
   font-size: 11px;
 }
 .coins input {
-  accent-color: #111;
+  accent-color: var(--brand);
 }
 .paymentHeading {
   display: flex;
@@ -558,7 +558,7 @@
 }
 .addressChoice input,
 .methodChoice input {
-  accent-color: #111;
+  accent-color: var(--brand);
   margin-top: 3px;
 }
 .addressChoice > div {

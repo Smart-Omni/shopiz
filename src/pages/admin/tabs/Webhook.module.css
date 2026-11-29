@@ -254,8 +254,8 @@
 }
 
 .jsonViewer {
-  background: #1e1e2e;
-  color: #a6accd;
+  background: var(--brand-deep);
+  color: #fff;
   padding: 16px;
   border-radius: 8px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

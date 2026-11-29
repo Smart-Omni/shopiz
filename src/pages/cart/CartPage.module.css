@@ -46,7 +46,7 @@
 }
 .checkbox input,
 .rowSelect {
-  accent-color: #111;
+  accent-color: var(--brand);
   width: 17px;
   height: 17px;
   margin: 0;
@@ -75,7 +75,7 @@
   margin: 0;
 }
 .sellerMall {
-  background: #111;
+  background: var(--brand);
   color: #fff;
   padding: 2px 5px;
   font-size: 10px;
@@ -161,7 +161,7 @@
 }
 .mallBadge {
   display: inline-block;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   padding: 1px 5px;
   font-size: 8px;
@@ -383,7 +383,7 @@
 }
 .coinsRow input {
   margin: 0;
-  accent-color: #111;
+  accent-color: var(--brand);
 }
 .coinsRow > small {
   font-size: 11px;
@@ -442,14 +442,14 @@
   justify-content: center;
   min-width: 160px;
   min-height: 44px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   border: 0;
   padding: 12px 24px;
   font-size: 12px;
 }
 .checkout:hover {
-  background: #292929;
+  background: var(--hover);
 }
 .checkout:disabled {
   background: #d4d4d4;
@@ -490,7 +490,7 @@
   align-items: center;
   gap: 20px;
   padding: 13px 20px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   font-size: 12px;
   margin-top: 15px;
