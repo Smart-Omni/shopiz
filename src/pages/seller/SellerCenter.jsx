@@ -568,7 +568,7 @@ export default function SellerCenter() {
         onToggleMobileMenu={() => setMobile((m) => !m)}
       />
 
-      <div style={{ display: "flex", width: "100%", minHeight: "calc(100vh - 56px)", overflowX: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "flex-start", width: "100%", minHeight: "calc(100vh - 56px)", overflowX: "clip" }}>
         <SellerSidebar
           activeTab={activeItem.id}
           shopId={shopId}
