@@ -59,10 +59,18 @@ const normalize = (value) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+export function matchesShopName(product, query) {
+  const words = normalize(query).match(/[\p{L}\p{N}]+/gu) || [];
+  if (!words.length) return false;
+  const shopName = normalize(
+    `${product.shopName || ""} ${product.seller?.name || ""}`,
+  );
+  return words.every((word) => shopName.includes(word));
+}
 export function matchesQuery(product, query) {
   const words = normalize(query).match(/[\p{L}\p{N}]+/gu) || [];
   const text = normalize(
-    `${product.title} ${product.category} ${product.brand}`,
+    `${product.title} ${product.category} ${product.brand} ${product.shopName || ""} ${product.seller?.name || ""}`,
   );
   return words.every((word) => text.includes(word));
 }

@@ -20,7 +20,7 @@ export function CatalogProvider({ children }) {
   async function loadCatalog() {
     try {
       const [prodRes, catRes] = await Promise.allSettled([
-        catalogService.getProducts({ pageSize: 100 }),
+        catalogService.getProducts({ pageSize: 500 }),
         catalogService.getCategories(),
       ]);
 
