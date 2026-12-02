@@ -14,7 +14,7 @@ import { ProductCard } from "../../components/Commerce";
 import { money } from "../../data/catalog";
 import { getProductDetails } from "../../data/productDetails";
 import SearchFilters from "./SearchFilters";
-import { filterSearch, searchCatalog } from "./searchUtils";
+import { filterSearch, matchesShopName, searchCatalog } from "./searchUtils";
 import { useCatalog } from "../../components/catalog/CatalogProvider";
 import s from "./SearchResultsPage.module.css";
 const pageSize = 15;
@@ -71,10 +71,17 @@ export default function SearchResultsPage() {
                   ? `Đến ${money(Number(value) || 0)}`
                   : value,
     }));
-  const related = base[0];
+  const related =
+    (query ? base.find((p) => matchesShopName(p, query)) : null) || base[0];
   const shop = related ? getProductDetails(related).seller : null;
   const shopProducts = related
-    ? searchCatalog.filter((p) => p.brand === related.brand).slice(0, 4)
+    ? searchCatalog
+        .filter((p) =>
+          related.shopId != null
+            ? String(p.shopId) === String(related.shopId)
+            : p.brand === related.brand,
+        )
+        .slice(0, 4)
     : [];
   const shopSlug = shop?.id;
   function update(values, multi = false) {
