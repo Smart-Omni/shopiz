@@ -52,6 +52,7 @@ function getStepIndex(status) {
 
 export default function OrderLifecycleTab({ showToast }) {
   const [orders, setOrders] = useState([]);
+  const [shops, setShops] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedShopId, setSelectedShopId] = useState("ALL");
   const [selectedStatus, setSelectedStatus] = useState("ALL");
@@ -59,6 +60,15 @@ export default function OrderLifecycleTab({ showToast }) {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [expiringOverdue, setExpiringOverdue] = useState(false);
+
+  useEffect(() => {
+    adminService
+      .getShops()
+      .then((list) => {
+        if (Array.isArray(list)) setShops(list);
+      })
+      .catch(() => {});
+  }, []);
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -71,6 +81,7 @@ export default function OrderLifecycleTab({ showToast }) {
       if (selectedOrder) {
         const found = list.find((o) => o.order_sn === selectedOrder.order_sn);
         if (found) setSelectedOrder(found);
+        else setSelectedOrder(list[0] || null);
       } else if (list.length > 0) {
         setSelectedOrder(list[0]);
       }
@@ -87,11 +98,24 @@ export default function OrderLifecycleTab({ showToast }) {
 
   const filteredOrders = orders.filter((order) => {
     if (!searchQuery) return true;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.toLowerCase().trim();
     const snMatch = (order.order_sn || "").toLowerCase().includes(q);
     const buyerMatch = (order.buyer_username || "").toLowerCase().includes(q);
-    return snMatch || buyerMatch;
+    const recipientMatch = (order.recipient_name || "").toLowerCase().includes(q);
+    const shopMatch = (order.shop_name || "").toLowerCase().includes(q);
+    return snMatch || buyerMatch || recipientMatch || shopMatch;
   });
+
+  // Keep selectedOrder synced with the visible filtered list so search + Fast-Forward acts on the matching order
+  useEffect(() => {
+    if (!filteredOrders.length) {
+      if (searchQuery.trim()) setSelectedOrder(null);
+      return;
+    }
+    if (!selectedOrder || !filteredOrders.some((o) => o.order_sn === selectedOrder.order_sn)) {
+      setSelectedOrder(filteredOrders[0]);
+    }
+  }, [searchQuery, orders]);
 
   const handlePay = async (order) => {
     if (!order) return;
@@ -198,9 +222,19 @@ export default function OrderLifecycleTab({ showToast }) {
             onChange={(e) => setSelectedShopId(e.target.value)}
           >
             <option value="ALL">Tất cả Cửa hàng (Multi-Cửa hàng)</option>
-            <option value="727720655">727720655 - SmartOmni Official Flagship</option>
-            <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
-            <option value="910283751">910283751 - Saigon Modern Living</option>
+            {shops.length > 0 ? (
+              shops.map((shop) => (
+                <option key={shop.shop_id} value={String(shop.shop_id)}>
+                  {shop.shop_id} - {shop.shop_name}
+                </option>
+              ))
+            ) : (
+              <>
+                <option value="727720655">727720655 - SmartOmni Official Flagship</option>
+                <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
+                <option value="910283751">910283751 - Saigon Modern Living</option>
+              </>
+            )}
           </select>
 
           <select
