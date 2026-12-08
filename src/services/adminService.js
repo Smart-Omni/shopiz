@@ -64,12 +64,21 @@ export const adminService = {
     if (filters.status) query.set("status", String(filters.status));
     if (filters.ordersn) query.set("ordersn", String(filters.ordersn));
     if (filters.shop_id) query.set("shop_id", String(filters.shop_id));
+    if (filters.limit) query.set("limit", String(filters.limit));
+    if (filters.offset) query.set("offset", String(filters.offset));
 
     const data = await api.get(`/webhook/logs?${query.toString()}`);
     return {
       total: data?.total || 0,
+      limit: data?.limit || 50,
+      offset: data?.offset || 0,
       logs: data?.logs || [],
     };
+  },
+
+  async getWebhookUrl(partnerId = 1001141) {
+    const data = await api.get(`/public/get_webhook_url?partner_id=${Number(partnerId)}`);
+    return data?.webhook_url || "";
   },
 
   async setWebhookUrl(webhookUrl, partnerId = 1001141) {
@@ -89,8 +98,8 @@ export const adminService = {
     });
   },
 
-  async retryFailedWebhooks() {
-    return await api.post("/webhook/retry");
+  async retryFailedWebhooks(options = {}) {
+    return await api.post("/webhook/retry", options);
   },
 
   async clearWebhookLogs() {
