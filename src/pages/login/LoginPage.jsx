@@ -178,10 +178,10 @@ export default function LoginPage() {
             </button>
             <button
               type="button"
-              onClick={() => { setIdentity("seller"); setPassword("Shopiz@123"); }}
+              onClick={() => { setIdentity("seller"); setPassword("123456"); }}
               style={{ padding: "5px 10px", background: "#fef0ed", border: "1px solid #f9ccbf", color: "#ee4d2d", borderRadius: 4, cursor: "pointer", fontSize: 12 }}
             >
-              🏪 Người bán: <strong>seller</strong> / Shopiz@123
+              🏪 Người bán: <strong>seller</strong> / 123456
             </button>
           </div>
         </div>
