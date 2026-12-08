@@ -64,17 +64,45 @@ const EVENT_TEMPLATES = {
       shop_id: 727720655,
       success: true
     }
+  },
+  29: {
+    name: "Code 29: return_update_push",
+    defaultData: {
+      order_sn: "261026TEST001",
+      return_sn: "RET261026TEST001",
+      updated_values: [
+        {
+          update_field: "status",
+          old_value: "REQUESTED",
+          new_value: "ACCEPTED",
+          update_time: Math.floor(Date.now() / 1000)
+        }
+      ]
+    }
   }
 };
 
-export default function WebhookTab({ showToast }) {
+const FALLBACK_SHOPS = [
+  { shop_id: 727720655, shop_name: "SmartOmni Official Flagship" },
+  { shop_id: 839910244, shop_name: "Hanoi Streetwear Co." },
+  { shop_id: 910283751, shop_name: "Saigon Modern Living" },
+];
+
+const PAGE_SIZE = 50;
+
+export default function WebhookTab({ showToast, onRefresh }) {
   const apiHost = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8080").replace(/\/+$/, "");
-  const [webhookUrl, setWebhookUrl] = useState(`${apiHost}/api/v2/simulator/webhook/sink`);
+  const [webhookUrl, setWebhookUrl] = useState("");
+  const [savedWebhookUrl, setSavedWebhookUrl] = useState("");
+  const [loadingUrl, setLoadingUrl] = useState(true);
+  const [shops, setShops] = useState(FALLBACK_SHOPS);
   const [logs, setLogs] = useState([]);
   const [totalLogs, setTotalLogs] = useState(0);
+  const [page, setPage] = useState(0);
   const [loadingLogs, setLoadingLogs] = useState(false);
   const [savingUrl, setSavingUrl] = useState(false);
   const [dispatching, setDispatching] = useState(false);
+  const [retrying, setRetrying] = useState(false);
 
   // Dispatch form state
   const [pushCode, setPushCode] = useState(3);
@@ -89,16 +117,44 @@ export default function WebhookTab({ showToast }) {
   // Inspect Modal
   const [inspectLog, setInspectLog] = useState(null);
 
-  const fetchLogs = async () => {
+  useEffect(() => {
+    let active = true;
+    const loadInitialMeta = async () => {
+      setLoadingUrl(true);
+      try {
+        const [currentUrl, shopList] = await Promise.all([
+          adminService.getWebhookUrl().catch(() => ""),
+          adminService.getShops().catch(() => null),
+        ]);
+        if (!active) return;
+        const resolvedUrl = currentUrl || `${apiHost}/api/v2/simulator/webhook/sink`;
+        setWebhookUrl(resolvedUrl);
+        setSavedWebhookUrl(currentUrl || "");
+        if (Array.isArray(shopList) && shopList.length > 0) {
+          setShops(shopList);
+        }
+      } finally {
+        if (active) setLoadingUrl(false);
+      }
+    };
+    loadInitialMeta();
+    return () => {
+      active = false;
+    };
+  }, [apiHost]);
+
+  const fetchLogs = async (targetPage = page) => {
     setLoadingLogs(true);
     try {
       const res = await adminService.getWebhookLogs({
         push_code: filterCode || undefined,
         status: filterStatus || undefined,
+        limit: PAGE_SIZE,
+        offset: targetPage * PAGE_SIZE,
       });
       setLogs(res.logs || []);
       setTotalLogs(res.total || 0);
-    } catch (err) {
+    } catch {
       // Handle error
     } finally {
       setLoadingLogs(false);
@@ -106,23 +162,63 @@ export default function WebhookTab({ showToast }) {
   };
 
   useEffect(() => {
-    fetchLogs();
+    setPage(0);
+    fetchLogs(0);
   }, [filterCode, filterStatus]);
+
+  const handlePageChange = (nextPage) => {
+    setPage(nextPage);
+    fetchLogs(nextPage);
+  };
 
   const handlePushCodeChange = (code) => {
     const num = Number(code);
     setPushCode(num);
     if (EVENT_TEMPLATES[num]) {
-      setDataJson(JSON.stringify(EVENT_TEMPLATES[num].defaultData, null, 2));
+      const template = { ...EVENT_TEMPLATES[num].defaultData };
+      const trimmedOrderSn = ordersn.trim();
+      if (trimmedOrderSn) {
+        if ("ordersn" in template) template.ordersn = trimmedOrderSn;
+        if ("order_sn" in template) template.order_sn = trimmedOrderSn;
+      }
+      if ("update_time" in template) {
+        template.update_time = Math.floor(Date.now() / 1000);
+      }
+      setDataJson(JSON.stringify(template, null, 2));
+    }
+  };
+
+  const handleOrdersnChange = (val) => {
+    setOrdersn(val);
+    try {
+      const parsed = JSON.parse(dataJson);
+      if (parsed && typeof parsed === "object") {
+        let changed = false;
+        if ("ordersn" in parsed) {
+          parsed.ordersn = val;
+          changed = true;
+        }
+        if ("order_sn" in parsed) {
+          parsed.order_sn = val;
+          changed = true;
+        }
+        if (changed) {
+          setDataJson(JSON.stringify(parsed, null, 2));
+        }
+      }
+    } catch {
+      // Keep user's custom JSON untouched while typing invalid JSON
     }
   };
 
   const handleSaveWebhookUrl = async () => {
-    if (!webhookUrl.trim()) return;
+    const trimmed = webhookUrl.trim();
+    if (!trimmed) return;
     setSavingUrl(true);
     try {
-      await adminService.setWebhookUrl(webhookUrl.trim());
-      showToast("Đã lưu địa chỉ nhận Webhook thành công");
+      await adminService.setWebhookUrl(trimmed);
+      setSavedWebhookUrl(trimmed);
+      showToast("Đã lưu địa chỉ nhận Webhook thành công", "success");
     } catch (err) {
       showToast(err.message || "Lỗi khi lưu webhook URL", "error");
     } finally {
@@ -133,7 +229,7 @@ export default function WebhookTab({ showToast }) {
   const handleUseMockSink = () => {
     const defaultSink = `${apiHost}/api/v2/simulator/webhook/sink`;
     setWebhookUrl(defaultSink);
-    showToast("Đã điền địa chỉ Mock Sink mặc định");
+    showToast("Đã điền địa chỉ Mock Sink mặc định (nhấn Lưu URL để áp dụng)");
   };
 
   const handleDispatch = async () => {
@@ -153,8 +249,10 @@ export default function WebhookTab({ showToast }) {
         ordersn: ordersn.trim() || undefined,
         data: parsedData
       });
-      showToast(`Đã phát thông báo Webhook Mã ${pushCode} thành công!`);
-      fetchLogs();
+      showToast(`Đã phát thông báo Webhook Mã ${pushCode} thành công!`, "success");
+      setPage(0);
+      await fetchLogs(0);
+      onRefresh?.();
     } catch (err) {
       showToast(err.message || "Lỗi khi phát thông báo Webhook", "error");
     } finally {
@@ -163,12 +261,20 @@ export default function WebhookTab({ showToast }) {
   };
 
   const handleRetryFailed = async () => {
+    setRetrying(true);
     try {
       const res = await adminService.retryFailedWebhooks();
-      showToast(`Đã kích hoạt gửi lại ${res?.retried_success_count ?? 0} webhook lỗi`);
-      fetchLogs();
+      const succeeded = res?.retried_success_count ?? 0;
+      const attempted = res?.retried_count ?? succeeded;
+      const remaining = res?.remaining_failed_count ?? 0;
+      const suffix = remaining > 0 ? ` (còn ${remaining} lượt lỗi chờ xử lý)` : "";
+      showToast(`Đã gửi lại thành công ${succeeded}/${attempted} webhook lỗi${suffix}`, succeeded > 0 ? "success" : "info");
+      await fetchLogs(page);
+      onRefresh?.();
     } catch (err) {
       showToast(err.message || "Lỗi khi gửi lại webhook", "error");
+    } finally {
+      setRetrying(false);
     }
   };
 
@@ -178,8 +284,10 @@ export default function WebhookTab({ showToast }) {
     }
     try {
       await adminService.clearWebhookLogs();
-      showToast("Đã xóa sạch nhật ký webhook");
-      fetchLogs();
+      showToast("Đã xóa sạch nhật ký webhook", "success");
+      setPage(0);
+      await fetchLogs(0);
+      onRefresh?.();
     } catch (err) {
       showToast(err.message || "Lỗi khi xóa nhật ký", "error");
     }
@@ -228,17 +336,23 @@ export default function WebhookTab({ showToast }) {
                   className={s.formInput}
                   value={webhookUrl}
                   onChange={(e) => setWebhookUrl(e.target.value)}
-                  placeholder="http://localhost:3000/api/shopee/webhook"
+                  disabled={loadingUrl}
+                  placeholder={loadingUrl ? "Đang tải địa chỉ webhook đang lưu..." : "http://localhost:3000/api/shopee/webhook"}
                 />
                 <button
                   type="button"
                   className={s.btnPrimary}
                   onClick={handleSaveWebhookUrl}
-                  disabled={savingUrl}
+                  disabled={savingUrl || loadingUrl || !webhookUrl.trim()}
                 >
                   {savingUrl ? "Đang lưu..." : "Lưu URL"}
                 </button>
               </div>
+              {!loadingUrl && savedWebhookUrl && webhookUrl.trim() !== savedWebhookUrl && (
+                <div style={{ fontSize: 11, color: "#b45309", marginTop: 6, fontWeight: 600 }}>
+                  Chưa lưu thay đổi — địa chỉ đang áp dụng trên máy chủ: <span className={s.mono}>{savedWebhookUrl}</span>
+                </div>
+              )}
             </div>
             <div style={{ fontSize: 11, color: "#6b7280", marginTop: 8 }}>
               Tất cả sự kiện thay đổi trạng thái đơn hàng (Code 3), mã vận đơn (Code 4), tồn kho (Code 8), phiếu giao hàng (Code 15) sẽ được ký số HMAC-SHA256 gửi tới URL này.
@@ -282,9 +396,11 @@ export default function WebhookTab({ showToast }) {
                   value={shopId}
                   onChange={(e) => setShopId(Number(e.target.value))}
                 >
-                  <option value={727720655}>727720655 - SmartOmni Flagship</option>
-                  <option value={839910244}>839910244 - Hà Nội Streetwear</option>
-                  <option value={910283751}>910283751 - Sài Gòn Modern Living</option>
+                  {shops.map((shop) => (
+                    <option key={shop.shop_id} value={shop.shop_id}>
+                      {shop.shop_id} - {shop.shop_name}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -295,7 +411,7 @@ export default function WebhookTab({ showToast }) {
                 type="text"
                 className={s.formInput}
                 value={ordersn}
-                onChange={(e) => setOrdersn(e.target.value)}
+                onChange={(e) => handleOrdersnChange(e.target.value)}
                 placeholder="Ví dụ: 261026TEST001"
               />
             </div>
@@ -344,10 +460,11 @@ export default function WebhookTab({ showToast }) {
               type="button"
               className={s.btnSecondary}
               onClick={handleRetryFailed}
-              title="Gửi lại các đơn lỗi trong hàng đợi"
+              disabled={retrying}
+              title="Gửi lại tối đa 20 đơn lỗi gần nhất trong hàng đợi"
             >
               <RefreshCw size={13} />
-              Gửi lại đơn lỗi
+              {retrying ? "Đang gửi lại..." : "Gửi lại đơn lỗi"}
             </button>
             <button
               type="button"
@@ -361,7 +478,7 @@ export default function WebhookTab({ showToast }) {
             <button
               type="button"
               className={s.btnPrimary}
-              onClick={fetchLogs}
+              onClick={() => fetchLogs(page)}
               title="Tải lại bảng nhật ký"
             >
               <RefreshCw size={13} />
@@ -381,11 +498,13 @@ export default function WebhookTab({ showToast }) {
               onChange={(e) => setFilterCode(e.target.value)}
             >
               <option value="">Tất cả mã sự kiện</option>
+              <option value="1">Mã 1: shop_authorization</option>
+              <option value="2">Mã 2: shop_authorization_canceled</option>
               <option value="3">Mã 3: order_status_push</option>
               <option value="4">Mã 4: order_trackingno_push</option>
               <option value="8">Mã 8: reserved_stock_change</option>
               <option value="15">Mã 15: airwaybill_update</option>
-              <option value="1">Mã 1: shop_authorization</option>
+              <option value="29">Mã 29: return_update_push</option>
             </select>
           </div>
           <div className={s.filterGroup}>
@@ -496,6 +615,32 @@ export default function WebhookTab({ showToast }) {
             </tbody>
           </table>
         </div>
+
+        {totalLogs > PAGE_SIZE && (
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", borderTop: "1px solid #f3f4f6", fontSize: 12, color: "#4b5563" }}>
+            <span>
+              Hiển thị {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, totalLogs)} / {totalLogs} lượt ghi
+            </span>
+            <div style={{ display: "flex", gap: 8 }}>
+              <button
+                type="button"
+                className={s.btnSecondary}
+                disabled={page === 0 || loadingLogs}
+                onClick={() => handlePageChange(page - 1)}
+              >
+                Trang trước
+              </button>
+              <button
+                type="button"
+                className={s.btnSecondary}
+                disabled={(page + 1) * PAGE_SIZE >= totalLogs || loadingLogs}
+                onClick={() => handlePageChange(page + 1)}
+              >
+                Trang sau
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Inspect Modal */}
@@ -520,6 +665,14 @@ export default function WebhookTab({ showToast }) {
                 <div className={s.mono} style={{ fontSize: 11, background: "#f3f4f6", padding: "6px 10px", borderRadius: 4, marginTop: 4, wordBreak: "break-all" }}>
                   {inspectLog.auth_header || "(Trống)"}
                 </div>
+              </div>
+              <div style={{ marginBottom: 12 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>
+                  Phản hồi máy chủ nhận (HTTP {inspectLog.response_status ?? "—"}):
+                </span>
+                <pre className={s.jsonViewer} style={{ marginTop: 4, maxHeight: 140 }}>
+                  {inspectLog.response_body || "(Không có nội dung phản hồi)"}
+                </pre>
               </div>
               <div>
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Nội dung JSON:</span>
