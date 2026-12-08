@@ -13,10 +13,13 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
   const [description, setDescription] = useState("");
   const [proofFiles, setProofFiles] = useState([]);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const fileInputRef = useRef(null);
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (type === "review" && !rating) {
       setError("Chọn số sao trước khi gửi đánh giá.");
       return;
@@ -29,12 +32,19 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
       setError("Vui lòng chọn lý do trả hàng.");
       return;
     }
-    if (type === "review") {
-      onSubmit({ rating, comment: comment.trim() });
-    } else if (type === "cancel") {
-      onSubmit(reason);
-    } else if (type === "return") {
-      onSubmit({ reason, solution, description: description.trim(), files: proofFiles });
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      if (type === "review") {
+        await onSubmit({ rating, comment: comment.trim() });
+      } else if (type === "cancel") {
+        await onSubmit(reason);
+      } else if (type === "return") {
+        await onSubmit({ reason, solution, description: description.trim(), files: proofFiles });
+      }
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
   }
   const titles = {
@@ -238,16 +248,18 @@ export default function OrderActionDialog({ type, order, onClose, onSubmit }) {
           )}
         </div>
         <footer className={d.dialogFooter}>
-          <button type="button" className={d.secondary} onClick={onClose}>
+          <button type="button" className={d.secondary} onClick={onClose} disabled={submitting}>
             {type === "cancel" ? "Giữ đơn hàng" : "Đóng"}
           </button>
           {type !== "cancellation" && (
-            <button type="submit" className={d.primary}>
-              {type === "review"
-                ? "Gửi đánh giá"
-                : type === "return"
-                  ? "Gửi yêu cầu trả hàng"
-                  : "Xác nhận hủy"}
+            <button type="submit" className={d.primary} disabled={submitting}>
+              {submitting
+                ? "Đang gửi..."
+                : type === "review"
+                  ? "Gửi đánh giá"
+                  : type === "return"
+                    ? "Gửi yêu cầu trả hàng"
+                    : "Xác nhận hủy"}
             </button>
           )}
         </footer>
