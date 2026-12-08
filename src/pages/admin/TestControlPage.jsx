@@ -31,6 +31,11 @@ export default function TestControlPage() {
   const [activeTab, setActiveTab] = useState(initialTab);
 
   const [selectedShop, setSelectedShop] = useState("ALL");
+  const [shopsList, setShopsList] = useState([
+    { shop_id: 727720655, shop_name: "SmartOmni Official Flagship" },
+    { shop_id: 839910244, shop_name: "Hanoi Streetwear Co." },
+    { shop_id: 910283751, shop_name: "Saigon Modern Living" },
+  ]);
   const [returnsData, setReturnsData] = useState({ summary: {}, returns: [] });
   const [kpiStats, setKpiStats] = useState({
     disputes: 0,
@@ -88,7 +93,10 @@ export default function TestControlPage() {
       let shopsTotal = 3;
       try {
         const shRes = await adminService.getShops();
-        if (Array.isArray(shRes)) shopsTotal = shRes.length;
+        if (Array.isArray(shRes) && shRes.length > 0) {
+          shopsTotal = shRes.length;
+          setShopsList(shRes);
+        }
       } catch {
         // Ignore
       }
@@ -180,9 +188,11 @@ export default function TestControlPage() {
               onChange={(e) => setSelectedShop(e.target.value)}
             >
               <option value="ALL">Tất cả cửa hàng (Tổng hợp nhiều cửa hàng)</option>
-              <option value="727720655">727720655 - SmartOmni Official Flagship</option>
-              <option value="839910244">839910244 - Hanoi Streetwear Co.</option>
-              <option value="910283751">910283751 - Saigon Modern Living</option>
+              {shopsList.map((shop) => (
+                <option key={shop.shop_id} value={String(shop.shop_id)}>
+                  {shop.shop_id} - {shop.shop_name}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -315,11 +325,11 @@ export default function TestControlPage() {
         )}
 
         {activeTab === "webhooks" && (
-          <WebhookTab showToast={showToast} />
+          <WebhookTab showToast={showToast} onRefresh={loadData} />
         )}
 
         {activeTab === "faults" && (
-          <FaultInjectionTab showToast={showToast} />
+          <FaultInjectionTab showToast={showToast} onRefresh={loadData} />
         )}
 
         {activeTab === "orders" && (

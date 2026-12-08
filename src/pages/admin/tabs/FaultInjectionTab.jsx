@@ -13,7 +13,7 @@ import {
 import adminService from "../../../services/adminService";
 import s from "./FaultInjection.module.css";
 
-export default function FaultInjectionTab({ showToast }) {
+export default function FaultInjectionTab({ showToast, onRefresh }) {
   const [config, setConfig] = useState({
     rateLimitEnabled: false,
     rateLimitPerMin: 100,
@@ -22,6 +22,7 @@ export default function FaultInjectionTab({ showToast }) {
     artificialDelayMs: 0,
     strictTimestamp: true,
   });
+  const [rateLimitInput, setRateLimitInput] = useState("100");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -30,14 +31,16 @@ export default function FaultInjectionTab({ showToast }) {
     try {
       const data = await adminService.getFaultConfig();
       if (data) {
+        const nextLimit = data.rateLimitPerMin ?? 100;
         setConfig({
           rateLimitEnabled: Boolean(data.rateLimitEnabled),
-          rateLimitPerMin: data.rateLimitPerMin ?? 100,
+          rateLimitPerMin: nextLimit,
           forceExpiredToken: Boolean(data.forceExpiredToken),
           forceInvalidSign: Boolean(data.forceInvalidSign),
           artificialDelayMs: data.artificialDelayMs ?? 0,
           strictTimestamp: data.strictTimestamp ?? true,
         });
+        setRateLimitInput(String(nextLimit));
       }
     } catch {
       // Use fallback
@@ -51,12 +54,23 @@ export default function FaultInjectionTab({ showToast }) {
   }, []);
 
   const handleSave = async (updatedValues = {}) => {
-    const payload = { ...config, ...updatedValues };
+    const parsedLimit =
+      updatedValues.rateLimitPerMin !== undefined
+        ? Math.min(1000, Math.max(0, Math.floor(Number(updatedValues.rateLimitPerMin) || 0)))
+        : Math.min(1000, Math.max(0, Math.floor(Number(rateLimitInput === "" ? config.rateLimitPerMin : rateLimitInput) || 0)));
+
+    const payload = {
+      ...config,
+      ...updatedValues,
+      rateLimitPerMin: parsedLimit,
+    };
     setSaving(true);
     try {
       await adminService.updateFaultConfig(payload);
       setConfig(payload);
-      showToast("Đã cập nhật cấu hình giả lập lỗi hệ thống");
+      setRateLimitInput(String(parsedLimit));
+      showToast("Đã cập nhật cấu hình giả lập lỗi hệ thống", "success");
+      onRefresh?.();
     } catch (err) {
       showToast(err.message || "Lỗi khi cập nhật cấu hình lỗi", "error");
     } finally {
@@ -76,7 +90,9 @@ export default function FaultInjectionTab({ showToast }) {
         artificialDelayMs: 0,
         strictTimestamp: true,
       });
-      showToast("Đã khôi phục toàn bộ thông số về trạng thái bình thường (Normal)");
+      setRateLimitInput("100");
+      showToast("Đã khôi phục toàn bộ thông số về trạng thái bình thường (Normal)", "success");
+      onRefresh?.();
     } catch (err) {
       showToast(err.message || "Lỗi khi khôi phục thông số", "error");
     } finally {
@@ -89,6 +105,7 @@ export default function FaultInjectionTab({ showToast }) {
     config.forceExpiredToken,
     config.forceInvalidSign,
     config.artificialDelayMs > 0,
+    config.strictTimestamp === false,
   ].filter(Boolean).length;
 
   return (
@@ -154,17 +171,27 @@ export default function FaultInjectionTab({ showToast }) {
             </label>
           </div>
           <div className={s.cardBottom}>
-            <span>Ngưỡng giới hạn yêu cầu/phút:</span>
+            <span>Ngưỡng yêu cầu/phút (0 = chặn ngay):</span>
             <input
               type="number"
               className={s.numInput}
-              value={config.rateLimitPerMin}
+              value={rateLimitInput}
               onChange={(e) => {
-                const val = Number(e.target.value) || 100;
-                setConfig((prev) => ({ ...prev, rateLimitPerMin: val }));
+                const raw = e.target.value;
+                setRateLimitInput(raw);
+                if (raw !== "") {
+                  const num = Math.min(1000, Math.max(0, Math.floor(Number(raw) || 0)));
+                  setConfig((prev) => ({ ...prev, rateLimitPerMin: num }));
+                }
               }}
-              onBlur={() => handleSave({ rateLimitPerMin: config.rateLimitPerMin })}
-              min={1}
+              onBlur={() => {
+                const clamped = rateLimitInput === ""
+                  ? config.rateLimitPerMin
+                  : Math.min(1000, Math.max(0, Math.floor(Number(rateLimitInput) || 0)));
+                setRateLimitInput(String(clamped));
+                handleSave({ rateLimitPerMin: clamped });
+              }}
+              min={0}
               max={1000}
             />
           </div>
@@ -239,7 +266,7 @@ export default function FaultInjectionTab({ showToast }) {
         </div>
 
         {/* Fault 4: Strict Timestamp Guard */}
-        <div className={s.faultCard}>
+        <div className={`${s.faultCard} ${!config.strictTimestamp ? s.activeFault : ""}`}>
           <div className={s.cardHead}>
             <div className={s.cardIconTitle}>
               <div className={s.cardIcon}>
@@ -248,7 +275,7 @@ export default function FaultInjectionTab({ showToast }) {
               <div>
                 <h3 className={s.cardTitle}>Kiểm Soát Độ Lệch Thời Gian (Timestamp Drift)</h3>
                 <p className={s.cardDesc}>
-                  Bắt buộc timestamp gửi lên phải nằm trong khoảng sai số cho phép 5 phút (300 giây) theo đúng chuẩn bảo mật Shopee Open Nền tảng.
+                  Bắt buộc timestamp gửi lên phải nằm trong khoảng sai số cho phép 5 phút (300 giây) theo đúng chuẩn bảo mật Shopee Open Platform.
                 </p>
               </div>
             </div>
@@ -280,7 +307,7 @@ export default function FaultInjectionTab({ showToast }) {
                 <ZapOff size={18} />
               </div>
               <div>
-                <h3 className={s.cardTitle}>Độ Trễ Mạng Giả Lập (Artificial Network Độ trễ)</h3>
+                <h3 className={s.cardTitle}>Độ Trễ Mạng Giả Lập (Artificial Network Latency)</h3>
                 <p className={s.cardDesc}>
                   Tạo độ trễ nhân tạo trước khi server gửi gói tin phản hồi để mô phỏng đường truyền mạng chậm, tải cao, hoặc kiểm tra skeleton/spinner loader trên UI client.
                 </p>
@@ -300,8 +327,9 @@ export default function FaultInjectionTab({ showToast }) {
                 const val = Number(e.target.value);
                 setConfig((prev) => ({ ...prev, artificialDelayMs: val }));
               }}
-              onMouseUp={() => handleSave({ artificialDelayMs: config.artificialDelayMs })}
-              onTouchEnd={() => handleSave({ artificialDelayMs: config.artificialDelayMs })}
+              onMouseUp={(e) => handleSave({ artificialDelayMs: Number(e.currentTarget.value) })}
+              onTouchEnd={(e) => handleSave({ artificialDelayMs: Number(e.currentTarget.value) })}
+              onKeyUp={(e) => handleSave({ artificialDelayMs: Number(e.currentTarget.value) })}
             />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#9ca3af", marginTop: 4 }}>
               <span>0 ms (Tức thì)</span>
